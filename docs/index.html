@@ -17,8 +17,10 @@
 <meta property="og:image:alt" content="Training Load Dashboard: fitness, fatigue and form, plan progress, session detail" />
 <meta name="twitter:card" content="summary_large_image" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<!-- Written by pipeline/export_dashboard_data.py; works when opened from disk. -->
-<script src="data/dashboard_data.js"></script>
+<!-- Written by pipeline/export_dashboard_data.py; works when opened from disk.
+     The ?v= stamp changes every 10 minutes so browsers don't keep serving an old
+     cached copy after a data refresh (a fixed URL did, 29 Nov 2026). -->
+<script>document.write('<script src="data/dashboard_data.js?v=' + Math.floor(Date.now() / 600000) + '"><\/script>');</script>
 <style>
   :root {
     --bg: #0f1115; --card: #1a1d24; --text: #e6e8eb; --muted: #9aa1ab;
