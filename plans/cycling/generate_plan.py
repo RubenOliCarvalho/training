@@ -126,6 +126,7 @@ BLOCKS = {1: "base1", 2: "base2", 3: "base3"}
 # so re-pushing a block doesn't recreate them; replacements live in plans/adhoc.yaml.
 SKIPPED = {
     date(2026, 11, 27): "W1 Fri: kids party at home, ride moved to Sun 29 Nov (plans/adhoc.yaml)",
+    date(2026, 11, 30): "W2 Mon: replaced by a 30-min recovery spin (plans/adhoc.yaml); 6 of 7 days trained and Sun's hilly ride was ~2x planned load",
 }
 
 

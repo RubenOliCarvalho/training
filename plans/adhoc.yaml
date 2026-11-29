@@ -29,3 +29,17 @@ workouts:
 
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
+
+  - date: 2026-11-30
+    name: "Recovery spin (replaces Bike W2 Mon)"
+    type: VirtualRide
+    description: |
+      Replaces W2 Mon endurance + FastPedal. You've trained 6 of the last 7 days and Sunday's hilly outdoor ride was about twice the planned load, so today is recovery only: very easy, light pedalling, no efforts. If HR climbs above ~130, ease off further.
+
+      Warmup
+      - Warm up 5m ramp 45%-55% 90rpm
+
+      - Spin 20m 55% 85-95rpm
+
+      Cooldown
+      - Cool down 5m ramp 55%-45% 85rpm

@@ -1164,5 +1164,27 @@
     "best_20m_w":112,
     "device_avg_temp_c":25.7,
     "trainer":true
+  },
+  {
+    "activity_id":"i215927420",
+    "activity_date":"2026-11-29T00:00:00.000",
+    "activity_name":"Bike W1 Fri - Endurance (moved to Sun)",
+    "moving_time_min":40.5,
+    "avg_watts":142.0,
+    "weighted_avg_watts":164.0,
+    "avg_heartrate":134.0,
+    "power_hr_z2":1.103,
+    "power_hr_z2_mins":18.0,
+    "z2_marker_valid":false,
+    "decoupling":10.3,
+    "variability_index":1.15,
+    "decoupling_valid":false,
+    "eftp_w":178.0,
+    "ftp_w":181.0,
+    "best_1m_w":229,
+    "best_5m_w":179,
+    "best_20m_w":155,
+    "device_avg_temp_c":25.2,
+    "trainer":null
   }
 ]
