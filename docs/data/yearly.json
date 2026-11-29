@@ -36,10 +36,10 @@
     "active_days":114,
     "active_day_rate":0.342,
     "total_distance_km":220.8,
-    "total_calories":45696.0,
-    "total_moving_time_hours":96.0,
+    "total_calories":46011.0,
+    "total_moving_time_hours":96.8,
     "avg_ctl":8.0,
-    "peak_ctl":16.9,
+    "peak_ctl":17.4,
     "start_weight_kg":100.0,
     "end_weight_kg":103.0,
     "start_body_fat_pct":40.7,
@@ -48,11 +48,11 @@
     "end_fat_mass_kg":38.52,
     "start_fat_free_mass_kg":63.63,
     "end_fat_free_mass_kg":64.48,
-    "total_activities":134,
+    "total_activities":135,
     "distinct_activity_types":10,
     "total_elevation_gain_m":2066.0,
     "longest_activity_hours":1.35,
     "longest_distance_km":21.6,
-    "total_training_load":4450.0
+    "total_training_load":4473.0
   }
 ]
