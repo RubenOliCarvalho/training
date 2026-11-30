@@ -1186,5 +1186,27 @@
     "best_20m_w":155,
     "device_avg_temp_c":25.2,
     "trainer":null
+  },
+  {
+    "activity_id":"i216375934",
+    "activity_date":"2026-11-30T00:00:00.000",
+    "activity_name":"Recovery spin (replaces Bike W2 Mon)",
+    "moving_time_min":30.2,
+    "avg_watts":98.0,
+    "weighted_avg_watts":100.0,
+    "avg_heartrate":118.0,
+    "power_hr_z2":null,
+    "power_hr_z2_mins":null,
+    "z2_marker_valid":false,
+    "decoupling":13.7,
+    "variability_index":1.02,
+    "decoupling_valid":true,
+    "eftp_w":178.0,
+    "ftp_w":181.0,
+    "best_1m_w":127,
+    "best_5m_w":107,
+    "best_20m_w":102,
+    "device_avg_temp_c":22.3,
+    "trainer":true
   }
 ]
