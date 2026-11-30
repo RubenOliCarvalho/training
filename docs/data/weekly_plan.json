@@ -51,7 +51,7 @@
     "planned_due_minutes":30.0,
     "done_minutes":30.0,
     "mins_over_hr_cap":0.0,
-    "tennis_sessions":0,
+    "tennis_sessions":1,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
     "is_current_week":true
