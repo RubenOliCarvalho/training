@@ -13920,19 +13920,19 @@
   },
   {
     "calendar_date":"2026-12-01T00:00:00.000",
-    "daily_training_load":0.0,
-    "ctl":17.119509,
-    "atl":31.507704,
-    "tsb":-14.388195,
-    "activity_count":0,
-    "is_active_day":false,
-    "total_calories":0.0,
-    "total_distance_km":0.0,
-    "total_moving_time_min":0.0,
-    "avg_heartrate_weighted":null,
+    "daily_training_load":19.0,
+    "ctl":17.566547,
+    "atl":34.03702,
+    "tsb":-16.470473,
+    "activity_count":1,
+    "is_active_day":true,
+    "total_calories":312.0,
+    "total_distance_km":3.65501,
+    "total_moving_time_min":36.8333333333,
+    "avg_heartrate_weighted":121.0,
     "exercise_calorie_target_min":275,
     "exercise_calorie_target_max":330,
-    "exercise_calorie_target_status":"below_target",
+    "exercise_calorie_target_status":"within_target",
     "weight_kg":103.0,
     "body_fat_pct":37.4,
     "fat_mass_kg":38.52,
@@ -13947,6 +13947,6 @@
     "sleep_hours_7d_avg":6.8,
     "exercise_minutes_target_min":30,
     "exercise_minutes_target_max":40,
-    "exercise_minutes_target_status":"below_target"
+    "exercise_minutes_target_status":"within_target"
   }
 ]

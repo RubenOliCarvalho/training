@@ -139,36 +139,36 @@
     "year":2026,
     "zone_type":"hr",
     "zone":"Z1",
-    "secs":79862.0,
-    "hours":22.18,
-    "pct_of_total":0.355
+    "secs":81857.0,
+    "hours":22.74,
+    "pct_of_total":0.3603
   },
   {
     "zone_key":"2026-hr-Z2",
     "year":2026,
     "zone_type":"hr",
     "zone":"Z2",
-    "secs":44785.0,
-    "hours":12.44,
-    "pct_of_total":0.1991
+    "secs":44987.0,
+    "hours":12.5,
+    "pct_of_total":0.198
   },
   {
     "zone_key":"2026-hr-Z3",
     "year":2026,
     "zone_type":"hr",
     "zone":"Z3",
-    "secs":30844.0,
+    "secs":30850.0,
     "hours":8.57,
-    "pct_of_total":0.1371
+    "pct_of_total":0.1358
   },
   {
     "zone_key":"2026-hr-Z4",
     "year":2026,
     "zone_type":"hr",
     "zone":"Z4",
-    "secs":43210.0,
-    "hours":12.0,
-    "pct_of_total":0.1921
+    "secs":43218.0,
+    "hours":12.01,
+    "pct_of_total":0.1902
   },
   {
     "zone_key":"2026-hr-Z5",
@@ -177,7 +177,7 @@
     "zone":"Z5",
     "secs":12470.0,
     "hours":3.46,
-    "pct_of_total":0.0554
+    "pct_of_total":0.0549
   },
   {
     "zone_key":"2026-hr-Z6",
@@ -186,7 +186,7 @@
     "zone":"Z6",
     "secs":8496.0,
     "hours":2.36,
-    "pct_of_total":0.0378
+    "pct_of_total":0.0374
   },
   {
     "zone_key":"2026-hr-Z7",
@@ -195,7 +195,7 @@
     "zone":"Z7",
     "secs":5316.0,
     "hours":1.48,
-    "pct_of_total":0.0236
+    "pct_of_total":0.0234
   },
   {
     "zone_key":"2026-power-SS",
