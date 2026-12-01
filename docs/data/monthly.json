@@ -418,5 +418,33 @@
     "exercise_minutes_target_min":300,
     "exercise_minutes_target_max":600,
     "exercise_minutes_target_status":"above_target"
+  },
+  {
+    "month":"2026-12-01T00:00:00.000",
+    "days_in_month":1,
+    "active_days":0,
+    "active_day_rate":0.0,
+    "total_distance_km":0.0,
+    "active_days_missing_distance":0,
+    "total_calories":0.0,
+    "total_moving_time_hours":0.0,
+    "avg_heartrate_weighted":null,
+    "avg_ctl":17.12,
+    "avg_atl":31.51,
+    "avg_tsb":-14.39,
+    "avg_weight_kg":103.0,
+    "avg_body_fat_pct":37.4,
+    "avg_fat_mass_kg":38.5,
+    "avg_fat_free_mass_kg":64.5,
+    "avg_sleep_hours":4.52,
+    "avg_sleep_score":60.0,
+    "avg_resting_hr":61.0,
+    "avg_hrv":51.0,
+    "exercise_calorie_target_min":7700,
+    "exercise_calorie_target_max":9240,
+    "exercise_calorie_target_status":"below_target",
+    "exercise_minutes_target_min":300,
+    "exercise_minutes_target_max":600,
+    "exercise_minutes_target_status":"below_target"
   }
 ]
