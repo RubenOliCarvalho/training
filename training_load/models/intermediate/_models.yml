@@ -33,3 +33,13 @@ models:
           - accepted_values:
               arguments:
                 values: ['Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6', 'Z7', 'SS']
+  - name: int_activity_sessions
+    description: >
+      Maps each activity to a training session. Recordings of the same sport family
+      with <= 10 min between the end of one and the start of the next (device stopped
+      mid-session) share a session_id (the first recording's activity_id).
+    columns:
+      - name: activity_id
+        tests: [unique, not_null]
+      - name: session_id
+        tests: [not_null]

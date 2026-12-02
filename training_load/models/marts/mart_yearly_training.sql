@@ -6,7 +6,9 @@ with daily as (
 
 activities as (
 
-    select * from {{ ref('stg_intervals_activities') }}
+    select a.*, s.session_id
+    from {{ ref('stg_intervals_activities') }} a
+    join {{ ref('int_activity_sessions') }} s using (activity_id)
 
 ),
 
@@ -14,7 +16,8 @@ yearly_activity_agg as (
 
     select
         date_trunc('year', start_date_local)::date as year_start,
-        count(*) as total_activities,
+        -- Sessions, not recordings: a device stopped mid-session counts once.
+        count(distinct session_id) as total_activities,
         count(distinct activity_type) as distinct_activity_types,
         round(sum(elevation_gain_m)::numeric, 0) as total_elevation_gain_m,
         round(max(moving_time_min)::numeric / 60.0, 2) as longest_activity_hours,

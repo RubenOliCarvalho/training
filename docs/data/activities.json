@@ -30,7 +30,8 @@
     "device_avg_temp_c":23.7,
     "device_min_temp_c":23.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i217448414"
   },
   {
     "activity_id":"i217448414",
@@ -63,7 +64,8 @@
     "device_avg_temp_c":23.6,
     "device_min_temp_c":23.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i217448414"
   },
   {
     "activity_id":"i216810511",
@@ -96,7 +98,8 @@
     "device_avg_temp_c":28.4,
     "device_min_temp_c":27.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i216810511"
   },
   {
     "activity_id":"i216492213",
@@ -129,7 +132,8 @@
     "device_avg_temp_c":29.1,
     "device_min_temp_c":28.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i216492213"
   },
   {
     "activity_id":"i216375934",
@@ -162,7 +166,8 @@
     "device_avg_temp_c":22.3,
     "device_min_temp_c":20.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i216375934"
   },
   {
     "activity_id":"i216060611",
@@ -195,7 +200,8 @@
     "device_avg_temp_c":29.0,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i216060611"
   },
   {
     "activity_id":"i215927420",
@@ -228,7 +234,8 @@
     "device_avg_temp_c":25.2,
     "device_min_temp_c":24.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i215927420"
   },
   {
     "activity_id":"i215586787",
@@ -261,7 +268,8 @@
     "device_avg_temp_c":27.0,
     "device_min_temp_c":25.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i215586787"
   },
   {
     "activity_id":"i214915096",
@@ -294,7 +302,8 @@
     "device_avg_temp_c":35.8,
     "device_min_temp_c":34.0,
     "device_max_temp_c":38.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i214915096"
   },
   {
     "activity_id":"i214580385",
@@ -327,7 +336,8 @@
     "device_avg_temp_c":25.7,
     "device_min_temp_c":25.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i214580385"
   },
   {
     "activity_id":"i214144940",
@@ -360,7 +370,8 @@
     "device_avg_temp_c":24.0,
     "device_min_temp_c":24.0,
     "device_max_temp_c":25.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i214144940"
   },
   {
     "activity_id":"i213623216",
@@ -393,7 +404,8 @@
     "device_avg_temp_c":27.0,
     "device_min_temp_c":27.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i213620387"
   },
   {
     "activity_id":"i213620387",
@@ -426,7 +438,8 @@
     "device_avg_temp_c":26.5,
     "device_min_temp_c":26.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i213620387"
   },
   {
     "activity_id":"i212850471",
@@ -459,7 +472,8 @@
     "device_avg_temp_c":28.4,
     "device_min_temp_c":27.0,
     "device_max_temp_c":32.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i212850471"
   },
   {
     "activity_id":"i212850476",
@@ -492,7 +506,8 @@
     "device_avg_temp_c":29.2,
     "device_min_temp_c":28.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i212850476"
   },
   {
     "activity_id":"i212534125",
@@ -525,7 +540,8 @@
     "device_avg_temp_c":28.0,
     "device_min_temp_c":27.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i212534125"
   },
   {
     "activity_id":"i212075418",
@@ -558,7 +574,8 @@
     "device_avg_temp_c":30.2,
     "device_min_temp_c":29.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i212075418"
   },
   {
     "activity_id":"i211723405",
@@ -591,7 +608,8 @@
     "device_avg_temp_c":31.4,
     "device_min_temp_c":30.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i211723405"
   },
   {
     "activity_id":"i211301155",
@@ -624,7 +642,8 @@
     "device_avg_temp_c":30.0,
     "device_min_temp_c":30.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i211301155"
   },
   {
     "activity_id":"i211237685",
@@ -657,7 +676,8 @@
     "device_avg_temp_c":30.8,
     "device_min_temp_c":29.0,
     "device_max_temp_c":37.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i211237685"
   },
   {
     "activity_id":"i210790524",
@@ -690,7 +710,8 @@
     "device_avg_temp_c":30.2,
     "device_min_temp_c":29.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i210790524"
   },
   {
     "activity_id":"i210437107",
@@ -723,7 +744,8 @@
     "device_avg_temp_c":28.7,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i210437107"
   },
   {
     "activity_id":"i209991174",
@@ -756,7 +778,8 @@
     "device_avg_temp_c":30.5,
     "device_min_temp_c":29.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i209991174"
   },
   {
     "activity_id":"i208724508",
@@ -789,7 +812,8 @@
     "device_avg_temp_c":29.7,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i208724508"
   },
   {
     "activity_id":"i208347483",
@@ -822,7 +846,8 @@
     "device_avg_temp_c":28.3,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i208347483"
   },
   {
     "activity_id":"i207767365",
@@ -855,7 +880,8 @@
     "device_avg_temp_c":29.9,
     "device_min_temp_c":29.0,
     "device_max_temp_c":35.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i207767365"
   },
   {
     "activity_id":"i207500858",
@@ -888,7 +914,8 @@
     "device_avg_temp_c":28.2,
     "device_min_temp_c":27.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i207500858"
   },
   {
     "activity_id":"i206992142",
@@ -921,7 +948,8 @@
     "device_avg_temp_c":27.3,
     "device_min_temp_c":25.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i206992142"
   },
   {
     "activity_id":"i205767881",
@@ -954,7 +982,8 @@
     "device_avg_temp_c":25.9,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i205767881"
   },
   {
     "activity_id":"i205301579",
@@ -987,7 +1016,8 @@
     "device_avg_temp_c":29.2,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i205301579"
   },
   {
     "activity_id":"i204005762",
@@ -1020,7 +1050,8 @@
     "device_avg_temp_c":29.4,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i204005762"
   },
   {
     "activity_id":"i203623503",
@@ -1053,7 +1084,8 @@
     "device_avg_temp_c":29.5,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i203623503"
   },
   {
     "activity_id":"i202778857",
@@ -1086,7 +1118,8 @@
     "device_avg_temp_c":28.8,
     "device_min_temp_c":22.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i202778857"
   },
   {
     "activity_id":"i201954251",
@@ -1119,7 +1152,8 @@
     "device_avg_temp_c":27.4,
     "device_min_temp_c":26.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i201954251"
   },
   {
     "activity_id":"i201555204",
@@ -1152,7 +1186,8 @@
     "device_avg_temp_c":27.5,
     "device_min_temp_c":27.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i201555204"
   },
   {
     "activity_id":"i201194008",
@@ -1185,7 +1220,8 @@
     "device_avg_temp_c":27.9,
     "device_min_temp_c":26.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i201194008"
   },
   {
     "activity_id":"i198614047",
@@ -1218,7 +1254,8 @@
     "device_avg_temp_c":27.7,
     "device_min_temp_c":26.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i198614047"
   },
   {
     "activity_id":"i196523116",
@@ -1251,7 +1288,8 @@
     "device_avg_temp_c":21.4,
     "device_min_temp_c":19.0,
     "device_max_temp_c":23.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i196523116"
   },
   {
     "activity_id":"i194735408",
@@ -1284,7 +1322,8 @@
     "device_avg_temp_c":27.7,
     "device_min_temp_c":26.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i194735408"
   },
   {
     "activity_id":"i193875508",
@@ -1317,7 +1356,8 @@
     "device_avg_temp_c":29.2,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i193875508"
   },
   {
     "activity_id":"i191253629",
@@ -1350,7 +1390,8 @@
     "device_avg_temp_c":22.4,
     "device_min_temp_c":21.0,
     "device_max_temp_c":23.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i191253629"
   },
   {
     "activity_id":"i190914890",
@@ -1383,7 +1424,8 @@
     "device_avg_temp_c":27.7,
     "device_min_temp_c":26.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i190914890"
   },
   {
     "activity_id":"i189594884",
@@ -1416,7 +1458,8 @@
     "device_avg_temp_c":28.9,
     "device_min_temp_c":27.0,
     "device_max_temp_c":32.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i189594884"
   },
   {
     "activity_id":"i188869469",
@@ -1449,7 +1492,8 @@
     "device_avg_temp_c":26.8,
     "device_min_temp_c":26.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i188869469"
   },
   {
     "activity_id":"i187638563",
@@ -1482,7 +1526,8 @@
     "device_avg_temp_c":26.1,
     "device_min_temp_c":24.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i187638563"
   },
   {
     "activity_id":"i187305410",
@@ -1515,7 +1560,8 @@
     "device_avg_temp_c":20.4,
     "device_min_temp_c":19.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i187305410"
   },
   {
     "activity_id":"i186995962",
@@ -1548,7 +1594,8 @@
     "device_avg_temp_c":25.1,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i186995962"
   },
   {
     "activity_id":"i186668725",
@@ -1581,7 +1628,8 @@
     "device_avg_temp_c":20.0,
     "device_min_temp_c":18.0,
     "device_max_temp_c":21.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i186668725"
   },
   {
     "activity_id":"i185667599",
@@ -1614,7 +1662,8 @@
     "device_avg_temp_c":28.7,
     "device_min_temp_c":27.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i185667599"
   },
   {
     "activity_id":"i184576892",
@@ -1647,7 +1696,8 @@
     "device_avg_temp_c":25.6,
     "device_min_temp_c":25.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i184576892"
   },
   {
     "activity_id":"i183984288",
@@ -1680,7 +1730,8 @@
     "device_avg_temp_c":28.8,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183984288"
   },
   {
     "activity_id":"i183615000",
@@ -1713,7 +1764,8 @@
     "device_avg_temp_c":22.8,
     "device_min_temp_c":21.0,
     "device_max_temp_c":23.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183615000"
   },
   {
     "activity_id":"i183366660",
@@ -1746,7 +1798,8 @@
     "device_avg_temp_c":18.9,
     "device_min_temp_c":17.0,
     "device_max_temp_c":20.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366660"
   },
   {
     "activity_id":"i183366666",
@@ -1779,7 +1832,8 @@
     "device_avg_temp_c":27.9,
     "device_min_temp_c":19.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366666"
   },
   {
     "activity_id":"i183366699",
@@ -1812,7 +1866,8 @@
     "device_avg_temp_c":19.5,
     "device_min_temp_c":18.0,
     "device_max_temp_c":20.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366699"
   },
   {
     "activity_id":"i183366670",
@@ -1845,7 +1900,8 @@
     "device_avg_temp_c":19.4,
     "device_min_temp_c":18.0,
     "device_max_temp_c":21.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366670"
   },
   {
     "activity_id":"i183366675",
@@ -1878,7 +1934,8 @@
     "device_avg_temp_c":27.7,
     "device_min_temp_c":27.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366675"
   },
   {
     "activity_id":"i183366683",
@@ -1911,7 +1968,8 @@
     "device_avg_temp_c":21.9,
     "device_min_temp_c":20.0,
     "device_max_temp_c":23.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366683"
   },
   {
     "activity_id":"i183366708",
@@ -1944,7 +2002,8 @@
     "device_avg_temp_c":21.1,
     "device_min_temp_c":19.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366708"
   },
   {
     "activity_id":"i183367234",
@@ -1977,7 +2036,8 @@
     "device_avg_temp_c":20.4,
     "device_min_temp_c":18.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367234"
   },
   {
     "activity_id":"i183367237",
@@ -2010,7 +2070,8 @@
     "device_avg_temp_c":20.7,
     "device_min_temp_c":19.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367237"
   },
   {
     "activity_id":"i183367242",
@@ -2043,7 +2104,8 @@
     "device_avg_temp_c":18.7,
     "device_min_temp_c":17.0,
     "device_max_temp_c":20.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367242"
   },
   {
     "activity_id":"i183367247",
@@ -2076,7 +2138,8 @@
     "device_avg_temp_c":25.8,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367247"
   },
   {
     "activity_id":"i183367251",
@@ -2109,7 +2172,8 @@
     "device_avg_temp_c":20.8,
     "device_min_temp_c":18.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367251"
   },
   {
     "activity_id":"i183367254",
@@ -2142,7 +2206,8 @@
     "device_avg_temp_c":26.8,
     "device_min_temp_c":26.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367254"
   },
   {
     "activity_id":"i183367258",
@@ -2175,7 +2240,8 @@
     "device_avg_temp_c":26.7,
     "device_min_temp_c":25.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367258"
   },
   {
     "activity_id":"i183367261",
@@ -2208,7 +2274,8 @@
     "device_avg_temp_c":26.3,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367261"
   },
   {
     "activity_id":"i183367263",
@@ -2241,7 +2308,8 @@
     "device_avg_temp_c":29.6,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367263"
   },
   {
     "activity_id":"i183367268",
@@ -2274,7 +2342,8 @@
     "device_avg_temp_c":24.4,
     "device_min_temp_c":23.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367268"
   },
   {
     "activity_id":"i183367271",
@@ -2307,7 +2376,8 @@
     "device_avg_temp_c":29.6,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367271"
   },
   {
     "activity_id":"i183367274",
@@ -2340,7 +2410,8 @@
     "device_avg_temp_c":20.1,
     "device_min_temp_c":18.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367274"
   },
   {
     "activity_id":"i183367277",
@@ -2373,7 +2444,8 @@
     "device_avg_temp_c":24.9,
     "device_min_temp_c":24.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367277"
   },
   {
     "activity_id":"i183367282",
@@ -2406,7 +2478,8 @@
     "device_avg_temp_c":29.0,
     "device_min_temp_c":27.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367282"
   },
   {
     "activity_id":"i183367288",
@@ -2439,7 +2512,8 @@
     "device_avg_temp_c":22.0,
     "device_min_temp_c":20.0,
     "device_max_temp_c":25.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367288"
   },
   {
     "activity_id":"i183367294",
@@ -2472,7 +2546,8 @@
     "device_avg_temp_c":28.2,
     "device_min_temp_c":27.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367294"
   },
   {
     "activity_id":"i183367298",
@@ -2505,7 +2580,8 @@
     "device_avg_temp_c":24.4,
     "device_min_temp_c":23.0,
     "device_max_temp_c":25.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367298"
   },
   {
     "activity_id":"i183367304",
@@ -2538,7 +2614,8 @@
     "device_avg_temp_c":25.5,
     "device_min_temp_c":23.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367304"
   },
   {
     "activity_id":"i183367309",
@@ -2571,7 +2648,8 @@
     "device_avg_temp_c":27.4,
     "device_min_temp_c":26.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367309"
   },
   {
     "activity_id":"i183367314",
@@ -2604,7 +2682,8 @@
     "device_avg_temp_c":23.5,
     "device_min_temp_c":20.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367314"
   },
   {
     "activity_id":"i183367331",
@@ -2637,7 +2716,8 @@
     "device_avg_temp_c":24.4,
     "device_min_temp_c":22.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367331"
   },
   {
     "activity_id":"i183367337",
@@ -2670,7 +2750,8 @@
     "device_avg_temp_c":25.7,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367337"
   },
   {
     "activity_id":"i183367339",
@@ -2703,7 +2784,8 @@
     "device_avg_temp_c":26.7,
     "device_min_temp_c":24.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367339"
   },
   {
     "activity_id":"i183367342",
@@ -2736,7 +2818,8 @@
     "device_avg_temp_c":24.8,
     "device_min_temp_c":23.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367342"
   },
   {
     "activity_id":"i183367344",
@@ -2769,7 +2852,8 @@
     "device_avg_temp_c":24.2,
     "device_min_temp_c":21.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367344"
   },
   {
     "activity_id":"i183367349",
@@ -2802,7 +2886,8 @@
     "device_avg_temp_c":24.0,
     "device_min_temp_c":21.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367349"
   },
   {
     "activity_id":"i183367353",
@@ -2835,7 +2920,8 @@
     "device_avg_temp_c":26.5,
     "device_min_temp_c":25.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367353"
   },
   {
     "activity_id":"i183367365",
@@ -2868,7 +2954,8 @@
     "device_avg_temp_c":25.5,
     "device_min_temp_c":24.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367365"
   },
   {
     "activity_id":"i183367369",
@@ -2901,7 +2988,8 @@
     "device_avg_temp_c":26.0,
     "device_min_temp_c":24.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367369"
   },
   {
     "activity_id":"i183367374",
@@ -2934,7 +3022,8 @@
     "device_avg_temp_c":26.9,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367374"
   },
   {
     "activity_id":"i183367393",
@@ -2967,7 +3056,8 @@
     "device_avg_temp_c":27.0,
     "device_min_temp_c":26.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367393"
   },
   {
     "activity_id":"i183367394",
@@ -3000,7 +3090,8 @@
     "device_avg_temp_c":20.9,
     "device_min_temp_c":20.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367394"
   },
   {
     "activity_id":"i183367396",
@@ -3033,7 +3124,8 @@
     "device_avg_temp_c":24.1,
     "device_min_temp_c":22.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367396"
   },
   {
     "activity_id":"i183367401",
@@ -3066,7 +3158,8 @@
     "device_avg_temp_c":23.3,
     "device_min_temp_c":22.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367401"
   },
   {
     "activity_id":"i183367405",
@@ -3099,7 +3192,8 @@
     "device_avg_temp_c":24.5,
     "device_min_temp_c":22.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367405"
   },
   {
     "activity_id":"i183367409",
@@ -3132,7 +3226,8 @@
     "device_avg_temp_c":23.1,
     "device_min_temp_c":21.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367409"
   },
   {
     "activity_id":"i183367415",
@@ -3165,7 +3260,8 @@
     "device_avg_temp_c":22.7,
     "device_min_temp_c":21.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367415"
   },
   {
     "activity_id":"i183367418",
@@ -3198,7 +3294,8 @@
     "device_avg_temp_c":26.6,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367418"
   },
   {
     "activity_id":"i183367422",
@@ -3231,7 +3328,8 @@
     "device_avg_temp_c":23.8,
     "device_min_temp_c":21.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367422"
   },
   {
     "activity_id":"i183367435",
@@ -3264,7 +3362,8 @@
     "device_avg_temp_c":25.0,
     "device_min_temp_c":24.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367435"
   },
   {
     "activity_id":"i183367440",
@@ -3297,7 +3396,8 @@
     "device_avg_temp_c":25.5,
     "device_min_temp_c":23.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367440"
   },
   {
     "activity_id":"i183367442",
@@ -3330,7 +3430,8 @@
     "device_avg_temp_c":19.0,
     "device_min_temp_c":17.0,
     "device_max_temp_c":21.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367442"
   },
   {
     "activity_id":"i183367445",
@@ -3363,7 +3464,8 @@
     "device_avg_temp_c":27.0,
     "device_min_temp_c":26.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367445"
   },
   {
     "activity_id":"i183367451",
@@ -3396,7 +3498,8 @@
     "device_avg_temp_c":25.8,
     "device_min_temp_c":24.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367451"
   },
   {
     "activity_id":"i183367457",
@@ -3429,7 +3532,8 @@
     "device_avg_temp_c":20.3,
     "device_min_temp_c":17.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367457"
   },
   {
     "activity_id":"i183367461",
@@ -3462,7 +3566,8 @@
     "device_avg_temp_c":25.4,
     "device_min_temp_c":24.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367461"
   },
   {
     "activity_id":"i183367467",
@@ -3495,7 +3600,8 @@
     "device_avg_temp_c":22.1,
     "device_min_temp_c":20.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367467"
   },
   {
     "activity_id":"i183367480",
@@ -3528,7 +3634,8 @@
     "device_avg_temp_c":26.8,
     "device_min_temp_c":25.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367480"
   },
   {
     "activity_id":"i183367482",
@@ -3561,7 +3668,8 @@
     "device_avg_temp_c":20.1,
     "device_min_temp_c":19.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367482"
   },
   {
     "activity_id":"i183367486",
@@ -3594,7 +3702,8 @@
     "device_avg_temp_c":18.9,
     "device_min_temp_c":18.0,
     "device_max_temp_c":19.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367486"
   },
   {
     "activity_id":"i183367487",
@@ -3627,7 +3736,8 @@
     "device_avg_temp_c":25.2,
     "device_min_temp_c":24.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367487"
   },
   {
     "activity_id":"i183367497",
@@ -3660,7 +3770,8 @@
     "device_avg_temp_c":22.8,
     "device_min_temp_c":22.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367504"
   },
   {
     "activity_id":"i183367504",
@@ -3693,7 +3804,8 @@
     "device_avg_temp_c":23.0,
     "device_min_temp_c":23.0,
     "device_max_temp_c":23.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367504"
   },
   {
     "activity_id":"i183366782",
@@ -3726,7 +3838,8 @@
     "device_avg_temp_c":26.6,
     "device_min_temp_c":25.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366782"
   },
   {
     "activity_id":"i183366785",
@@ -3759,7 +3872,8 @@
     "device_avg_temp_c":18.5,
     "device_min_temp_c":18.0,
     "device_max_temp_c":21.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366785"
   },
   {
     "activity_id":"i183366787",
@@ -3792,7 +3906,8 @@
     "device_avg_temp_c":27.7,
     "device_min_temp_c":27.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366787"
   },
   {
     "activity_id":"i183366788",
@@ -3825,7 +3940,8 @@
     "device_avg_temp_c":21.4,
     "device_min_temp_c":21.0,
     "device_max_temp_c":25.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366788"
   },
   {
     "activity_id":"i183366792",
@@ -3858,7 +3974,8 @@
     "device_avg_temp_c":18.0,
     "device_min_temp_c":18.0,
     "device_max_temp_c":19.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366792"
   },
   {
     "activity_id":"i183366799",
@@ -3891,7 +4008,8 @@
     "device_avg_temp_c":16.4,
     "device_min_temp_c":14.0,
     "device_max_temp_c":18.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366799"
   },
   {
     "activity_id":"i183366803",
@@ -3924,7 +4042,8 @@
     "device_avg_temp_c":19.1,
     "device_min_temp_c":17.0,
     "device_max_temp_c":20.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366803"
   },
   {
     "activity_id":"i183366804",
@@ -3957,7 +4076,8 @@
     "device_avg_temp_c":28.7,
     "device_min_temp_c":26.0,
     "device_max_temp_c":32.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366804"
   },
   {
     "activity_id":"i183366809",
@@ -3990,7 +4110,8 @@
     "device_avg_temp_c":17.1,
     "device_min_temp_c":16.0,
     "device_max_temp_c":18.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366809"
   },
   {
     "activity_id":"i183366813",
@@ -4023,7 +4144,8 @@
     "device_avg_temp_c":29.1,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366813"
   },
   {
     "activity_id":"i183366818",
@@ -4056,7 +4178,8 @@
     "device_avg_temp_c":24.5,
     "device_min_temp_c":24.0,
     "device_max_temp_c":25.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366818"
   },
   {
     "activity_id":"i183366823",
@@ -4089,7 +4212,8 @@
     "device_avg_temp_c":27.8,
     "device_min_temp_c":27.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366823"
   },
   {
     "activity_id":"i183366827",
@@ -4122,7 +4246,8 @@
     "device_avg_temp_c":28.9,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366827"
   },
   {
     "activity_id":"i183366829",
@@ -4155,7 +4280,8 @@
     "device_avg_temp_c":35.5,
     "device_min_temp_c":34.0,
     "device_max_temp_c":36.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366829"
   },
   {
     "activity_id":"i183366831",
@@ -4188,7 +4314,8 @@
     "device_avg_temp_c":29.1,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366831"
   },
   {
     "activity_id":"i183366834",
@@ -4221,7 +4348,8 @@
     "device_avg_temp_c":25.9,
     "device_min_temp_c":25.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366834"
   },
   {
     "activity_id":"i183366837",
@@ -4254,7 +4382,8 @@
     "device_avg_temp_c":25.9,
     "device_min_temp_c":25.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366837"
   },
   {
     "activity_id":"i183366714",
@@ -4287,7 +4416,8 @@
     "device_avg_temp_c":22.8,
     "device_min_temp_c":21.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366714"
   },
   {
     "activity_id":"i183366722",
@@ -4320,7 +4450,8 @@
     "device_avg_temp_c":22.6,
     "device_min_temp_c":18.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366722"
   },
   {
     "activity_id":"i183366726",
@@ -4353,7 +4484,8 @@
     "device_avg_temp_c":31.3,
     "device_min_temp_c":30.0,
     "device_max_temp_c":34.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366726"
   },
   {
     "activity_id":"i183366728",
@@ -4386,7 +4518,8 @@
     "device_avg_temp_c":26.2,
     "device_min_temp_c":25.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366728"
   },
   {
     "activity_id":"i183366730",
@@ -4419,7 +4552,8 @@
     "device_avg_temp_c":25.0,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366730"
   },
   {
     "activity_id":"i183366733",
@@ -4452,7 +4586,8 @@
     "device_avg_temp_c":26.3,
     "device_min_temp_c":25.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366733"
   },
   {
     "activity_id":"i183366735",
@@ -4485,7 +4620,8 @@
     "device_avg_temp_c":32.2,
     "device_min_temp_c":31.0,
     "device_max_temp_c":34.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366735"
   },
   {
     "activity_id":"i183366743",
@@ -4518,7 +4654,8 @@
     "device_avg_temp_c":32.2,
     "device_min_temp_c":32.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366743"
   },
   {
     "activity_id":"i183366745",
@@ -4551,7 +4688,8 @@
     "device_avg_temp_c":31.1,
     "device_min_temp_c":30.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366745"
   },
   {
     "activity_id":"i183366749",
@@ -4584,7 +4722,8 @@
     "device_avg_temp_c":31.1,
     "device_min_temp_c":30.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366749"
   },
   {
     "activity_id":"i183366751",
@@ -4617,7 +4756,8 @@
     "device_avg_temp_c":31.0,
     "device_min_temp_c":29.0,
     "device_max_temp_c":33.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366751"
   },
   {
     "activity_id":"i183366752",
@@ -4650,7 +4790,8 @@
     "device_avg_temp_c":32.9,
     "device_min_temp_c":31.0,
     "device_max_temp_c":36.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366752"
   },
   {
     "activity_id":"i183366754",
@@ -4683,7 +4824,8 @@
     "device_avg_temp_c":27.3,
     "device_min_temp_c":27.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366754"
   },
   {
     "activity_id":"i183366755",
@@ -4716,7 +4858,8 @@
     "device_avg_temp_c":23.1,
     "device_min_temp_c":21.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366755"
   },
   {
     "activity_id":"i183366758",
@@ -4749,7 +4892,8 @@
     "device_avg_temp_c":23.8,
     "device_min_temp_c":21.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366760"
   },
   {
     "activity_id":"i183366760",
@@ -4782,7 +4926,8 @@
     "device_avg_temp_c":26.1,
     "device_min_temp_c":26.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366760"
   },
   {
     "activity_id":"i183366899",
@@ -4815,7 +4960,8 @@
     "device_avg_temp_c":29.4,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366899"
   },
   {
     "activity_id":"i183366913",
@@ -4848,7 +4994,8 @@
     "device_avg_temp_c":29.0,
     "device_min_temp_c":28.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366913"
   },
   {
     "activity_id":"i183366935",
@@ -4881,7 +5028,8 @@
     "device_avg_temp_c":26.8,
     "device_min_temp_c":26.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366935"
   },
   {
     "activity_id":"i183366941",
@@ -4914,7 +5062,8 @@
     "device_avg_temp_c":25.7,
     "device_min_temp_c":24.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366941"
   },
   {
     "activity_id":"i183366945",
@@ -4947,7 +5096,8 @@
     "device_avg_temp_c":30.5,
     "device_min_temp_c":30.0,
     "device_max_temp_c":32.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366945"
   },
   {
     "activity_id":"i183366950",
@@ -4980,7 +5130,8 @@
     "device_avg_temp_c":29.7,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366950"
   },
   {
     "activity_id":"i183366957",
@@ -5013,7 +5164,8 @@
     "device_avg_temp_c":32.4,
     "device_min_temp_c":30.0,
     "device_max_temp_c":37.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366957"
   },
   {
     "activity_id":"i183366960",
@@ -5046,7 +5198,8 @@
     "device_avg_temp_c":25.2,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366960"
   },
   {
     "activity_id":"i183366967",
@@ -5079,7 +5232,8 @@
     "device_avg_temp_c":29.2,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366967"
   },
   {
     "activity_id":"i183366970",
@@ -5112,7 +5266,8 @@
     "device_avg_temp_c":26.6,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366970"
   },
   {
     "activity_id":"i183366975",
@@ -5145,7 +5300,8 @@
     "device_avg_temp_c":27.2,
     "device_min_temp_c":26.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366975"
   },
   {
     "activity_id":"i183366979",
@@ -5178,7 +5334,8 @@
     "device_avg_temp_c":25.5,
     "device_min_temp_c":24.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366979"
   },
   {
     "activity_id":"i183366987",
@@ -5211,7 +5368,8 @@
     "device_avg_temp_c":27.9,
     "device_min_temp_c":27.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366987"
   },
   {
     "activity_id":"i183366989",
@@ -5244,7 +5402,8 @@
     "device_avg_temp_c":25.8,
     "device_min_temp_c":25.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366989"
   },
   {
     "activity_id":"i183366991",
@@ -5277,7 +5436,8 @@
     "device_avg_temp_c":29.6,
     "device_min_temp_c":29.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366991"
   },
   {
     "activity_id":"i183366994",
@@ -5310,7 +5470,8 @@
     "device_avg_temp_c":28.7,
     "device_min_temp_c":28.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183366994"
   },
   {
     "activity_id":"i183366997",
@@ -5343,7 +5504,8 @@
     "device_avg_temp_c":27.6,
     "device_min_temp_c":25.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183366997"
   },
   {
     "activity_id":"i183367002",
@@ -5376,7 +5538,8 @@
     "device_avg_temp_c":26.7,
     "device_min_temp_c":25.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367002"
   },
   {
     "activity_id":"i183367006",
@@ -5409,7 +5572,8 @@
     "device_avg_temp_c":24.5,
     "device_min_temp_c":23.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367006"
   },
   {
     "activity_id":"i183367008",
@@ -5442,7 +5606,8 @@
     "device_avg_temp_c":24.4,
     "device_min_temp_c":22.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367008"
   },
   {
     "activity_id":"i183367014",
@@ -5475,7 +5640,8 @@
     "device_avg_temp_c":28.6,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367014"
   },
   {
     "activity_id":"i183367017",
@@ -5508,7 +5674,8 @@
     "device_avg_temp_c":25.0,
     "device_min_temp_c":24.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367017"
   },
   {
     "activity_id":"i183367020",
@@ -5541,7 +5708,8 @@
     "device_avg_temp_c":28.8,
     "device_min_temp_c":28.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367020"
   },
   {
     "activity_id":"i183367040",
@@ -5574,7 +5742,8 @@
     "device_avg_temp_c":23.3,
     "device_min_temp_c":23.0,
     "device_max_temp_c":24.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367040"
   },
   {
     "activity_id":"i183367042",
@@ -5607,7 +5776,8 @@
     "device_avg_temp_c":28.6,
     "device_min_temp_c":27.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367042"
   },
   {
     "activity_id":"i183367045",
@@ -5640,7 +5810,8 @@
     "device_avg_temp_c":22.0,
     "device_min_temp_c":22.0,
     "device_max_temp_c":22.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367045"
   },
   {
     "activity_id":"i183367048",
@@ -5673,7 +5844,8 @@
     "device_avg_temp_c":24.8,
     "device_min_temp_c":22.0,
     "device_max_temp_c":29.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367048"
   },
   {
     "activity_id":"i183367057",
@@ -5706,7 +5878,8 @@
     "device_avg_temp_c":24.0,
     "device_min_temp_c":22.0,
     "device_max_temp_c":27.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367057"
   },
   {
     "activity_id":"i183367071",
@@ -5739,7 +5912,8 @@
     "device_avg_temp_c":27.5,
     "device_min_temp_c":25.0,
     "device_max_temp_c":31.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367071"
   },
   {
     "activity_id":"i183367084",
@@ -5772,7 +5946,8 @@
     "device_avg_temp_c":26.6,
     "device_min_temp_c":23.0,
     "device_max_temp_c":30.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367084"
   },
   {
     "activity_id":"i183367102",
@@ -5805,7 +5980,8 @@
     "device_avg_temp_c":23.1,
     "device_min_temp_c":21.0,
     "device_max_temp_c":26.0,
-    "device_name":"Garmin Forerunner 165"
+    "device_name":"Garmin Forerunner 165",
+    "session_id":"i183367102"
   },
   {
     "activity_id":"i183367110",
@@ -5838,7 +6014,8 @@
     "device_avg_temp_c":15.5,
     "device_min_temp_c":15.0,
     "device_max_temp_c":20.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367110"
   },
   {
     "activity_id":"i183367115",
@@ -5871,6 +6048,7 @@
     "device_avg_temp_c":26.2,
     "device_min_temp_c":22.0,
     "device_max_temp_c":28.0,
-    "device_name":"Garmin Edge 830"
+    "device_name":"Garmin Edge 830",
+    "session_id":"i183367115"
   }
 ]

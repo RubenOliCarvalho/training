@@ -29,6 +29,9 @@ select
     device_avg_temp_c,
     device_min_temp_c,
     device_max_temp_c,
-    device_name
+    device_name,
+    -- Recordings of one session (device stopped mid-session) share a session_id.
+    s.session_id
 from {{ ref('stg_intervals_activities') }}
+join {{ ref('int_activity_sessions') }} s using (activity_id)
 order by start_date_local desc

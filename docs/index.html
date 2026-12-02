@@ -1375,25 +1375,117 @@ const lapShading = {
   },
 };
 
+// A session recorded in several parts (device stopped mid-session) shares a
+// session_id (int_activity_sessions: same sport, <= 10 min gap). Merge the parts
+// into one activity-like row; drawSession then shows one chart.
+const sumOrNull = (rows, key) => rows.some(r => r[key] != null) ? rows.reduce((t, r) => t + (r[key] || 0), 0) : null;
+function timeWeighted(rows, key) {
+  const valid = rows.filter(r => r[key] != null && r.moving_time_min);
+  const mins = valid.reduce((t, r) => t + r.moving_time_min, 0);
+  return mins ? valid.reduce((t, r) => t + r[key] * r.moving_time_min, 0) / mins : null;
+}
+function mergeSessionParts(parts) {
+  if (parts.length === 1) return { ...parts[0], parts };
+  const main = parts.reduce((best, a) => ((a.moving_time_min || 0) > (best.moving_time_min || 0) ? a : best));
+  return {
+    ...main,
+    activity_id: parts[0].session_id,
+    start_date_local: parts[0].start_date_local,
+    moving_time_min: sumOrNull(parts, "moving_time_min"),
+    distance_km: sumOrNull(parts, "distance_km"),
+    elevation_gain_m: sumOrNull(parts, "elevation_gain_m"),
+    avg_heartrate: timeWeighted(parts, "avg_heartrate"),
+    max_heartrate: Math.max(...parts.map(a => a.max_heartrate || 0)) || null,
+    avg_watts: timeWeighted(parts, "avg_watts"),
+    weighted_avg_watts: null,  // recomputed from the merged power stream
+    decoupling: null,          // not meaningful across a break
+    training_load: sumOrNull(parts, "training_load"),
+    calories: sumOrNull(parts, "calories"),
+    parts,
+  };
+}
+
+// Joins the parts' 5-second streams on one time axis (offset by each part's start).
+// A null sample at each break keeps the lines from bridging the gap. Distance and
+// elevation continue from the previous part's last value. Laps are offset too; a
+// part without laps becomes one lap so the table shows the parts.
+function mergeStreams(parts, streams) {
+  if (parts.length === 1) return streams[0];
+  const t0 = Date.parse(parts[0].start_date_local);
+  const sample = streams[0].sample_secs;
+  const keys = [...new Set(streams.flatMap(s => Object.keys(s)))]
+    .filter(k => Array.isArray(s0(k)) && k !== "laps" && k !== "t");
+  function s0(k) { return streams.map(s => s[k]).find(v => v != null); }
+  const out = { t: [], laps: [], sample_secs: sample };
+  keys.forEach(k => { out[k] = []; });
+  streams.forEach((s, i) => {
+    const offset = (Date.parse(parts[i].start_date_local) - t0) / 1000;
+    if (i > 0) {
+      out.t.push(out.t[out.t.length - 1] + sample);
+      keys.forEach(k => out[k].push(null));
+    }
+    const carry = {};
+    ["dist", "elev"].forEach(k => {
+      const prev = (out[k] || []).filter(v => v != null);
+      carry[k] = i > 0 && prev.length ? prev[prev.length - 1] : 0;
+    });
+    out.t.push(...s.t.map(t => t + offset));
+    keys.forEach(k => {
+      const v = s[k] || s.t.map(() => null);
+      out[k].push(...(k in carry ? v.map(x => (x == null ? null : x + carry[k])) : v));
+    });
+    const a = parts[i];
+    const laps = (s.laps || []).filter(l => l.end > l.start);
+    const partLaps = laps.length ? laps : [{
+      start: 0, end: s.t[s.t.length - 1], avg_hr: a.avg_heartrate, max_hr: a.max_heartrate,
+      avg_watts: a.avg_watts, avg_cadence: a.avg_cadence, gain_m: a.elevation_gain_m,
+      avg_speed: a.distance_km && a.moving_time_min ? (a.distance_km * 1000) / (a.moving_time_min * 60) : null,
+    }];
+    out.laps.push(...partLaps.map(l => ({ ...l, start: l.start + offset, end: l.end + offset })));
+  });
+  return out;
+}
+
+// Normalized power from the 5-second power stream (30-second rolling mean, 4th power).
+// Approximate (intervals.icu uses 1-second data).
+function normalizedPower(watts, sampleSecs) {
+  const size = Math.max(1, Math.round(30 / sampleSecs));
+  const rolled = [];
+  for (let i = size - 1; i < watts.length; i++) {
+    const win = watts.slice(i - size + 1, i + 1);
+    if (win.some(w => w == null)) continue;
+    rolled.push(win.reduce((t, w) => t + w, 0) / size);
+  }
+  return rolled.length ? Math.pow(rolled.reduce((t, w) => t + w ** 4, 0) / rolled.length, 0.25) : null;
+}
+
 function renderSession(acts) {
   const box = document.getElementById("session");
   const body = document.getElementById("session-body");
   const token = ++sessionToken;
   if (sessionChart) { sessionChart.destroy(); sessionChart = null; }
-  const list = [...acts].sort((a, b) => a.start_date_local.localeCompare(b.start_date_local));
+  const groups = new Map();
+  [...acts].sort((a, b) => a.start_date_local.localeCompare(b.start_date_local)).forEach(a => {
+    const id = a.session_id || a.activity_id;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push({ ...a, session_id: id });
+  });
+  const list = [...groups.values()].map(mergeSessionParts);
   if (!list.length) { box.hidden = true; return; }
   box.hidden = false;
+  const hasData = a => a.parts.some(p => STREAM_IDS.has(p.activity_id));
 
   // Default to the longest session with recorded data.
   if (!list.some(a => a.activity_id === sessionSelected)) {
-    const withData = list.filter(a => STREAM_IDS.has(a.activity_id));
+    const withData = list.filter(hasData);
     sessionSelected = (withData.length ? withData : list)
       .reduce((best, a) => ((a.moving_time_min || 0) > (best.moving_time_min || 0) ? a : best)).activity_id;
   }
   const picker = document.getElementById("session-picker");
   picker.innerHTML = list.length < 2 ? "" : list.map(a =>
     `<button data-id="${a.activity_id}" class="${a.activity_id === sessionSelected ? "active" : ""}">` +
-    `${ACTIVITY_ICONS[a.activity_type] || "•"} ${a.start_date_local.slice(11, 16)} ${escapeHTML(a.activity_name)}</button>`).join("");
+    `${ACTIVITY_ICONS[a.activity_type] || "•"} ${a.start_date_local.slice(11, 16)} ${escapeHTML(a.activity_name)}` +
+    `${a.parts.length > 1 ? ` (${a.parts.length} parts)` : ""}</button>`).join("");
   picker.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     sessionSelected = b.dataset.id;
     renderSession(acts);
@@ -1401,13 +1493,20 @@ function renderSession(acts) {
 
   const act = list.find(a => a.activity_id === sessionSelected);
   document.getElementById("session-title").textContent = `Session detail · ${act.activity_name}`;
-  if (!STREAM_IDS.has(act.activity_id)) {
+  if (!hasData(act)) {
     body.innerHTML = `<p class="empty">No recorded time series for this activity (manual entry or no sensor data).</p>`;
     return;
   }
+  // Parts without a stream file (e.g. an 8-second false start) are left out of the chart.
+  const parts = act.parts.filter(p => STREAM_IDS.has(p.activity_id));
   body.innerHTML = `<p class="empty">Loading…</p>`;
-  loadStreams(act.activity_id)
-    .then(s => { if (token === sessionToken) drawSession(act, s); })
+  Promise.all(parts.map(p => loadStreams(p.activity_id)))
+    .then(streams => {
+      if (token !== sessionToken) return;
+      const s = mergeStreams(parts, streams);
+      if (parts.length > 1 && s.watts) act.weighted_avg_watts = normalizedPower(s.watts, s.sample_secs);
+      drawSession(act, s);
+    })
     .catch(err => { if (token === sessionToken) body.innerHTML = `<p class="empty">${escapeHTML(err.message)}</p>`; });
 }
 
@@ -1498,6 +1597,7 @@ function drawSession(act, s) {
     </table></div>`;
 
   const notes = ["Click a legend item to show or hide it."];
+  if (act.parts && act.parts.length > 1) notes.push(`Recorded in ${act.parts.length} parts (device stopped mid-session), shown as one session; the break is left blank. HR drift isn't shown across a break; NP is estimated from 5-second data.`);
   if (laps.length > 1) notes.push("Shaded bands are laps / workout steps; amber average HR in the table = above the easy cap.");
   if (foot && pace) notes.push("Pace is a 30-second average from GPS, so short changes (walk to run) show with a small delay.");
   if (act.activity_date.slice(0, 10) < ZONES_CHANGED) notes.push("Recorded before 25 Nov 2026: intervals.icu capped heart rate at the old max of 173.");
@@ -1548,7 +1648,7 @@ async function main() {
     ["planned", "weekly_plan", "ride_progress", "run_progress"].map(n => loadJSON(n).catch(() => [])));
 
   document.getElementById("subtitle").textContent =
-    `${daily.length} days tracked · ${activities.length} activities · updated ${daily[daily.length - 1].calendar_date.slice(0,10)}`;
+    `${daily.length} days tracked · ${new Set(activities.map(a => a.session_id || a.activity_id)).size} activities · updated ${daily[daily.length - 1].calendar_date.slice(0,10)}`;
 
   const latest = daily[daily.length - 1];
   const latestWeek = weekly[weekly.length - 1];

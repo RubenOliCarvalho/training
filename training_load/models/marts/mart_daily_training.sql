@@ -7,15 +7,17 @@ with training as (
 daily_activity_agg as (
 
     select
-        start_date_local::date as activity_date,
-        count(*) as activity_count,
+        a.start_date_local::date as activity_date,
+        -- Sessions, not recordings: a device stopped mid-session counts once.
+        count(distinct s.session_id) as activity_count,
         sum(calories) as total_calories,
         sum(distance_km) as total_distance_km,
         sum(moving_time_min) as total_moving_time_min,
         sum(avg_heartrate * moving_time_min)
          / nullif(sum(moving_time_min) filter (where avg_heartrate is not null), 0)
         as avg_heartrate_weighted
-    from {{ ref('stg_intervals_activities') }}
+    from {{ ref('stg_intervals_activities') }} a
+    join {{ ref('int_activity_sessions') }} s using (activity_id)
     group by 1
 
 ),
