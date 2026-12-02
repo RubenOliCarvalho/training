@@ -253,27 +253,6 @@
     "activity_ids":null
   },
   {
-    "event_id":157714679,
-    "event_date":"2026-12-04T00:00:00.000",
-    "week_start":"2026-11-30T00:00:00.000",
-    "sport_family":"Ride",
-    "event_type":"VirtualRide",
-    "event_name":"Bike W2 Fri - Endurance",
-    "planned_min":45.0,
-    "status":"upcoming",
-    "activity_id":null,
-    "matched_by":null,
-    "activity_name":null,
-    "actual_min":null,
-    "duration_pct":null,
-    "avg_heartrate":null,
-    "max_heartrate":null,
-    "avg_watts":null,
-    "mins_over_hr_cap":null,
-    "hr_cap_applies":true,
-    "activity_ids":null
-  },
-  {
     "event_id":157425419,
     "event_date":"2026-12-05T00:00:00.000",
     "week_start":"2026-11-30T00:00:00.000",
