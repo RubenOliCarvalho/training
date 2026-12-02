@@ -187,7 +187,7 @@
     "event_type":"VirtualRide",
     "event_name":"Bike W2 Wed - Endurance",
     "planned_min":40.0,
-    "status":"upcoming",
+    "status":"today",
     "activity_id":null,
     "matched_by":null,
     "activity_name":null,
