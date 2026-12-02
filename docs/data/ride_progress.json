@@ -17,7 +17,7 @@
     "ftp_w":181.0,
     "best_1m_w":296,
     "best_5m_w":211,
-    "best_20m_w":185,
+    "best_20m_w":185.0,
     "device_avg_temp_c":26.2,
     "trainer":null
   },
@@ -39,7 +39,7 @@
     "ftp_w":181.0,
     "best_1m_w":310,
     "best_5m_w":220,
-    "best_20m_w":201,
+    "best_20m_w":201.0,
     "device_avg_temp_c":15.5,
     "trainer":null
   },
@@ -61,7 +61,7 @@
     "ftp_w":181.0,
     "best_1m_w":157,
     "best_5m_w":153,
-    "best_20m_w":151,
+    "best_20m_w":151.0,
     "device_avg_temp_c":22.0,
     "trainer":true
   },
@@ -83,7 +83,7 @@
     "ftp_w":181.0,
     "best_1m_w":156,
     "best_5m_w":153,
-    "best_20m_w":149,
+    "best_20m_w":149.0,
     "device_avg_temp_c":23.3,
     "trainer":true
   },
@@ -105,7 +105,7 @@
     "ftp_w":181.0,
     "best_1m_w":160,
     "best_5m_w":156,
-    "best_20m_w":153,
+    "best_20m_w":153.0,
     "device_avg_temp_c":25.0,
     "trainer":true
   },
@@ -127,7 +127,7 @@
     "ftp_w":181.0,
     "best_1m_w":143,
     "best_5m_w":135,
-    "best_20m_w":131,
+    "best_20m_w":131.0,
     "device_avg_temp_c":28.7,
     "trainer":true
   },
@@ -149,7 +149,7 @@
     "ftp_w":181.0,
     "best_1m_w":178,
     "best_5m_w":173,
-    "best_20m_w":169,
+    "best_20m_w":169.0,
     "device_avg_temp_c":29.2,
     "trainer":true
   },
@@ -171,7 +171,7 @@
     "ftp_w":181.0,
     "best_1m_w":142,
     "best_5m_w":137,
-    "best_20m_w":134,
+    "best_20m_w":134.0,
     "device_avg_temp_c":29.7,
     "trainer":true
   },
@@ -193,7 +193,7 @@
     "ftp_w":181.0,
     "best_1m_w":256,
     "best_5m_w":190,
-    "best_20m_w":155,
+    "best_20m_w":155.0,
     "device_avg_temp_c":23.8,
     "trainer":null
   },
@@ -215,7 +215,7 @@
     "ftp_w":181.0,
     "best_1m_w":296,
     "best_5m_w":197,
-    "best_20m_w":153,
+    "best_20m_w":153.0,
     "device_avg_temp_c":23.1,
     "trainer":null
   },
@@ -237,7 +237,7 @@
     "ftp_w":181.0,
     "best_1m_w":158,
     "best_5m_w":138,
-    "best_20m_w":103,
+    "best_20m_w":103.0,
     "device_avg_temp_c":25.9,
     "trainer":true
   },
@@ -259,7 +259,7 @@
     "ftp_w":181.0,
     "best_1m_w":260,
     "best_5m_w":235,
-    "best_20m_w":153,
+    "best_20m_w":153.0,
     "device_avg_temp_c":25.9,
     "trainer":true
   },
@@ -281,7 +281,7 @@
     "ftp_w":181.0,
     "best_1m_w":163,
     "best_5m_w":129,
-    "best_20m_w":123,
+    "best_20m_w":123.0,
     "device_avg_temp_c":29.1,
     "trainer":true
   },
@@ -303,7 +303,7 @@
     "ftp_w":181.0,
     "best_1m_w":148,
     "best_5m_w":133,
-    "best_20m_w":130,
+    "best_20m_w":130.0,
     "device_avg_temp_c":35.5,
     "trainer":true
   },
@@ -325,7 +325,7 @@
     "ftp_w":181.0,
     "best_1m_w":160,
     "best_5m_w":121,
-    "best_20m_w":108,
+    "best_20m_w":108.0,
     "device_avg_temp_c":28.9,
     "trainer":true
   },
@@ -347,7 +347,7 @@
     "ftp_w":181.0,
     "best_1m_w":223,
     "best_5m_w":172,
-    "best_20m_w":144,
+    "best_20m_w":144.0,
     "device_avg_temp_c":27.8,
     "trainer":true
   },
@@ -369,7 +369,7 @@
     "ftp_w":181.0,
     "best_1m_w":105,
     "best_5m_w":86,
-    "best_20m_w":80,
+    "best_20m_w":80.0,
     "device_avg_temp_c":24.5,
     "trainer":true
   },
@@ -391,7 +391,7 @@
     "ftp_w":181.0,
     "best_1m_w":184,
     "best_5m_w":130,
-    "best_20m_w":109,
+    "best_20m_w":109.0,
     "device_avg_temp_c":29.1,
     "trainer":true
   },
@@ -413,7 +413,7 @@
     "ftp_w":181.0,
     "best_1m_w":142,
     "best_5m_w":134,
-    "best_20m_w":124,
+    "best_20m_w":124.0,
     "device_avg_temp_c":17.1,
     "trainer":true
   },
@@ -435,7 +435,7 @@
     "ftp_w":181.0,
     "best_1m_w":177,
     "best_5m_w":166,
-    "best_20m_w":152,
+    "best_20m_w":152.0,
     "device_avg_temp_c":19.1,
     "trainer":true
   },
@@ -457,7 +457,7 @@
     "ftp_w":181.0,
     "best_1m_w":162,
     "best_5m_w":130,
-    "best_20m_w":117,
+    "best_20m_w":117.0,
     "device_avg_temp_c":16.4,
     "trainer":true
   },
@@ -479,7 +479,7 @@
     "ftp_w":181.0,
     "best_1m_w":138,
     "best_5m_w":128,
-    "best_20m_w":122,
+    "best_20m_w":122.0,
     "device_avg_temp_c":18.0,
     "trainer":true
   },
@@ -501,7 +501,7 @@
     "ftp_w":181.0,
     "best_1m_w":147,
     "best_5m_w":127,
-    "best_20m_w":118,
+    "best_20m_w":118.0,
     "device_avg_temp_c":21.4,
     "trainer":true
   },
@@ -523,7 +523,7 @@
     "ftp_w":181.0,
     "best_1m_w":130,
     "best_5m_w":125,
-    "best_20m_w":116,
+    "best_20m_w":116.0,
     "device_avg_temp_c":18.5,
     "trainer":true
   },
@@ -545,7 +545,7 @@
     "ftp_w":181.0,
     "best_1m_w":128,
     "best_5m_w":122,
-    "best_20m_w":111,
+    "best_20m_w":111.0,
     "device_avg_temp_c":22.8,
     "trainer":true
   },
@@ -567,7 +567,7 @@
     "ftp_w":181.0,
     "best_1m_w":137,
     "best_5m_w":131,
-    "best_20m_w":123,
+    "best_20m_w":123.0,
     "device_avg_temp_c":18.9,
     "trainer":true
   },
@@ -589,7 +589,7 @@
     "ftp_w":181.0,
     "best_1m_w":267,
     "best_5m_w":197,
-    "best_20m_w":176,
+    "best_20m_w":176.0,
     "device_avg_temp_c":20.1,
     "trainer":null
   },
@@ -611,7 +611,7 @@
     "ftp_w":181.0,
     "best_1m_w":150,
     "best_5m_w":129,
-    "best_20m_w":118,
+    "best_20m_w":118.0,
     "device_avg_temp_c":20.3,
     "trainer":true
   },
@@ -633,7 +633,7 @@
     "ftp_w":181.0,
     "best_1m_w":138,
     "best_5m_w":134,
-    "best_20m_w":124,
+    "best_20m_w":124.0,
     "device_avg_temp_c":19.0,
     "trainer":true
   },
@@ -655,7 +655,7 @@
     "ftp_w":181.0,
     "best_1m_w":132,
     "best_5m_w":124,
-    "best_20m_w":118,
+    "best_20m_w":118.0,
     "device_avg_temp_c":20.9,
     "trainer":true
   },
@@ -677,7 +677,7 @@
     "ftp_w":181.0,
     "best_1m_w":128,
     "best_5m_w":125,
-    "best_20m_w":114,
+    "best_20m_w":114.0,
     "device_avg_temp_c":24.4,
     "trainer":true
   },
@@ -699,7 +699,7 @@
     "ftp_w":181.0,
     "best_1m_w":253,
     "best_5m_w":179,
-    "best_20m_w":153,
+    "best_20m_w":153.0,
     "device_avg_temp_c":20.8,
     "trainer":true
   },
@@ -721,7 +721,7 @@
     "ftp_w":181.0,
     "best_1m_w":140,
     "best_5m_w":129,
-    "best_20m_w":114,
+    "best_20m_w":114.0,
     "device_avg_temp_c":18.7,
     "trainer":true
   },
@@ -743,7 +743,7 @@
     "ftp_w":181.0,
     "best_1m_w":141,
     "best_5m_w":128,
-    "best_20m_w":119,
+    "best_20m_w":119.0,
     "device_avg_temp_c":20.7,
     "trainer":true
   },
@@ -765,7 +765,7 @@
     "ftp_w":181.0,
     "best_1m_w":129,
     "best_5m_w":123,
-    "best_20m_w":108,
+    "best_20m_w":108.0,
     "device_avg_temp_c":20.4,
     "trainer":true
   },
@@ -787,7 +787,7 @@
     "ftp_w":181.0,
     "best_1m_w":148,
     "best_5m_w":126,
-    "best_20m_w":118,
+    "best_20m_w":118.0,
     "device_avg_temp_c":21.1,
     "trainer":true
   },
@@ -809,7 +809,7 @@
     "ftp_w":181.0,
     "best_1m_w":143,
     "best_5m_w":132,
-    "best_20m_w":118,
+    "best_20m_w":118.0,
     "device_avg_temp_c":21.9,
     "trainer":true
   },
@@ -831,7 +831,7 @@
     "ftp_w":181.0,
     "best_1m_w":131,
     "best_5m_w":124,
-    "best_20m_w":116,
+    "best_20m_w":116.0,
     "device_avg_temp_c":19.4,
     "trainer":true
   },
@@ -853,7 +853,7 @@
     "ftp_w":181.0,
     "best_1m_w":126,
     "best_5m_w":125,
-    "best_20m_w":103,
+    "best_20m_w":103.0,
     "device_avg_temp_c":19.5,
     "trainer":true
   },
@@ -875,7 +875,7 @@
     "ftp_w":181.0,
     "best_1m_w":137,
     "best_5m_w":128,
-    "best_20m_w":121,
+    "best_20m_w":121.0,
     "device_avg_temp_c":18.9,
     "trainer":true
   },
@@ -897,7 +897,7 @@
     "ftp_w":181.0,
     "best_1m_w":169,
     "best_5m_w":154,
-    "best_20m_w":135,
+    "best_20m_w":135.0,
     "device_avg_temp_c":22.8,
     "trainer":true
   },
@@ -919,7 +919,7 @@
     "ftp_w":181.0,
     "best_1m_w":158,
     "best_5m_w":146,
-    "best_20m_w":134,
+    "best_20m_w":134.0,
     "device_avg_temp_c":25.6,
     "trainer":true
   },
@@ -941,7 +941,7 @@
     "ftp_w":181.0,
     "best_1m_w":169,
     "best_5m_w":145,
-    "best_20m_w":136,
+    "best_20m_w":136.0,
     "device_avg_temp_c":20.0,
     "trainer":true
   },
@@ -963,7 +963,7 @@
     "ftp_w":181.0,
     "best_1m_w":129,
     "best_5m_w":123,
-    "best_20m_w":117,
+    "best_20m_w":117.0,
     "device_avg_temp_c":20.4,
     "trainer":true
   },
@@ -985,7 +985,7 @@
     "ftp_w":181.0,
     "best_1m_w":152,
     "best_5m_w":136,
-    "best_20m_w":131,
+    "best_20m_w":131.0,
     "device_avg_temp_c":26.8,
     "trainer":true
   },
@@ -1007,7 +1007,7 @@
     "ftp_w":181.0,
     "best_1m_w":153,
     "best_5m_w":138,
-    "best_20m_w":133,
+    "best_20m_w":133.0,
     "device_avg_temp_c":22.4,
     "trainer":true
   },
@@ -1029,7 +1029,7 @@
     "ftp_w":181.0,
     "best_1m_w":136,
     "best_5m_w":129,
-    "best_20m_w":122,
+    "best_20m_w":122.0,
     "device_avg_temp_c":21.4,
     "trainer":true
   },
@@ -1051,7 +1051,7 @@
     "ftp_w":181.0,
     "best_1m_w":151,
     "best_5m_w":138,
-    "best_20m_w":125,
+    "best_20m_w":125.0,
     "device_avg_temp_c":29.2,
     "trainer":true
   },
@@ -1073,7 +1073,7 @@
     "ftp_w":181.0,
     "best_1m_w":208,
     "best_5m_w":167,
-    "best_20m_w":134,
+    "best_20m_w":134.0,
     "device_avg_temp_c":25.9,
     "trainer":true
   },
@@ -1095,7 +1095,7 @@
     "ftp_w":181.0,
     "best_1m_w":172,
     "best_5m_w":150,
-    "best_20m_w":111,
+    "best_20m_w":111.0,
     "device_avg_temp_c":30.0,
     "trainer":true
   },
@@ -1117,7 +1117,7 @@
     "ftp_w":181.0,
     "best_1m_w":242,
     "best_5m_w":218,
-    "best_20m_w":132,
+    "best_20m_w":132.0,
     "device_avg_temp_c":26.5,
     "trainer":true
   },
@@ -1139,7 +1139,7 @@
     "ftp_w":181.0,
     "best_1m_w":117,
     "best_5m_w":115,
-    "best_20m_w":111,
+    "best_20m_w":111.0,
     "device_avg_temp_c":24.0,
     "trainer":true
   },
@@ -1161,7 +1161,7 @@
     "ftp_w":181.0,
     "best_1m_w":132,
     "best_5m_w":113,
-    "best_20m_w":112,
+    "best_20m_w":112.0,
     "device_avg_temp_c":25.7,
     "trainer":true
   },
@@ -1183,7 +1183,7 @@
     "ftp_w":181.0,
     "best_1m_w":229,
     "best_5m_w":179,
-    "best_20m_w":155,
+    "best_20m_w":155.0,
     "device_avg_temp_c":25.2,
     "trainer":null
   },
@@ -1205,8 +1205,52 @@
     "ftp_w":181.0,
     "best_1m_w":127,
     "best_5m_w":107,
-    "best_20m_w":102,
+    "best_20m_w":102.0,
     "device_avg_temp_c":22.3,
+    "trainer":true
+  },
+  {
+    "activity_id":"i217448414",
+    "activity_date":"2026-12-02T00:00:00.000",
+    "activity_name":"Bike W2 Wed - Endurance",
+    "moving_time_min":25.1,
+    "avg_watts":109.0,
+    "weighted_avg_watts":109.0,
+    "avg_heartrate":126.0,
+    "power_hr_z2":null,
+    "power_hr_z2_mins":null,
+    "z2_marker_valid":false,
+    "decoupling":-2.2,
+    "variability_index":1.0,
+    "decoupling_valid":false,
+    "eftp_w":178.0,
+    "ftp_w":181.0,
+    "best_1m_w":119,
+    "best_5m_w":115,
+    "best_20m_w":109.0,
+    "device_avg_temp_c":23.6,
+    "trainer":true
+  },
+  {
+    "activity_id":"i217454872",
+    "activity_date":"2026-12-02T00:00:00.000",
+    "activity_name":"Bike W2 Wed - Endurance",
+    "moving_time_min":15.1,
+    "avg_watts":105.0,
+    "weighted_avg_watts":106.0,
+    "avg_heartrate":130.0,
+    "power_hr_z2":null,
+    "power_hr_z2_mins":null,
+    "z2_marker_valid":false,
+    "decoupling":12.6,
+    "variability_index":1.01,
+    "decoupling_valid":false,
+    "eftp_w":178.0,
+    "ftp_w":181.0,
+    "best_1m_w":117,
+    "best_5m_w":113,
+    "best_20m_w":null,
+    "device_avg_temp_c":23.7,
     "trainer":true
   }
 ]
