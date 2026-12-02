@@ -48,7 +48,7 @@ unplanned as (
         count(*) filter (where a.activity_type = 'WeightTraining') as strength_sessions,
         count(*) filter (where a.activity_type not in ('Tennis', 'WeightTraining')) as other_unplanned_sessions
     from {{ ref('stg_intervals_activities') }} a
-    where a.activity_id not in (select activity_id from planned where activity_id is not null)
+    where a.activity_id not in (select unnest(activity_ids) from planned where activity_ids is not null)
     group by 1
 
 )

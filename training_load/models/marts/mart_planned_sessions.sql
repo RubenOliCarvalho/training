@@ -4,6 +4,10 @@
 -- sessions whose recorded type differs from the plan (planned "Run", recorded
 -- "TrailRun"), so unpaired workouts fall back to an unpaired activity of the
 -- same sport family on the same day, closest in duration to the plan.
+-- A session recorded in several pieces (device stopped mid-session) counts as one:
+-- any other unmatched activity of the same sport family on the same day is added
+-- to the matched one (minutes summed, HR/power time-weighted, max HR = max).
+-- activity_id stays the main (matched) activity; activity_ids lists all pieces.
 -- Status is relative to the day the models were built (current_date).
 
 with events as (
@@ -73,6 +77,50 @@ matched as (
     union all
     select event_id, activity_id, 'same day and sport' as matched_by from fallback
 
+),
+
+-- Extra pieces: unmatched, same day and sport family as a done event, not paired by
+-- intervals.icu to another event. If two such events share a day, the piece goes to
+-- the lowest event_id so it is never counted twice.
+extra_pieces as (
+
+    select distinct on (a.activity_id) e.event_id, a.activity_id
+    from matched m
+    join events e on e.event_id = m.event_id
+    join activities a
+      on a.activity_date = e.event_date
+     and a.sport_family = e.sport_family
+    where a.activity_id not in (select activity_id from matched)
+      and (a.paired_event_id is null or a.paired_event_id = e.event_id)
+    order by a.activity_id, e.event_id
+
+),
+
+pieces as (
+
+    select event_id, activity_id from matched
+    union all
+    select event_id, activity_id from extra_pieces
+
+),
+
+session_totals as (
+
+    select
+        p.event_id,
+        array_agg(p.activity_id order by a.moving_time_min desc) as activity_ids,
+        sum(a.moving_time_min) as moving_time_min,
+        sum(a.avg_heartrate * a.moving_time_min) filter (where a.avg_heartrate is not null)
+            / nullif(sum(a.moving_time_min) filter (where a.avg_heartrate is not null), 0) as avg_heartrate,
+        max(a.max_heartrate) as max_heartrate,
+        sum(a.avg_watts * a.moving_time_min) filter (where a.avg_watts is not null)
+            / nullif(sum(a.moving_time_min) filter (where a.avg_watts is not null), 0) as avg_watts,
+        sum(h.mins_over_hr_cap) as mins_over_hr_cap
+    from pieces p
+    join activities a on a.activity_id = p.activity_id
+    left join hr_over_cap h on h.activity_id = p.activity_id
+    group by 1
+
 )
 
 select
@@ -92,18 +140,19 @@ select
     m.activity_id,
     m.matched_by,
     a.activity_name,
-    round(a.moving_time_min, 1) as actual_min,
-    round(100 * a.moving_time_min / nullif(e.planned_min, 0)) as duration_pct,
-    a.avg_heartrate,
-    a.max_heartrate,
-    a.avg_watts,
-    round(h.mins_over_hr_cap, 1) as mins_over_hr_cap,
+    round(t.moving_time_min, 1) as actual_min,
+    round(100 * t.moving_time_min / nullif(e.planned_min, 0)) as duration_pct,
+    round(t.avg_heartrate) as avg_heartrate,
+    t.max_heartrate,
+    round(t.avg_watts) as avg_watts,
+    round(t.mins_over_hr_cap, 1) as mins_over_hr_cap,
     -- The 140 bpm cap is for easy sessions; tests and harder sets are exempt.
     not (e.event_name ilike any (array[
         '%ramp test%', '%tempo%', '%steadystate%', '%force%', '%hill%', '%interval%'
-    ])) as hr_cap_applies
+    ])) as hr_cap_applies,
+    t.activity_ids
 from events e
 left join matched m on m.event_id = e.event_id
 left join activities a on a.activity_id = m.activity_id
-left join hr_over_cap h on h.activity_id = m.activity_id
+left join session_totals t on t.event_id = e.event_id
 order by e.event_date, e.event_id

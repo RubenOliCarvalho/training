@@ -30,11 +30,11 @@
     "planned_runs":2,
     "done_runs":2,
     "planned_due_minutes":228.0,
-    "done_minutes":232.0,
+    "done_minutes":237.0,
     "mins_over_hr_cap":56.7,
     "tennis_sessions":1,
     "strength_sessions":0,
-    "other_unplanned_sessions":1,
+    "other_unplanned_sessions":0,
     "is_current_week":false
   },
   {
@@ -49,11 +49,11 @@
     "planned_runs":3,
     "done_runs":1,
     "planned_due_minutes":105.0,
-    "done_minutes":92.0,
+    "done_minutes":107.0,
     "mins_over_hr_cap":0.2,
     "tennis_sessions":1,
     "strength_sessions":0,
-    "other_unplanned_sessions":1,
+    "other_unplanned_sessions":0,
     "is_current_week":true
   }
 ]

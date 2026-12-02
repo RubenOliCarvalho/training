@@ -64,19 +64,6 @@ workouts:
 
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
-  - date: 2026-12-04
-    name: "Bike W2 Fri - Endurance"
-    type: VirtualRide
-    description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
-
-      Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
-
-      - Endurance 30m 63% 85-95rpm
-
-      Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-07
     name: "Bike W3 Mon - Endurance + FastPedal"
     type: VirtualRide
