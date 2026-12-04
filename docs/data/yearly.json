@@ -30,14 +30,14 @@
   {
     "year":2026,
     "year_start":"2026-01-01T00:00:00.000",
-    "days_tracked":336,
+    "days_tracked":338,
     "first_tracked_date":"2026-01-01T00:00:00.000",
-    "last_tracked_date":"2026-12-02T00:00:00.000",
-    "active_days":117,
-    "active_day_rate":0.348,
-    "total_distance_km":252.4,
-    "total_calories":47200.0,
-    "total_moving_time_hours":99.3,
+    "last_tracked_date":"2026-12-04T00:00:00.000",
+    "active_days":118,
+    "active_day_rate":0.349,
+    "total_distance_km":255.8,
+    "total_calories":47472.0,
+    "total_moving_time_hours":99.8,
     "avg_ctl":8.1,
     "peak_ctl":17.6,
     "start_weight_kg":100.0,
@@ -48,11 +48,11 @@
     "end_fat_mass_kg":37.99,
     "start_fat_free_mass_kg":63.63,
     "end_fat_free_mass_kg":64.41,
-    "total_activities":137,
+    "total_activities":138,
     "distinct_activity_types":10,
-    "total_elevation_gain_m":2112.0,
+    "total_elevation_gain_m":2131.0,
     "longest_activity_hours":1.35,
     "longest_distance_km":21.6,
-    "total_training_load":4556.0
+    "total_training_load":4571.0
   }
 ]

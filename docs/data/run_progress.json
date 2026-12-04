@@ -284,5 +284,18 @@
     "gap_pace_min_per_km":9.97,
     "meters_per_beat":0.83,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i217646432",
+    "activity_date":"2026-12-03T00:00:00.000",
+    "activity_name":"10K W2 Thu - Run\/walk",
+    "activity_type":"Run",
+    "moving_time_min":30.9,
+    "distance_km":3.38,
+    "avg_heartrate":120.0,
+    "max_heartrate":162.0,
+    "gap_pace_min_per_km":9.03,
+    "meters_per_beat":0.92,
+    "is_benchmark":false
   }
 ]
