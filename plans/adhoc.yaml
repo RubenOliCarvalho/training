@@ -43,3 +43,19 @@ workouts:
 
       Cooldown
       - Cool down 5m ramp 55%-45% 85rpm
+
+  - date: 2026-12-06
+    name: "10K W2 Sat - Long run/walk (moved to Sun)"
+    type: Run
+    description: |
+      Moved from Saturday 5 Dec (tired, HRV 26 vs normal 43). Same session. Check HRV this morning: above ~35, do it as written; still very low or you feel flat, stop after 6 run/walk reps (~30 min). Run segments at 7:00-8:00/km, conversational, even if HR looks low. Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 9x
+      - Run easy 90s Z1-Z2 HR
+      - Walk 2m
+
+      Cooldown
+      - Easy walk 5m

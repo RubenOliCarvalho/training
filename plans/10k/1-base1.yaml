@@ -58,20 +58,6 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2026-12-05
-    name: "10K W2 Sat - Long run/walk"
-    description: |
-      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148.
-
-      Warmup
-      - Brisk walk 5m
-
-      Run/walk 9x
-      - Run easy 90s Z1-Z2 HR
-      - Walk 2m
-
-      Cooldown
-      - Easy walk 5m
   - date: 2026-12-08
     name: "10K W3 Tue - Run/walk"
     description: |
