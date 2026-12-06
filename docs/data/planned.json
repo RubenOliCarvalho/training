@@ -262,18 +262,20 @@
     "event_type":"Run",
     "event_name":"10K W2 Sat - Long run\/walk (moved to Sun)",
     "planned_min":41.5,
-    "status":"upcoming",
-    "activity_id":null,
-    "matched_by":null,
-    "activity_name":null,
-    "actual_min":null,
-    "duration_pct":null,
-    "avg_heartrate":null,
-    "max_heartrate":null,
+    "status":"done",
+    "activity_id":"i219134085",
+    "matched_by":"same day and sport",
+    "activity_name":"10K W2 Sat - Long run\/walk (move",
+    "actual_min":42.6,
+    "duration_pct":103.0,
+    "avg_heartrate":123.0,
+    "max_heartrate":149.0,
     "avg_watts":null,
-    "mins_over_hr_cap":null,
+    "mins_over_hr_cap":0.1,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":[
+      "i219134085"
+    ]
   },
   {
     "event_id":157425421,
