@@ -310,5 +310,18 @@
     "gap_pace_min_per_km":10.14,
     "meters_per_beat":0.8,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i219981397",
+    "activity_date":"2026-12-08T00:00:00.000",
+    "activity_name":"10K W3 Tue - Run\/walk",
+    "activity_type":"TrailRun",
+    "moving_time_min":33.3,
+    "distance_km":3.4,
+    "avg_heartrate":129.0,
+    "max_heartrate":165.0,
+    "gap_pace_min_per_km":9.64,
+    "meters_per_beat":0.8,
+    "is_benchmark":false
   }
 ]
