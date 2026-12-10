@@ -308,18 +308,20 @@
     "event_type":"Run",
     "event_name":"10K W3 Thu - Run\/walk",
     "planned_min":34.0,
-    "status":"upcoming",
-    "activity_id":null,
-    "matched_by":null,
-    "activity_name":null,
-    "actual_min":null,
-    "duration_pct":null,
-    "avg_heartrate":null,
-    "max_heartrate":null,
+    "status":"done",
+    "activity_id":"i220943434",
+    "matched_by":"same day and sport",
+    "activity_name":"10K W3 Thu - Run\/walk",
+    "actual_min":32.2,
+    "duration_pct":95.0,
+    "avg_heartrate":125.0,
+    "max_heartrate":158.0,
     "avg_watts":null,
-    "mins_over_hr_cap":null,
+    "mins_over_hr_cap":0.7,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":[
+      "i220943434"
+    ]
   },
   {
     "event_id":157714688,
