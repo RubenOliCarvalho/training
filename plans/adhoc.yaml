@@ -59,3 +59,17 @@ workouts:
 
       Cooldown
       - Easy walk 5m
+
+  - date: 2026-12-13
+    name: "Easy road ride (replaces W3 Mon/Wed rides)"
+    type: Ride
+    description: |
+      Outdoor endurance ride, the day after the long run/walk, so keep it truly easy: conversational, you could ride like this for hours. Choose a flat route if you can. Ride to heart rate, not speed: HR under 148 the whole ride, ease off on every climb and keep climbs under ~150 W (outdoors your power runs higher for the same HR, so climbs add load fast). Coast the descents. Tomorrow (Mon 14) is a rest day.
+
+      Warmup
+      - Easy spin 10m Z1 HR
+
+      - Endurance 40m Z2 HR
+
+      Cooldown
+      - Easy spin 5m Z1 HR

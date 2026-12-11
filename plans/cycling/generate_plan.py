@@ -130,6 +130,7 @@ SKIPPED = {
     date(2026, 12, 4): "W2 Fri: rest day (agreed 2 Dec) to avoid 8 consecutive training days (Sat 28 Nov - Sat 5 Dec); legs heavy",
     date(2026, 12, 7): "W3 Mon: can't cycle this week (agreed 5 Dec); not rescheduled",
     date(2026, 12, 9): "W3 Wed: can't cycle this week (agreed 5 Dec); not rescheduled",
+    date(2026, 12, 14): "W4 Mon: rest day (agreed 11 Dec) after the extra Sun 13 Dec road ride (plans/adhoc.yaml), to stay within 6 consecutive days",
 }
 
 

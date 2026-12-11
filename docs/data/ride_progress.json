@@ -1252,5 +1252,27 @@
     "best_20m_w":null,
     "device_avg_temp_c":23.7,
     "trainer":true
+  },
+  {
+    "activity_id":"i221350776",
+    "activity_date":"2026-12-11T00:00:00.000",
+    "activity_name":"Bike W3 Fri - Endurance",
+    "moving_time_min":51.9,
+    "avg_watts":108.0,
+    "weighted_avg_watts":109.0,
+    "avg_heartrate":124.0,
+    "power_hr_z2":null,
+    "power_hr_z2_mins":null,
+    "z2_marker_valid":false,
+    "decoupling":6.5,
+    "variability_index":1.01,
+    "decoupling_valid":true,
+    "eftp_w":177.0,
+    "ftp_w":181.0,
+    "best_1m_w":122,
+    "best_5m_w":116,
+    "best_20m_w":114.0,
+    "device_avg_temp_c":25.7,
+    "trainer":true
   }
 ]

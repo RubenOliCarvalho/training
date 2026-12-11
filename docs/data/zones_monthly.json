@@ -1822,18 +1822,18 @@
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"hr",
     "zone":"Z1",
-    "secs":13721.0,
-    "hours":3.81,
-    "pct_of_total":0.8857
+    "secs":16816.0,
+    "hours":4.67,
+    "pct_of_total":0.9038
   },
   {
     "zone_key":"2026-12-01-hr-Z2",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"hr",
     "zone":"Z2",
-    "secs":1432.0,
+    "secs":1451.0,
     "hours":0.4,
-    "pct_of_total":0.0924
+    "pct_of_total":0.078
   },
   {
     "zone_key":"2026-12-01-hr-Z3",
@@ -1842,7 +1842,7 @@
     "zone":"Z3",
     "secs":258.0,
     "hours":0.07,
-    "pct_of_total":0.0167
+    "pct_of_total":0.0139
   },
   {
     "zone_key":"2026-12-01-hr-Z4",
@@ -1851,7 +1851,7 @@
     "zone":"Z4",
     "secs":80.0,
     "hours":0.02,
-    "pct_of_total":0.0052
+    "pct_of_total":0.0043
   },
   {
     "zone_key":"2026-12-01-hr-Z5",
@@ -1885,45 +1885,45 @@
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"power",
     "zone":"SS",
-    "secs":5.0,
+    "secs":14.0,
     "hours":0.0,
-    "pct_of_total":0.0021
+    "pct_of_total":0.0025
   },
   {
     "zone_key":"2026-12-01-power-Z1",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"power",
     "zone":"Z1",
-    "secs":481.0,
-    "hours":0.13,
-    "pct_of_total":0.1993
+    "secs":1225.0,
+    "hours":0.34,
+    "pct_of_total":0.2216
   },
   {
     "zone_key":"2026-12-01-power-Z2",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"power",
     "zone":"Z2",
-    "secs":1916.0,
-    "hours":0.53,
-    "pct_of_total":0.7937
+    "secs":4250.0,
+    "hours":1.18,
+    "pct_of_total":0.7688
   },
   {
     "zone_key":"2026-12-01-power-Z3",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"power",
     "zone":"Z3",
-    "secs":12.0,
-    "hours":0.0,
-    "pct_of_total":0.005
+    "secs":45.0,
+    "hours":0.01,
+    "pct_of_total":0.0081
   },
   {
     "zone_key":"2026-12-01-power-Z4",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"power",
     "zone":"Z4",
-    "secs":5.0,
+    "secs":8.0,
     "hours":0.0,
-    "pct_of_total":0.0021
+    "pct_of_total":0.0014
   },
   {
     "zone_key":"2026-12-01-power-Z5",

@@ -77,19 +77,6 @@ workouts:
 
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
-  - date: 2026-12-14
-    name: "Bike W4 Mon - Recovery ride"
-    type: VirtualRide
-    description: |
-      Recovery week: easy riding only, let the last three weeks sink in.
-
-      Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
-
-      - Endurance 15m 58% 85-95rpm
-
-      Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-16
     name: "Bike W4 Wed - Recovery ride"
     type: VirtualRide
