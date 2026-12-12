@@ -336,5 +336,18 @@
     "gap_pace_min_per_km":9.28,
     "meters_per_beat":0.86,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i221786237",
+    "activity_date":"2026-12-12T00:00:00.000",
+    "activity_name":"10K W3 Sat - Long run\/walk",
+    "activity_type":"Run",
+    "moving_time_min":47.6,
+    "distance_km":4.87,
+    "avg_heartrate":129.0,
+    "max_heartrate":170.0,
+    "gap_pace_min_per_km":9.81,
+    "meters_per_beat":0.79,
+    "is_benchmark":false
   }
 ]
