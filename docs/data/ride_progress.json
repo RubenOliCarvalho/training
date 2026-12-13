@@ -1274,5 +1274,27 @@
     "best_20m_w":114.0,
     "device_avg_temp_c":25.7,
     "trainer":true
+  },
+  {
+    "activity_id":"i221987810",
+    "activity_date":"2026-12-13T00:00:00.000",
+    "activity_name":"Easy road ride (replaces W3 Mon\/Wed rides)",
+    "moving_time_min":53.6,
+    "avg_watts":114.0,
+    "weighted_avg_watts":131.0,
+    "avg_heartrate":130.0,
+    "power_hr_z2":0.984,
+    "power_hr_z2_mins":17.0,
+    "z2_marker_valid":false,
+    "decoupling":1.8,
+    "variability_index":1.15,
+    "decoupling_valid":false,
+    "eftp_w":177.0,
+    "ftp_w":181.0,
+    "best_1m_w":174,
+    "best_5m_w":152,
+    "best_20m_w":135.0,
+    "device_avg_temp_c":26.9,
+    "trainer":null
   }
 ]

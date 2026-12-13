@@ -377,18 +377,20 @@
     "event_type":"Ride",
     "event_name":"Easy road ride (replaces W3 Mon\/Wed rides)",
     "planned_min":55.0,
-    "status":"upcoming",
-    "activity_id":null,
-    "matched_by":null,
-    "activity_name":null,
-    "actual_min":null,
-    "duration_pct":null,
-    "avg_heartrate":null,
-    "max_heartrate":null,
-    "avg_watts":null,
-    "mins_over_hr_cap":null,
+    "status":"done",
+    "activity_id":"i221987810",
+    "matched_by":"intervals.icu",
+    "activity_name":"Easy road ride (replaces W3 Mon\/Wed rides)",
+    "actual_min":53.6,
+    "duration_pct":97.0,
+    "avg_heartrate":130.0,
+    "max_heartrate":148.0,
+    "avg_watts":114.0,
+    "mins_over_hr_cap":0.0,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":[
+      "i221987810"
+    ]
   },
   {
     "event_id":157425429,

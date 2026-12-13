@@ -1,6 +1,7 @@
 -- activity_name: Garmin names GPS activities after the place ("<Place> - <workout>"
 -- or "<Place> <Sport>"). For GPS activities the place is removed; indoor names are
--- kept. The original name stays in staging.intervals_activities_raw (not exported).
+-- kept. Other GPS names fall back to the activity type, unless the activity is paired
+-- with a planned workout (then the name is one we set and is kept). The original name stays in staging.intervals_activities_raw (not exported).
 select
     activity_id,
     athlete_id,
@@ -9,6 +10,9 @@ select
         when position(' - ' in name) > 0 then trim(substr(name, position(' - ' in name) + 3))
         when name ~* '(road cycling|trail running|running|walking|cycling|hiking|other)\s*$'
             then initcap(substring(name from '(?i)(road cycling|trail running|running|walking|cycling|hiking|other)\s*$'))
+        -- Not a Garmin place name and paired with a planned workout: a name we set
+        -- (e.g. renamed to the workout's name), so keep it.
+        when raw_json ->> 'paired_event_id' is not null then trim(name)
         else activity_type
     end as activity_name,  -- location removed from GPS activity names (see comment above the select)
     activity_type,
