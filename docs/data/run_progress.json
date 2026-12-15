@@ -349,5 +349,18 @@
     "gap_pace_min_per_km":9.81,
     "meters_per_beat":0.79,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i223125092",
+    "activity_date":"2026-12-15T00:00:00.000",
+    "activity_name":"10K W4 Sat - Long run\/walk (reco",
+    "activity_type":"Run",
+    "moving_time_min":34.5,
+    "distance_km":3.58,
+    "avg_heartrate":121.0,
+    "max_heartrate":149.0,
+    "gap_pace_min_per_km":9.58,
+    "meters_per_beat":0.86,
+    "is_benchmark":false
   }
 ]

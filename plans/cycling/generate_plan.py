@@ -183,7 +183,8 @@ if __name__ == "__main__":
                 week_min += m
                 assert m <= 61 or "ramp test" in desc.lower(), (n, day, m)
                 lines += [f"  - date: {(monday + timedelta(days=offset)).isoformat()}",
-                          f"    name: \"Bike W{n} {day} - {kind(desc)}\"",
+                          # Weekday and date first, so the right workout is easy to pick on the device.
+                          f"    name: \"{day} {(monday + timedelta(days=offset)).day} {(monday + timedelta(days=offset)):%b} - Bike W{n} {kind(desc)}\"",
                           "    type: VirtualRide",
                           "    description: |"]
                 lines += ["      " + l if l else "" for l in desc.rstrip("\n").split("\n")]

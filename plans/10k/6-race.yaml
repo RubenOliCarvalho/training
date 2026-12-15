@@ -3,7 +3,7 @@
 plan: 10k-race
 workouts:
   - date: 2027-04-06
-    name: "10K W20 Tue - Easy run + strides"
+    name: "Tue 6 Apr - 10K W20 Easy run + strides"
     description: |
       Easy run, legs fresh for Saturday.
 
@@ -20,7 +20,7 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-04-08
-    name: "10K W20 Thu - Easy run"
+    name: "Thu 8 Apr - 10K W20 Easy run"
     description: |
       Shake-out: very easy, legs only.
 
@@ -33,7 +33,7 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-04-10
-    name: "10K W20 Sat - Trail 10K finish"
+    name: "Sat 10 Apr - 10K W20 Trail 10K finish"
     description: |
       Trail 10K finish. Start slower than feels necessary, hike every climb, walk technical descents, walk 1 min whenever HR goes above 148 on the flats. Finishing is the goal; pace doesn't matter.
 

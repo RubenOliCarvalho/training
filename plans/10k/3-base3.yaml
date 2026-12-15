@@ -3,9 +3,9 @@
 plan: 10k-base3
 workouts:
   - date: 2027-01-19
-    name: "10K W9 Tue - Drills + run/walk + strides"
+    name: "Tue 19 Jan - 10K W9 Drills + run/walk + strides"
     description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents.
+      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
@@ -17,7 +17,7 @@ workouts:
       - Walk 40s
 
       Run/walk 4x
-      - Run easy 6m Z1-Z2 HR
+      - Run slow 6m Z1-Z2 HR
       - Walk 1m
 
       Strides 4x
@@ -27,37 +27,37 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-01-21
-    name: "10K W9 Thu - Run/walk"
+    name: "Thu 21 Jan - 10K W9 Run/walk"
     description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents.
+      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
 
       Run/walk 4x
-      - Run easy 6m Z1-Z2 HR
+      - Run slow 6m Z1-Z2 HR
       - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-01-23
-    name: "10K W9 Sat - Long run/walk"
+    name: "Sat 23 Jan - 10K W9 Long run/walk"
     description: |
-      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148.
+      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
 
       Run/walk 5x
-      - Run easy 6m Z1-Z2 HR
+      - Run slow 6m Z1-Z2 HR
       - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-01-26
-    name: "10K W10 Tue - Drills + run/walk + strides"
+    name: "Tue 26 Jan - 10K W10 Drills + run/walk + strides"
     description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents.
+      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
@@ -69,7 +69,7 @@ workouts:
       - Walk 40s
 
       Run/walk 3x
-      - Run easy 8m Z1-Z2 HR
+      - Run slow 8m Z1-Z2 HR
       - Walk 1m
 
       Strides 4x
@@ -79,37 +79,37 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-01-28
-    name: "10K W10 Thu - Run/walk"
+    name: "Thu 28 Jan - 10K W10 Run/walk"
     description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents.
+      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
 
       Run/walk 3x
-      - Run easy 8m Z1-Z2 HR
+      - Run slow 8m Z1-Z2 HR
       - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-01-30
-    name: "10K W10 Sat - Long run/walk"
+    name: "Sat 30 Jan - 10K W10 Long run/walk"
     description: |
-      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148.
+      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
 
       Run/walk 4x
-      - Run easy 8m Z1-Z2 HR
+      - Run slow 8m Z1-Z2 HR
       - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-02-02
-    name: "10K W11 Tue - Drills + run/walk + strides"
+    name: "Tue 2 Feb - 10K W11 Drills + run/walk + strides"
     description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents.
+      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
@@ -121,7 +121,7 @@ workouts:
       - Walk 40s
 
       Run/walk 3x
-      - Run easy 10m Z1-Z2 HR
+      - Run slow 10m Z1-Z2 HR
       - Walk 1m
 
       Strides 4x
@@ -131,7 +131,7 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-02-04
-    name: "10K W11 Thu - Easy run"
+    name: "Thu 4 Feb - 10K W11 Easy run"
     description: |
       Easy: stay conversational; if HR goes above 148, slow down or walk until it settles. Hike any steep climb.
 
@@ -144,23 +144,23 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-02-06
-    name: "10K W11 Sat - Long run/walk"
+    name: "Sat 6 Feb - 10K W11 Long run/walk"
     description: |
-      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148.
+      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
       Warmup
       - Brisk walk 5m
 
       Run/walk 4x
-      - Run easy 10m Z1-Z2 HR
+      - Run slow 10m Z1-Z2 HR
       - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-02-09
-    name: "10K W12 Tue - Easy run + strides (recovery wk)"
+    name: "Tue 9 Feb - 10K W12 Easy run + strides (recovery wk)"
     description: |
-      Recovery week: less volume so the last three weeks sink in.
+      Recovery week: less volume so the last three weeks sink in. Keep the running slow, 7:15-8:00/km, even when HR feels low.
 
       Warmup
       - Brisk walk 5m
@@ -175,9 +175,9 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-02-11
-    name: "10K W12 Thu - Easy run (recovery wk)"
+    name: "Thu 11 Feb - 10K W12 Easy run (recovery wk)"
     description: |
-      Recovery week: less volume so the last three weeks sink in.
+      Recovery week: less volume so the last three weeks sink in. Keep the running slow, 7:15-8:00/km, even when HR feels low.
 
       Warmup
       - Brisk walk 5m
@@ -188,7 +188,7 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-02-13
-    name: "10K W12 Sat - Benchmark 30 min"
+    name: "Sat 13 Feb - 10K W12 Benchmark 30 min"
     description: |
       Benchmark: 30 min continuous at HR <= 148. Note the distance; we repeat this later to measure aerobic progress.
 

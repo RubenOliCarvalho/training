@@ -32,7 +32,7 @@ def runwalk(note, reps, run_s, walk_s, strides=False, drills=False):
     parts = [note + "\n", WU_WALK]
     if drills:
         parts.append(DRILLS)
-    parts.append(f"Run/walk {reps}x\n- Run easy {d(run_s)} {EASY}\n- Walk {d(walk_s)}\n")
+    parts.append(f"Run/walk {reps}x\n- Run slow {d(run_s)} {EASY}\n- Walk {d(walk_s)}\n")
     if strides:
         parts.append(STRIDES)
     parts.append(CD_WALK)
@@ -64,9 +64,9 @@ def race(note):
 
 
 N_EASY = "Easy: stay conversational; if HR goes above 148, slow down or walk until it settles. Hike any steep climb."
-N_LONG = "Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148."
-N_RW = "Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents."
-N_REC = "Recovery week: less volume so the last three weeks sink in."
+N_LONG = "Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit."
+N_RW = "Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit."
+N_REC = "Recovery week: less volume so the last three weeks sink in. Keep the running slow, 7:15-8:00/km, even when HR feels low."
 
 # (week, block, [(day_offset, name, (description, run_minutes)), ...])
 W = []
@@ -163,7 +163,10 @@ for b, (slug, title) in BLOCKS.items():
             if first.startswith("Recovery"):
                 kind += " (recovery wk)"
             lines.append(f"  - date: {(monday + timedelta(days=offset)).isoformat()}")
-            lines.append(f"    name: \"10K W{n} {day} - {kind}\"")
+            # Weekday and date first: on the watch the names are truncated, and
+            # "10K W4 Tue ..." / "10K W4 Sat ..." looked alike (wrong workout loaded 15 Dec 2026).
+            when = monday + timedelta(days=offset)
+            lines.append(f"    name: \"{day} {when.day} {when:%b} - 10K W{n} {kind}\"")
             lines.append("    description: |")
             lines += ["      " + l if l else "" for l in desc.rstrip("\n").split("\n")]
         totals.append((n, b, round(run_min)))

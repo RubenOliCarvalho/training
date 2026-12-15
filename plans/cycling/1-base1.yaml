@@ -3,7 +3,7 @@
 plan: bike-base1
 workouts:
   - date: 2026-11-23
-    name: "Bike W1 Mon - FTP ramp test"
+    name: "Mon 23 Nov - Bike W1 FTP ramp test"
     type: VirtualRide
     description: |
       FTP ramp test. ERG holds each step; ride until you can no longer hold the watts at a steady cadence, then stop. FTP = 75% of the last FULL minute you completed (e.g. last full step 190 W -> FTP 142 W). Send Claude the result: FTP gets updated in intervals.icu (and on the Edge) and the plan rescales.
@@ -35,7 +35,7 @@ workouts:
       Cooldown
       - Cool down 10m 45% 85rpm
   - date: 2026-11-25
-    name: "Bike W1 Wed - Endurance + FastPedal"
+    name: "Wed 25 Nov - Bike W1 Endurance + FastPedal"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -52,7 +52,7 @@ workouts:
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-02
-    name: "Bike W2 Wed - Endurance"
+    name: "Wed 2 Dec - Bike W2 Endurance"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -65,7 +65,7 @@ workouts:
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-11
-    name: "Bike W3 Fri - Endurance"
+    name: "Fri 11 Dec - Bike W3 Endurance"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -78,7 +78,7 @@ workouts:
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-16
-    name: "Bike W4 Wed - Recovery ride"
+    name: "Wed 16 Dec - Bike W4 Recovery ride"
     type: VirtualRide
     description: |
       Recovery week: easy riding only, let the last three weeks sink in.
@@ -95,7 +95,7 @@ workouts:
       Cooldown
       - Cool down 5m ramp 60%-45% 85rpm
   - date: 2026-12-18
-    name: "Bike W4 Fri - Recovery ride"
+    name: "Fri 18 Dec - Bike W4 Recovery ride"
     type: VirtualRide
     description: |
       Recovery week: easy riding only, let the last three weeks sink in.
