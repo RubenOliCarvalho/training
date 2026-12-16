@@ -27,8 +27,11 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent
 START_MONDAY = date(2026, 11, 23)
 
-WU = "Warmup\n- Warm up 10m ramp 45%-65% 90rpm\n"
-CD = "Cooldown\n- Cool down 5m ramp 60%-45% 85rpm\n"
+# No ramps (16 Dec 2026): the Edge 830 in ERG does not follow ramp steps (power stayed flat
+# or fell, ending 13-29 W below the ramp's end on 5 rides). Short steady steps instead,
+# same total time and roughly the same average.
+WU = "Warmup\n- Warm up 4m 50% 90rpm\n- Warm up 3m 55% 90rpm\n- Warm up 3m 62% 90rpm\n"
+CD = "Cooldown\n- Cool down 3m 55% 85rpm\n- Cool down 2m 45% 85rpm\n"
 
 
 def d(sec):
@@ -59,7 +62,7 @@ RAMP_TEST = "\n".join([
     "FTP ramp test. ERG holds each step; ride until you can no longer hold the watts at a steady cadence, then stop. "
     "FTP = 75% of the last FULL minute you completed (e.g. last full step 190 W -> FTP 142 W). "
     "Send Claude the result: FTP gets updated in intervals.icu (and on the Edge) and the plan rescales.\n",
-    "Warmup\n- Warm up 10m ramp 45%-65% 90rpm\n- Easy 3m 50% 90rpm\n",
+    WU + "- Easy 3m 50% 90rpm\n",
     "Ramp test\n" + "".join(f"- Ramp 1m {w}w\n" for w in range(70, 326, 15)),
     "Cooldown\n- Cool down 10m 45% 85rpm\n",
 ])

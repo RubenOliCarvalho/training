@@ -9,7 +9,9 @@ workouts:
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 15m 65% 85-95rpm
 
@@ -20,7 +22,8 @@ workouts:
       - Endurance 5m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2026-12-23
     name: "Wed 23 Dec - Bike W5 Tempo"
     type: VirtualRide
@@ -28,7 +31,9 @@ workouts:
       Tempo: comfortably hard, steady breathing, you can speak in short sentences.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 10m 65% 85-95rpm
 
@@ -39,7 +44,8 @@ workouts:
       - Endurance 5m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2026-12-25
     name: "Fri 25 Dec - Bike W5 Endurance"
     type: VirtualRide
@@ -47,12 +53,15 @@ workouts:
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 40m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2026-12-28
     name: "Mon 28 Dec - Bike W6 Force / climbing"
     type: VirtualRide
@@ -60,7 +69,9 @@ workouts:
       Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 10m 65% 85-95rpm
 
@@ -71,7 +82,8 @@ workouts:
       - Endurance 6m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2026-12-30
     name: "Wed 30 Dec - Bike W6 Tempo"
     type: VirtualRide
@@ -79,7 +91,9 @@ workouts:
       Tempo: comfortably hard, steady breathing, you can speak in short sentences.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 8m 65% 85-95rpm
 
@@ -90,7 +104,8 @@ workouts:
       - Endurance 5m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-01
     name: "Fri 1 Jan - Bike W6 Endurance"
     type: VirtualRide
@@ -98,12 +113,15 @@ workouts:
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 45m 66% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-04
     name: "Mon 4 Jan - Bike W7 Force / climbing"
     type: VirtualRide
@@ -111,7 +129,9 @@ workouts:
       Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 8m 65% 85-95rpm
 
@@ -122,7 +142,8 @@ workouts:
       - Endurance 5m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-06
     name: "Wed 6 Jan - Bike W7 Tempo"
     type: VirtualRide
@@ -130,7 +151,9 @@ workouts:
       Tempo: comfortably hard, steady breathing, you can speak in short sentences.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 5m 65% 85-95rpm
 
@@ -141,7 +164,8 @@ workouts:
       - Endurance 5m 65% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-08
     name: "Fri 8 Jan - Bike W7 Endurance"
     type: VirtualRide
@@ -149,12 +173,15 @@ workouts:
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 45m 67% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-11
     name: "Mon 11 Jan - Bike W8 Recovery ride"
     type: VirtualRide
@@ -162,12 +189,15 @@ workouts:
       Recovery week: easy riding only, let the last three weeks sink in.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 20m 58% 85-95rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-13
     name: "Wed 13 Jan - Bike W8 Recovery ride"
     type: VirtualRide
@@ -175,7 +205,9 @@ workouts:
       Recovery week: easy riding only, let the last three weeks sink in.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
 
       - Endurance 15m 58% 85-95rpm
 
@@ -184,7 +216,8 @@ workouts:
       - Easy 2m 55% 85-90rpm
 
       Cooldown
-      - Cool down 5m ramp 60%-45% 85rpm
+      - Cool down 3m 55% 85rpm
+      - Cool down 2m 45% 85rpm
   - date: 2027-01-15
     name: "Fri 15 Jan - Bike W8 FTP ramp test"
     type: VirtualRide
@@ -192,7 +225,9 @@ workouts:
       FTP ramp test. ERG holds each step; ride until you can no longer hold the watts at a steady cadence, then stop. FTP = 75% of the last FULL minute you completed (e.g. last full step 190 W -> FTP 142 W). Send Claude the result: FTP gets updated in intervals.icu (and on the Edge) and the plan rescales.
 
       Warmup
-      - Warm up 10m ramp 45%-65% 90rpm
+      - Warm up 4m 50% 90rpm
+      - Warm up 3m 55% 90rpm
+      - Warm up 3m 62% 90rpm
       - Easy 3m 50% 90rpm
 
       Ramp test
