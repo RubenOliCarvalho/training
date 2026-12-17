@@ -362,5 +362,18 @@
     "gap_pace_min_per_km":9.58,
     "meters_per_beat":0.86,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i224063100",
+    "activity_date":"2026-12-17T00:00:00.000",
+    "activity_name":"Thu 17 Dec - 10K W4 Run\/walk (re",
+    "activity_type":"Run",
+    "moving_time_min":29.9,
+    "distance_km":3.05,
+    "avg_heartrate":116.0,
+    "max_heartrate":147.0,
+    "gap_pace_min_per_km":9.81,
+    "meters_per_beat":0.88,
+    "is_benchmark":false
   }
 ]
