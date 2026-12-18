@@ -1318,5 +1318,27 @@
     "best_20m_w":96.0,
     "device_avg_temp_c":30.0,
     "trainer":true
+  },
+  {
+    "activity_id":"i224502701",
+    "activity_date":"2026-12-18T00:00:00.000",
+    "activity_name":"Fri 18 Dec - Bike W4 Recovery ride",
+    "moving_time_min":35.0,
+    "avg_watts":105.0,
+    "weighted_avg_watts":105.0,
+    "avg_heartrate":123.0,
+    "power_hr_z2":null,
+    "power_hr_z2_mins":null,
+    "z2_marker_valid":false,
+    "decoupling":3.9,
+    "variability_index":1.0,
+    "decoupling_valid":true,
+    "eftp_w":177.0,
+    "ftp_w":181.0,
+    "best_1m_w":131,
+    "best_5m_w":114,
+    "best_20m_w":99.0,
+    "device_avg_temp_c":27.9,
+    "trainer":true
   }
 ]
