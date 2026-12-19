@@ -73,3 +73,19 @@ workouts:
 
       Cooldown
       - Easy spin 5m Z1 HR
+
+  - date: 2026-12-21
+    name: "Mon 21 Dec - Brisk walk (replaces Bike W5 Mon)"
+    type: Walk
+    description: |
+      Replaces the Monday ride (no bike 20-26 Dec). Aerobic time on your feet without running impact. Walk briskly but conversational, HR under 148; don't run. Hills are welcome uphill, take descents gently. Record it as a Walk.
+
+      - Brisk walk 40m
+
+  - date: 2026-12-23
+    name: "Wed 23 Dec - Brisk walk (replaces Bike W5 Wed)"
+    type: Walk
+    description: |
+      Replaces the Wednesday ride (no bike 20-26 Dec). Same as Monday: brisk, conversational, HR under 148, no running. Optional: skip it if calves, Achilles, knees or back are sore or stiff after Tuesday's run. Record it as a Walk.
+
+      - Brisk walk 40m
