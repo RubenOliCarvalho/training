@@ -515,7 +515,7 @@
     "event_type":"Walk",
     "event_name":"Mon 21 Dec - Brisk walk (replaces Bike W5 Mon)",
     "planned_min":40.0,
-    "status":"upcoming",
+    "status":"today",
     "activity_id":null,
     "matched_by":null,
     "activity_name":null,

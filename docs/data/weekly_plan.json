@@ -92,6 +92,25 @@
     "tennis_sessions":0,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
+    "is_current_week":false
+  },
+  {
+    "week_start":"2026-12-21T00:00:00.000",
+    "planned_sessions":5,
+    "done_sessions":0,
+    "missed_sessions":0,
+    "remaining_sessions":5,
+    "completion_pct":null,
+    "planned_rides":0,
+    "done_rides":0,
+    "planned_runs":3,
+    "done_runs":0,
+    "planned_due_minutes":null,
+    "done_minutes":null,
+    "mins_over_hr_cap":null,
+    "tennis_sessions":0,
+    "strength_sessions":0,
+    "other_unplanned_sessions":0,
     "is_current_week":true
   }
 ]

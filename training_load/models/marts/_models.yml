@@ -50,6 +50,18 @@ models:
     columns:
       - name: zone_key
         tests: [unique, not_null]
+  - name: mart_fitness_projection
+    description: Projected fitness/fatigue/form from tomorrow to the last planned workout. Empty when nothing is planned.
+    columns:
+      - name: projection_date
+        tests: [unique, not_null]
+      - name: planned_load
+        description: Expected load of that day's planned sessions (rides from intervals.icu, other sports from own load per minute).
+        tests: [not_null]
+      - name: ctl
+        tests: [not_null]
+      - name: atl
+        tests: [not_null]
   - name: mart_planned_sessions
     description: One row per planned workout (intervals.icu calendar) with the activity that fulfilled it and its status relative to the build date.
     columns:

@@ -146,6 +146,25 @@
   .session table { margin-top: 12px; border: none; }
   .session td, .session th { font-variant-numeric: tabular-nums; padding: 6px 8px; }
   @media (max-width: 640px) { .session-chart { height: 340px; } }
+  .fitness { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; }
+  .fitness-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 8px; }
+  .fitness-readout { display: flex; gap: 18px; font-variant-numeric: tabular-nums; }
+  .fitness-readout .label { color: var(--muted); font-size: 12px; }
+  .fitness-readout .value { font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .fitness-readout > div:first-child { min-width: 96px; }
+  .fitness-readout > div { min-width: 44px; }
+  .fitness-chart { position: relative; height: 440px; }
+  /* pan-y: a sideways drag moves the crosshair, a vertical one still scrolls the page. */
+  .fitness-chart canvas { touch-action: pan-y; cursor: crosshair; outline-offset: 2px; }
+  .fitness-day { min-height: 38px; margin-top: 8px; font-size: 13px; line-height: 1.45; }
+  .fitness-day .muted { color: var(--muted); }
+  .fitness .note { color: var(--muted); font-size: 12px; margin: 6px 0 0; line-height: 1.4; }
+  @media (max-width: 640px) {
+    .fitness { padding: 12px; }
+    .fitness-chart { height: 380px; }
+    .fitness-readout { gap: 12px; }
+    .fitness-readout .value { font-size: 15px; }
+  }
   /* Phones: tighter gutters, a smaller date heading, a tab bar that scrolls without a scrollbar. */
   nav { scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
@@ -191,7 +210,15 @@
     <div class="pbs" id="overview-pbs"></div>
     <h3 class="section-title">Latest numbers</h3>
     <div class="cards" id="overview-cards"></div>
-    <div class="chart-box"><canvas id="overview-chart"></canvas></div>
+    <div class="fitness">
+      <div class="fitness-head">
+        <div class="session-picker" id="fitness-ranges"></div>
+        <div class="fitness-readout" id="fitness-readout"></div>
+      </div>
+      <div class="fitness-chart"><canvas id="fitness-chart" tabindex="0" role="img" aria-label="Fitness, fatigue and form over time. Use the left and right arrow keys to read each day."></canvas></div>
+      <div class="fitness-day" id="fitness-day"></div>
+      <p class="note">Fitness = 42-day average of training load, fatigue = 7-day average, form = fitness − fatigue. Zones use form in points, as on intervals.icu; the Form tile above uses form as a % of fitness, so the two can differ. Dashed = projection if you do every session on the calendar; it ends at the last planned one. Run and walk loads are estimated from your own recent sessions, so it can sit above the intervals.icu projection.</p>
+    </div>
   </section>
 
   <section id="plan">
@@ -1638,14 +1665,206 @@ function drawSession(act, s) {
   });
 }
 
+// ---- Fitness / fatigue / form chart (modelled on intervals.icu's Fitness page) ----
+const FITNESS_COLOR = "#3f9fd4", FATIGUE_COLOR = "#d052dd";
+const FITNESS_RANGES = [["1 month", 30], ["42 days", 42], ["3 months", 90], ["6 months", 182], ["1 year", 365], ["All", Infinity]];
+// Form zones in absolute points, top to bottom; `from` is the lower bound.
+const FORM_ZONES = [
+  { name: "Transition", from: 20, color: "#e0b040", band: "rgba(224,176,64,0.22)" },
+  { name: "Fresh", from: 5, color: "#4fb0e8", band: "rgba(79,176,232,0.22)" },
+  { name: "Grey zone", from: -10, color: "#a5a9b2", band: "rgba(165,169,178,0.15)" },
+  { name: "Optimal", from: -30, color: "#5cc26a", band: "rgba(92,194,106,0.20)" },
+  { name: "High risk", from: -Infinity, color: "#ef5350", band: "rgba(239,83,80,0.28)" },
+];
+const formZone = form => FORM_ZONES.find(z => form >= z.from);
+
+function renderFitness(daily, activities, projection, planned) {
+  const canvas = document.getElementById("fitness-chart");
+  const days = daily.filter(d => d.ctl != null && d.atl != null && d.tsb != null);
+  if (!days.length) return;
+  const byDate = {};
+  activities.forEach(a => (byDate[a.activity_date.slice(0, 10)] ||= []).push(a));
+  const lastDate = days[days.length - 1].calendar_date.slice(0, 10);
+  const future = projection.map(p => ({ ...p, calendar_date: p.projection_date, projected: true }))
+    .filter(p => p.calendar_date.slice(0, 10) > lastDate);
+  const plannedByDate = {};
+  planned.filter(p => p.status === "today" || p.status === "upcoming")
+    .forEach(p => (plannedByDate[p.event_date.slice(0, 10)] ||= []).push(p));
+  // selected = hovered index, null = latest recorded day (index `last`; projected days follow it)
+  let rows = [], last = 0, selected = null, chart = null;
+
+  function showDay() {
+    const row = rows[selected ?? last];
+    const date = row.calendar_date.slice(0, 10), zone = formZone(row.tsb);
+    const day = new Date(`${date}T00:00:00Z`)
+      .toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+    const item = (label, value, color) =>
+      `<div><div class="label">${label}</div><div class="value" style="color:${color}">${value}</div></div>`;
+    document.getElementById("fitness-readout").innerHTML =
+      item(date.slice(0, 4) + (row.projected ? " · projected" : selected === null ? " · latest" : ""), day, "var(--text)")
+      + item("Fitness", fmt(row.ctl, 1), FITNESS_COLOR)
+      + item("Fatigue", fmt(row.atl, 1), FATIGUE_COLOR)
+      + item(`Form · ${zone.name}`, fmt(row.tsb, 1), zone.color);
+    const acts = byDate[date] || [];
+    const todo = (plannedByDate[date] || []).map(p =>
+      `<div>🗓️ ${escapeHTML(p.event_name)} <span class="muted">planned${p.planned_min ? ` · ${fmt(p.planned_min)} min` : ""}</span></div>`).join("")
+      + (row.projected && row.planned_load ? `<div class="muted">Expected load ${fmt(row.planned_load)}</div>` : "");
+    document.getElementById("fitness-day").innerHTML = acts.map(a => {
+      const parts = [
+        a.moving_time_min ? `${fmt(a.moving_time_min)} min` : "",
+        a.distance_km >= 0.5 ? `${fmt(a.distance_km, 1)} km` : "",
+        a.training_load != null ? `load ${fmt(a.training_load)}` : "",
+        a.avg_heartrate ? `${fmt(a.avg_heartrate)} bpm` : "",
+      ].filter(Boolean).join(" · ");
+      return `<div>${ACTIVITY_ICONS[a.activity_type] || DEFAULT_ICON} ${escapeHTML(a.activity_name || a.activity_type)} <span class="muted">${parts}</span></div>`;
+    }).join("") + todo || `<span class="muted">${row.projected ? "Rest day" : "No activity"}</span>`;
+  }
+
+  function select(index) {
+    if (index === selected) return;
+    selected = index;
+    showDay();
+    chart.draw();
+  }
+
+  const formBands = {
+    id: "formBands",
+    beforeDatasetsDraw({ ctx, chartArea, scales: { form } }) {
+      ctx.save();
+      ctx.font = "12px Segoe UI, Roboto, sans-serif";
+      ctx.textBaseline = "middle";
+      let top = form.max;
+      FORM_ZONES.forEach(z => {
+        const bottom = Math.max(z.from, form.min);
+        const y1 = form.getPixelForValue(top), y2 = form.getPixelForValue(bottom);
+        ctx.fillStyle = z.band;
+        ctx.fillRect(chartArea.left, y1, chartArea.width, y2 - y1);
+        if (isWide(ctx.canvas)) {
+          ctx.fillStyle = z.color;
+          ctx.fillText(z.name, chartArea.right + 10, (y1 + y2) / 2);
+        }
+        top = bottom;
+      });
+      ctx.restore();
+    },
+  };
+  const futureShade = {
+    id: "futureShade",
+    beforeDatasetsDraw({ ctx, chartArea, scales: { x } }) {
+      if (last === rows.length - 1) return;
+      const left = x.getPixelForValue(last);
+      ctx.save();
+      ctx.fillStyle = "rgba(230,232,235,0.05)";
+      ctx.fillRect(left, chartArea.top, chartArea.right - left, chartArea.height);
+      ctx.strokeStyle = "rgba(230,232,235,0.35)";
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(left, chartArea.top); ctx.lineTo(left, chartArea.bottom); ctx.stroke();
+      ctx.restore();
+    },
+  };
+  const crosshair = {
+    id: "crosshair",
+    afterDatasetsDraw(c) {
+      if (selected === null) return;
+      const { ctx, chartArea } = c, x = c.scales.x.getPixelForValue(selected);
+      ctx.save();
+      ctx.strokeStyle = "rgba(230,232,235,0.7)";
+      ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+      c.data.datasets.forEach((ds, i) => {
+        ctx.fillStyle = i === 2 ? formZone(rows[selected].tsb).color : ds.borderColor;
+        ctx.beginPath(); ctx.arc(x, c.getDatasetMeta(i).data[selected].y, 4, 0, 2 * Math.PI); ctx.fill();
+      });
+      ctx.restore();
+    },
+  };
+  function isWide(el) { return el.clientWidth >= 600; }
+
+  function draw(length) {
+    const past = days.slice(-length);
+    last = past.length - 1;
+    rows = past.concat(future);
+    selected = null;
+    if (chart) chart.destroy();
+    const tsb = rows.map(d => d.tsb), grid = { color: "rgba(154,161,171,0.10)" };
+    const line = (label, key, color, extra) =>
+      lineDataset(label, rows.map(d => d[key]), color, {
+        tension: 0, borderWidth: 2, ...extra,
+        segment: { borderDash: seg => seg.p1DataIndex > last ? [5, 4] : undefined, ...extra.segment },
+      });
+    chart = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: rows.map(d => new Date(`${d.calendar_date.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB",
+          { day: "numeric", month: "short", timeZone: "UTC", ...(length > 182 ? { year: "2-digit" } : {}) })),
+        datasets: [
+          line("Fitness", "ctl", FITNESS_COLOR, { yAxisID: "load", fill: "start", backgroundColor: "rgba(63,159,212,0.14)" }),
+          line("Fatigue", "atl", FATIGUE_COLOR, { yAxisID: "load", borderWidth: 1.5 }),
+          line("Form", "tsb", FORM_ZONES[2].color, { yAxisID: "form",
+            segment: { borderColor: seg => formZone(seg.p1.parsed.y).color } }),
+        ],
+      },
+      plugins: [formBands, futureShade, crosshair],
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        events: [],  // hover is handled below so one crosshair spans both panels
+        layout: { padding: { top: 6, right: isWide(canvas.parentElement) ? 76 : 4 } },
+        onResize: c => { c.options.layout.padding.right = isWide(canvas.parentElement) ? 76 : 4; },
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { autoSkip: true, autoSkipPadding: 24, maxRotation: 0 } },
+          form: {
+            position: "left", stack: "fitness", stackWeight: 1, grid: { display: false },
+            min: Math.min(-38, Math.floor(Math.min(...tsb)) - 3), max: Math.max(28, Math.ceil(Math.max(...tsb)) + 3),
+            title: { display: true, text: "Form" },
+            afterBuildTicks: axis => { axis.ticks = [-30, -10, 5, 20].map(value => ({ value })); },
+          },
+          gap: { position: "left", stack: "fitness", stackWeight: 0.15, ticks: { display: false }, grid: { display: false }, border: { display: false } },
+          load: {
+            position: "left", stack: "fitness", stackWeight: 2, beginAtZero: true, grace: "5%", grid,
+            title: { display: true, text: "Training load per day" },
+          },
+        },
+      },
+    });
+    showDay();
+  }
+
+  const indexAt = event => {
+    const x = event.clientX - canvas.getBoundingClientRect().left;
+    return Math.max(0, Math.min(rows.length - 1, Math.round(chart.scales.x.getValueForPixel(x))));
+  };
+  canvas.addEventListener("pointermove", e => select(indexAt(e)));
+  canvas.addEventListener("pointerdown", e => select(indexAt(e)));
+  // A mouse leaving goes back to the latest day; after a touch the day stays readable.
+  canvas.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") select(null); });
+  canvas.addEventListener("blur", () => select(null));
+  canvas.addEventListener("keydown", e => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (e.key === "Escape") select(null);
+    if (!step) return;
+    e.preventDefault();
+    select(Math.max(0, Math.min(rows.length - 1, (selected ?? last) + step)));
+  });
+
+  const picker = document.getElementById("fitness-ranges");
+  picker.innerHTML = FITNESS_RANGES.map(([label]) => `<button>${label}</button>`).join("");
+  const buttons = [...picker.children];
+  function setRange(i) {
+    buttons.forEach((b, j) => { b.classList.toggle("active", i === j); b.setAttribute("aria-pressed", i === j); });
+    draw(FITNESS_RANGES[i][1]);
+  }
+  buttons.forEach((b, i) => b.addEventListener("click", () => setRange(i)));
+  setRange(2);
+}
+
 async function main() {
   const [daily, weekly, monthly, yearly, activities, zonesMonthly, zonesYearly] = await Promise.all([
     loadJSON("daily"), loadJSON("weekly"), loadJSON("monthly"), loadJSON("yearly"), loadJSON("activities"),
     loadJSON("zones_monthly"), loadJSON("zones_yearly"),
   ]);
   // Plan/Progress data; empty if the export predates these marts.
-  const [planned, weeklyPlan, rideProgress, runProgress] = await Promise.all(
-    ["planned", "weekly_plan", "ride_progress", "run_progress"].map(n => loadJSON(n).catch(() => [])));
+  const [planned, weeklyPlan, rideProgress, runProgress, projection] = await Promise.all(
+    ["planned", "weekly_plan", "ride_progress", "run_progress", "projection"].map(n => loadJSON(n).catch(() => [])));
 
   document.getElementById("subtitle").textContent =
     `${daily.length} days tracked · ${new Set(activities.map(a => a.session_id || a.activity_id)).size} activities · updated ${daily[daily.length - 1].calendar_date.slice(0,10)}`;
@@ -1701,19 +1920,7 @@ async function main() {
   renderGoals(daily, activities, weightTrend);
   renderPersonalBests(activities, rideProgress);
 
-  const last90 = daily.slice(-90);
-  new Chart(document.getElementById("overview-chart"), {
-    type: "line",
-    data: {
-      labels: last90.map(d => d.calendar_date.slice(0, 10)),
-      datasets: [
-        lineDataset("CTL (Fitness)", last90.map(d => d.ctl), "#4f8cff"),
-        lineDataset("ATL (Fatigue)", last90.map(d => d.atl), "#ef5350"),
-        lineDataset("TSB (Form)", last90.map(d => d.tsb), "#f5a623"),
-      ],
-    },
-    options: { responsive: true, maintainAspectRatio: false, scales: { x: { ticks: { maxTicksLimit: 10 } } } },
-  });
+  renderFitness(daily, activities, projection, planned);
 
   const last30 = daily.slice(-30);
   targetBandChart("daily-chart", last30.map(d => d.calendar_date.slice(5, 10)),

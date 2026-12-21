@@ -6,6 +6,7 @@ select
     {{ sport_family('event_type') }} as sport_family,
     name as event_name,
     planned_secs / 60.0 as planned_min,
+    (raw_json ->> 'icu_training_load')::numeric as planned_load,
     paired_activity_id,
     external_id,
     pulled_at
