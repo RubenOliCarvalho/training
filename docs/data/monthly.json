@@ -422,16 +422,16 @@
   {
     "month":"2026-12-01T00:00:00.000",
     "days_in_month":21,
-    "active_days":15,
-    "active_day_rate":0.714,
-    "total_distance_km":120.30897,
+    "active_days":16,
+    "active_day_rate":0.762,
+    "total_distance_km":124.71649,
     "active_days_missing_distance":0,
-    "total_calories":4902.0,
-    "total_moving_time_hours":9.8,
-    "avg_heartrate_weighted":124.1073572723,
-    "avg_ctl":17.38,
-    "avg_atl":22.75,
-    "avg_tsb":-5.38,
+    "total_calories":5286.0,
+    "total_moving_time_hours":10.5,
+    "avg_heartrate_weighted":124.2368289144,
+    "avg_ctl":17.41,
+    "avg_atl":22.93,
+    "avg_tsb":-5.52,
     "avg_weight_kg":101.9,
     "avg_body_fat_pct":36.6,
     "avg_fat_mass_kg":37.3,
@@ -445,6 +445,6 @@
     "exercise_calorie_target_status":"below_target",
     "exercise_minutes_target_min":300,
     "exercise_minutes_target_max":600,
-    "exercise_minutes_target_status":"within_target"
+    "exercise_minutes_target_status":"above_target"
   }
 ]

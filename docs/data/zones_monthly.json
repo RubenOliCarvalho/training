@@ -1822,8 +1822,8 @@
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"hr",
     "zone":"Z1",
-    "secs":30569.0,
-    "hours":8.49,
+    "secs":32828.0,
+    "hours":9.12,
     "pct_of_total":0.8716
   },
   {
@@ -1831,18 +1831,18 @@
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"hr",
     "zone":"Z2",
-    "secs":3448.0,
-    "hours":0.96,
-    "pct_of_total":0.0983
+    "secs":3674.0,
+    "hours":1.02,
+    "pct_of_total":0.0975
   },
   {
     "zone_key":"2026-12-01-hr-Z3",
     "month":"2026-12-01T00:00:00.000",
     "zone_type":"hr",
     "zone":"Z3",
-    "secs":538.0,
-    "hours":0.15,
-    "pct_of_total":0.0153
+    "secs":647.0,
+    "hours":0.18,
+    "pct_of_total":0.0172
   },
   {
     "zone_key":"2026-12-01-hr-Z4",
@@ -1851,7 +1851,7 @@
     "zone":"Z4",
     "secs":428.0,
     "hours":0.12,
-    "pct_of_total":0.0122
+    "pct_of_total":0.0114
   },
   {
     "zone_key":"2026-12-01-hr-Z5",
@@ -1860,7 +1860,7 @@
     "zone":"Z5",
     "secs":89.0,
     "hours":0.02,
-    "pct_of_total":0.0025
+    "pct_of_total":0.0024
   },
   {
     "zone_key":"2026-12-01-hr-Z6",

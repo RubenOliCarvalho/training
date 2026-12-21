@@ -515,18 +515,20 @@
     "event_type":"Walk",
     "event_name":"Mon 21 Dec - Brisk walk (replaces Bike W5 Mon)",
     "planned_min":40.0,
-    "status":"today",
-    "activity_id":null,
-    "matched_by":null,
-    "activity_name":null,
-    "actual_min":null,
-    "duration_pct":null,
-    "avg_heartrate":null,
-    "max_heartrate":null,
+    "status":"done",
+    "activity_id":"i225930120",
+    "matched_by":"intervals.icu",
+    "activity_name":"Walking",
+    "actual_min":43.2,
+    "duration_pct":108.0,
+    "avg_heartrate":126.0,
+    "max_heartrate":151.0,
     "avg_watts":null,
-    "mins_over_hr_cap":null,
+    "mins_over_hr_cap":1.8,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":[
+      "i225930120"
+    ]
   },
   {
     "event_id":170954140,
