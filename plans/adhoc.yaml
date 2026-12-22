@@ -83,9 +83,29 @@ workouts:
       - Brisk walk 40m
 
   - date: 2026-12-23
-    name: "Wed 23 Dec - Brisk walk (replaces Bike W5 Wed)"
+    name: "Wed 23 Dec - 10K W5 Run/walk + strides (moved from Tue)"
+    type: Run
+    description: |
+      Moved from Tue 22 Dec (tired, headache). Skip it if the headache is still there or you have any sign of illness. Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 5x
+      - Run slow 3m Z1-Z2 HR
+      - Walk 2m
+
+      Strides 4x
+      - Relaxed pickup 15s
+      - Walk 45s
+
+      Cooldown
+      - Easy walk 5m
+
+  - date: 2026-12-24
+    name: "Thu 24 Dec - Brisk walk (replaces Bike W5 Wed)"
     type: Walk
     description: |
-      Replaces the Wednesday ride (no bike 20-26 Dec). Same as Monday: brisk, conversational, HR under 148, no running. Optional: skip it if calves, Achilles, knees or back are sore or stiff after Tuesday's run. Record it as a Walk.
+      Replaces the Wednesday ride (no bike 20-26 Dec); moved to Thursday because Tuesday's run moved to Wednesday. Brisk, conversational, HR under 148, no running. Optional: skip it if calves, Achilles, knees or back are sore or stiff after Wednesday's run. Record it as a Walk.
 
       - Brisk walk 40m

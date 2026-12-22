@@ -2,38 +2,6 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\10k\2-base2.yaml
 plan: 10k-base2
 workouts:
-  - date: 2026-12-22
-    name: "Tue 22 Dec - 10K W5 Run/walk + strides"
-    description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
-
-      Warmup
-      - Brisk walk 5m
-
-      Run/walk 5x
-      - Run slow 3m Z1-Z2 HR
-      - Walk 2m
-
-      Strides 4x
-      - Relaxed pickup 15s
-      - Walk 45s
-
-      Cooldown
-      - Easy walk 5m
-  - date: 2026-12-24
-    name: "Thu 24 Dec - 10K W5 Run/walk"
-    description: |
-      Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
-
-      Warmup
-      - Brisk walk 5m
-
-      Run/walk 5x
-      - Run slow 3m Z1-Z2 HR
-      - Walk 2m
-
-      Cooldown
-      - Easy walk 5m
   - date: 2026-12-26
     name: "Sat 26 Dec - 10K W5 Long run/walk"
     description: |
