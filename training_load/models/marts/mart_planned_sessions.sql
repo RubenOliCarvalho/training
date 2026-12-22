@@ -146,7 +146,8 @@ select
     t.max_heartrate,
     round(t.avg_watts) as avg_watts,
     round(t.mins_over_hr_cap, 1) as mins_over_hr_cap,
-    -- The 140 bpm cap is for easy sessions; tests and harder sets are exempt.
+    -- The easy HR cap (top of Z2: 148 bpm since 25 Nov 2026, 140 before) is for easy
+    -- sessions; tests and harder sets are exempt.
     not (e.event_name ilike any (array[
         '%ramp test%', '%tempo%', '%steadystate%', '%force%', '%hill%', '%interval%'
     ])) as hr_cap_applies,
