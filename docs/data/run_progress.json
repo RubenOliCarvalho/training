@@ -388,5 +388,18 @@
     "gap_pace_min_per_km":9.87,
     "meters_per_beat":0.79,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i226880579",
+    "activity_date":"2026-12-23T00:00:00.000",
+    "activity_name":"Wed 23 Dec - 10K W5 Run\/walk + s",
+    "activity_type":"TrailRun",
+    "moving_time_min":39.5,
+    "distance_km":4.01,
+    "avg_heartrate":136.0,
+    "max_heartrate":166.0,
+    "gap_pace_min_per_km":9.74,
+    "meters_per_beat":0.76,
+    "is_benchmark":false
   }
 ]
