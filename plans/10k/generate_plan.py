@@ -13,6 +13,14 @@ from pathlib import Path
 
 OUT = Path(r'C:\Users\ruben\OneDrive\10_dev\training-load-forecast\plans\10k')
 START_MONDAY = date(2026, 11, 23)  # week 1
+
+# Weeks from REPEAT_FROM on start one week later: W5 (21-27 Dec 2026) had 1 of 3 runs and no
+# bike, so 28 Dec - 3 Jan repeats an easier W5 (plans/adhoc.yaml) and W6 starts Mon 4 Jan 2027.
+REPEAT_FROM = 6
+
+
+def week_monday(n):
+    return START_MONDAY + timedelta(weeks=n - 1 + (1 if n >= REPEAT_FROM else 0))
 EASY = "Z1-Z2 HR"                   # <= 148 bpm since 25 Nov 2026 (max 183, LTHR 167); was 140
 
 
@@ -114,7 +122,7 @@ BLOCKS = {
     3: ("base3", "Block 3 - Base 3 (wk 9-12): towards 30 min continuous; drills; benchmark in wk 12."),
     4: ("build1", "Block 4 - Build 1 (wk 13-16): continuous running; hill repeats; long trail sessions to 60 min."),
     5: ("build2-peak", "Block 5 - Build 2 (wk 17-19): longer hills; long trail sessions to 80 min; benchmark repeat."),
-    6: ("race", "Block 6 - 10K week (wk 20): trail 10K finish, nominally Sat 10 Apr 2027 (date flexible)."),
+    6: ("race", "Block 6 - 10K week (wk 20): trail 10K finish, nominally Sat 17 Apr 2027 (date flexible)."),
 }
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -136,7 +144,7 @@ for b, (slug, title) in BLOCKS.items():
     for n, block, sessions in W:
         if block != b:
             continue
-        monday = START_MONDAY + timedelta(weeks=n - 1)
+        monday = week_monday(n)
         run_min = 0
         for offset, day, (desc, rmin) in sessions:
             if monday + timedelta(days=offset) in SKIPPED:

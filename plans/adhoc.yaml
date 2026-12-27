@@ -125,3 +125,79 @@ workouts:
 
       Cooldown
       - Easy walk 5m
+
+  - date: 2026-12-29
+    name: "Tue 29 Dec - 10K W5 repeat Run/walk"
+    type: Run
+    description: |
+      Week 5 repeated, slightly easier; no strides. Run segments at 7:15-8:00/km even when HR feels low; hike every climb and walk whenever HR goes above 148. Tired today? Start anyway and decide after 10 minutes: if you still feel flat, go home. Don't start if you feel ill.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 5x
+      - Run slow 3m Z1-Z2 HR
+      - Walk 2m
+
+      Cooldown
+      - Easy walk 5m
+
+  - date: 2026-12-30
+    name: "Wed 30 Dec - Easy road ride"
+    type: Ride
+    description: |
+      Outdoors on a flat route, conversational. Ride to heart rate, not speed: HR under 148, ease off on every climb and keep climbs under ~150 W. Coast the descents. Tired today? Start anyway and decide after 10 minutes: if you still feel flat, go home. Don't start if you feel ill.
+
+      Warmup
+      - Easy spin 8m Z1 HR
+
+      - Endurance 27m Z2 HR
+
+      Cooldown
+      - Easy spin 5m Z1 HR
+
+  - date: 2026-12-31
+    name: "Thu 31 Dec - 10K W5 repeat Run/walk"
+    type: Run
+    description: |
+      Week 5 repeated, slightly easier. Run segments at 7:15-8:00/km even when HR feels low; hike every climb and walk whenever HR goes above 148. Tired today? Start anyway and decide after 10 minutes: if you still feel flat, go home. Don't start if you feel ill.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 4x
+      - Run slow 3m Z1-Z2 HR
+      - Walk 2m
+
+      Cooldown
+      - Easy walk 5m
+
+  - date: 2027-01-02
+    name: "Sat 2 Jan - 10K W5 repeat Long run/walk"
+    type: Run
+    description: |
+      Time on feet matters, not pace. Walk technical descents. Run segments at 7:15-8:00/km even when HR feels low; hike every climb and walk whenever HR goes above 148. Tired today? Start anyway and decide after 10 minutes: if you still feel flat, go home. Don't start if you feel ill.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 6x
+      - Run slow 3m Z1-Z2 HR
+      - Walk 2m
+
+      Cooldown
+      - Easy walk 5m
+
+  - date: 2027-01-03
+    name: "Sun 3 Jan - Easy road ride (optional)"
+    type: Ride
+    description: |
+      Optional: skip it if your legs are heavy after Saturday. Outdoors on a flat route, conversational. Ride to heart rate, not speed: HR under 148, ease off on every climb and keep climbs under ~150 W. Coast the descents. Tired today? Start anyway and decide after 10 minutes: if you still feel flat, go home. Don't start if you feel ill.
+
+      Warmup
+      - Easy spin 8m Z1 HR
+
+      - Endurance 32m Z2 HR
+
+      Cooldown
+      - Easy spin 5m Z1 HR

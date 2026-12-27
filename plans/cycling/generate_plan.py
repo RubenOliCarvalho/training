@@ -27,6 +27,14 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent
 START_MONDAY = date(2026, 11, 23)
 
+# Weeks from REPEAT_FROM on start one week later: W5 (21-27 Dec 2026) had 1 of 3 runs and no
+# bike, so 28 Dec - 3 Jan repeats an easier W5 (plans/adhoc.yaml) and W6 starts Mon 4 Jan 2027.
+REPEAT_FROM = 6
+
+
+def week_monday(n):
+    return START_MONDAY + timedelta(weeks=n - 1 + (1 if n >= REPEAT_FROM else 0))
+
 # No ramps (16 Dec 2026): the Edge 830 in ERG does not follow ramp steps (power stayed flat
 # or fell, ending 13-29 W below the ramp's end on 5 rides). Short steady steps instead,
 # same total time and roughly the same average.
@@ -179,7 +187,7 @@ if __name__ == "__main__":
         for n, block, *days in PLAN:
             if block != b:
                 continue
-            monday = START_MONDAY + timedelta(weeks=n - 1)
+            monday = week_monday(n)
             week_min = 0
             for offset, day, desc in zip((0, 2, 4), ("Mon", "Wed", "Fri"), days):
                 if monday + timedelta(days=offset) in SKIPPED:

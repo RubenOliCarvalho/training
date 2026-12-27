@@ -2,8 +2,8 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\cycling\2-base2.yaml
 plan: bike-base2
 workouts:
-  - date: 2026-12-28
-    name: "Mon 28 Dec - Bike W6 Force / climbing"
+  - date: 2027-01-04
+    name: "Mon 4 Jan - Bike W6 Force / climbing"
     type: VirtualRide
     description: |
       Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
@@ -24,8 +24,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2026-12-30
-    name: "Wed 30 Dec - Bike W6 Tempo"
+  - date: 2027-01-06
+    name: "Wed 6 Jan - Bike W6 Tempo"
     type: VirtualRide
     description: |
       Tempo: comfortably hard, steady breathing, you can speak in short sentences.
@@ -46,8 +46,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-01
-    name: "Fri 1 Jan - Bike W6 Endurance"
+  - date: 2027-01-08
+    name: "Fri 8 Jan - Bike W6 Endurance"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -62,8 +62,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-04
-    name: "Mon 4 Jan - Bike W7 Force / climbing"
+  - date: 2027-01-11
+    name: "Mon 11 Jan - Bike W7 Force / climbing"
     type: VirtualRide
     description: |
       Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
@@ -84,8 +84,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-06
-    name: "Wed 6 Jan - Bike W7 Tempo"
+  - date: 2027-01-13
+    name: "Wed 13 Jan - Bike W7 Tempo"
     type: VirtualRide
     description: |
       Tempo: comfortably hard, steady breathing, you can speak in short sentences.
@@ -106,8 +106,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-08
-    name: "Fri 8 Jan - Bike W7 Endurance"
+  - date: 2027-01-15
+    name: "Fri 15 Jan - Bike W7 Endurance"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -122,8 +122,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-11
-    name: "Mon 11 Jan - Bike W8 Recovery ride"
+  - date: 2027-01-18
+    name: "Mon 18 Jan - Bike W8 Recovery ride"
     type: VirtualRide
     description: |
       Recovery week: easy riding only, let the last three weeks sink in.
@@ -138,8 +138,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-13
-    name: "Wed 13 Jan - Bike W8 Recovery ride"
+  - date: 2027-01-20
+    name: "Wed 20 Jan - Bike W8 Recovery ride"
     type: VirtualRide
     description: |
       Recovery week: easy riding only, let the last three weeks sink in.
@@ -158,8 +158,8 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-15
-    name: "Fri 15 Jan - Bike W8 FTP ramp test"
+  - date: 2027-01-22
+    name: "Fri 22 Jan - Bike W8 FTP ramp test"
     type: VirtualRide
     description: |
       FTP ramp test. ERG holds each step; ride until you can no longer hold the watts at a steady cadence, then stop. FTP = 75% of the last FULL minute you completed (e.g. last full step 190 W -> FTP 142 W). Send Claude the result: FTP gets updated in intervals.icu (and on the Edge) and the plan rescales.

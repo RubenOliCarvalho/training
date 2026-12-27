@@ -2,8 +2,8 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\10k\3-base3.yaml
 plan: 10k-base3
 workouts:
-  - date: 2027-01-19
-    name: "Tue 19 Jan - 10K W9 Drills + run/walk + strides"
+  - date: 2027-01-26
+    name: "Tue 26 Jan - 10K W9 Drills + run/walk + strides"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -26,8 +26,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-01-21
-    name: "Thu 21 Jan - 10K W9 Run/walk"
+  - date: 2027-01-28
+    name: "Thu 28 Jan - 10K W9 Run/walk"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -40,8 +40,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-01-23
-    name: "Sat 23 Jan - 10K W9 Long run/walk"
+  - date: 2027-01-30
+    name: "Sat 30 Jan - 10K W9 Long run/walk"
     description: |
       Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -54,8 +54,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-01-26
-    name: "Tue 26 Jan - 10K W10 Drills + run/walk + strides"
+  - date: 2027-02-02
+    name: "Tue 2 Feb - 10K W10 Drills + run/walk + strides"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -78,8 +78,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-01-28
-    name: "Thu 28 Jan - 10K W10 Run/walk"
+  - date: 2027-02-04
+    name: "Thu 4 Feb - 10K W10 Run/walk"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -92,8 +92,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-01-30
-    name: "Sat 30 Jan - 10K W10 Long run/walk"
+  - date: 2027-02-06
+    name: "Sat 6 Feb - 10K W10 Long run/walk"
     description: |
       Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -106,8 +106,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-02
-    name: "Tue 2 Feb - 10K W11 Drills + run/walk + strides"
+  - date: 2027-02-09
+    name: "Tue 9 Feb - 10K W11 Drills + run/walk + strides"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -130,8 +130,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-04
-    name: "Thu 4 Feb - 10K W11 Easy run"
+  - date: 2027-02-11
+    name: "Thu 11 Feb - 10K W11 Easy run"
     description: |
       Easy: stay conversational; if HR goes above 148, slow down or walk until it settles. Hike any steep climb.
 
@@ -143,8 +143,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-06
-    name: "Sat 6 Feb - 10K W11 Long run/walk"
+  - date: 2027-02-13
+    name: "Sat 13 Feb - 10K W11 Long run/walk"
     description: |
       Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -157,8 +157,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-09
-    name: "Tue 9 Feb - 10K W12 Easy run + strides (recovery wk)"
+  - date: 2027-02-16
+    name: "Tue 16 Feb - 10K W12 Easy run + strides (recovery wk)"
     description: |
       Recovery week: less volume so the last three weeks sink in. Keep the running slow, 7:15-8:00/km, even when HR feels low.
 
@@ -174,8 +174,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-11
-    name: "Thu 11 Feb - 10K W12 Easy run (recovery wk)"
+  - date: 2027-02-18
+    name: "Thu 18 Feb - 10K W12 Easy run (recovery wk)"
     description: |
       Recovery week: less volume so the last three weeks sink in. Keep the running slow, 7:15-8:00/km, even when HR feels low.
 
@@ -187,8 +187,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-02-13
-    name: "Sat 13 Feb - 10K W12 Benchmark 30 min"
+  - date: 2027-02-20
+    name: "Sat 20 Feb - 10K W12 Benchmark 30 min"
     description: |
       Benchmark: 30 min continuous at HR <= 148. Note the distance; we repeat this later to measure aerobic progress.
 

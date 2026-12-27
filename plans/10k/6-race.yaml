@@ -1,9 +1,9 @@
-# 10K plan - Block 6 - 10K week (wk 20): trail 10K finish, nominally Sat 10 Apr 2027 (date flexible).
+# 10K plan - Block 6 - 10K week (wk 20): trail 10K finish, nominally Sat 17 Apr 2027 (date flexible).
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\10k\6-race.yaml
 plan: 10k-race
 workouts:
-  - date: 2027-04-06
-    name: "Tue 6 Apr - 10K W20 Easy run + strides"
+  - date: 2027-04-13
+    name: "Tue 13 Apr - 10K W20 Easy run + strides"
     description: |
       Easy run, legs fresh for Saturday.
 
@@ -19,8 +19,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-04-08
-    name: "Thu 8 Apr - 10K W20 Easy run"
+  - date: 2027-04-15
+    name: "Thu 15 Apr - 10K W20 Easy run"
     description: |
       Shake-out: very easy, legs only.
 
@@ -32,8 +32,8 @@ workouts:
 
       Cooldown
       - Easy walk 5m
-  - date: 2027-04-10
-    name: "Sat 10 Apr - 10K W20 Trail 10K finish"
+  - date: 2027-04-17
+    name: "Sat 17 Apr - 10K W20 Trail 10K finish"
     description: |
       Trail 10K finish. Start slower than feels necessary, hike every climb, walk technical descents, walk 1 min whenever HR goes above 148 on the flats. Finishing is the goal; pace doesn't matter.
 
