@@ -109,3 +109,19 @@ workouts:
       Replaces the Wednesday ride (no bike 20-26 Dec); moved to Thursday because Tuesday's run moved to Wednesday. Brisk, conversational, HR under 148, no running. Optional: skip it if calves, Achilles, knees or back are sore or stiff after Wednesday's run. Record it as a Walk.
 
       - Brisk walk 40m
+
+  - date: 2026-12-27
+    name: "Sun 27 Dec - 10K W5 Long run/walk (moved from Sat)"
+    type: Run
+    description: |
+      Moved from Sat 26 Dec (tired). Same session. Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 7x
+      - Run slow 3m Z1-Z2 HR
+      - Walk 2m
+
+      Cooldown
+      - Easy walk 5m

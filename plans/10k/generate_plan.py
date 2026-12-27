@@ -125,6 +125,7 @@ SKIPPED = {
     date(2026, 12, 5): "W2 Sat: tired, HRV 26 (60-day mean 43) after a social; long run moved to Sun 6 Dec (plans/adhoc.yaml)",
     date(2026, 12, 22): "W5 Tue: tired after work, headache; run moved to Wed 23 Dec (plans/adhoc.yaml)",
     date(2026, 12, 24): "W5 Thu: dropped (agreed 22 Dec) so Christmas stays a rest day; Wed walk moved to Thu 24",
+    date(2026, 12, 26): "W5 Sat: tired; long run moved to Sun 27 Dec (plans/adhoc.yaml)",
 }
 
 totals = []

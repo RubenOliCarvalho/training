@@ -2,20 +2,6 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\10k\2-base2.yaml
 plan: 10k-base2
 workouts:
-  - date: 2026-12-26
-    name: "Sat 26 Dec - 10K W5 Long run/walk"
-    description: |
-      Long trail session: time on feet matters, not pace. Hike every climb, walk technical descents, walk 1 min whenever HR goes above 148. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
-
-      Warmup
-      - Brisk walk 5m
-
-      Run/walk 7x
-      - Run slow 3m Z1-Z2 HR
-      - Walk 2m
-
-      Cooldown
-      - Easy walk 5m
   - date: 2026-12-29
     name: "Tue 29 Dec - 10K W6 Run/walk + strides"
     description: |
