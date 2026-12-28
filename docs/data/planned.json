@@ -584,7 +584,7 @@
     "event_type":"Run",
     "event_name":"Sun 27 Dec - 10K W5 Long run\/walk (moved from Sat)",
     "planned_min":45.0,
-    "status":"today",
+    "status":"missed",
     "activity_id":null,
     "matched_by":null,
     "activity_name":null,
