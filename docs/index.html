@@ -23,8 +23,8 @@
 <script>document.write('<script src="data/dashboard_data.js?v=' + Math.floor(Date.now() / 600000) + '"><\/script>');</script>
 <style>
   :root {
-    --bg: #0f1115; --card: #1a1d24; --text: #e6e8eb; --muted: #9aa1ab;
-    --accent: #4f8cff; --good: #3ecf8e; --warn: #f5a623; --bad: #ef5350; --border: #2a2e37;
+    --bg: #0e1014; --card: #16191f; --raised: #1d2129; --text: #eceef1; --muted: #a0a7b1;
+    --accent: #338ced; --good: #3ecf8e; --warn: #f5a623; --bad: #ef5350; --border: #262b34;
     color-scheme: dark;  /* dark scrollbars and form controls */
   }
   * { box-sizing: border-box; }
@@ -81,15 +81,6 @@
   .zone-row .zone-pct { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
   .zone-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 12px 0; }
   .status-bad { color: var(--bad); }
-  .status-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .status-tile { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: 8px; padding: 14px 16px; }
-  .status-tile .label { color: var(--muted); font-size: 12px; }
-  .status-tile .status-word { font-size: 20px; font-weight: 600; margin: 4px 0; }
-  .status-tile .sub { color: var(--muted); font-size: 12px; line-height: 1.4; }
-  .status-tile.status-good { border-left-color: var(--good); } .status-tile.status-good .status-word { color: var(--good); }
-  .status-tile.status-warn { border-left-color: var(--warn); } .status-tile.status-warn .status-word { color: var(--warn); }
-  .status-tile.status-bad { border-left-color: var(--bad); } .status-tile.status-bad .status-word { color: var(--bad); }
-  .status-tile.status-neutral { border-left-color: var(--accent); }
   .week-compare { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
   .matrix-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
   .matrix-wrap h4 { margin: 0 0 4px; font-size: 14px; }
@@ -122,15 +113,6 @@
   .pb .sub { color: var(--muted); font-size: 11px; }
   .pb.pb-new { border-color: var(--good); }
   .pb.pb-new .label { color: var(--good); }
-  .plan-week { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 4px 16px; margin-bottom: 20px; }
-  .plan-row { display: grid; grid-template-columns: 28px 70px 1fr auto; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .plan-row:last-child { border-bottom: none; }
-  .plan-icon { font-size: 18px; text-align: center; }
-  .plan-day { color: var(--muted); }
-  .plan-name { min-width: 0; }
-  .plan-detail { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .plan-status { font-size: 12px; }
-  @media (max-width: 640px) { .plan-row { grid-template-columns: 24px 56px 1fr; } .plan-status { display: none; } }
   .session { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; }
   .session-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .session-head h3 { margin: 0; font-size: 15px; }
@@ -177,39 +159,154 @@
     .calendar-header h2 { font-size: 18px; min-width: 0; }
     .session { padding: 12px; }
   }
+  /* ---- Layout and components, redesign 30 Dec 2026 ---- */
+  body { font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .bar { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 0; border-bottom: none; }
+  header .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding-top: 18px; padding-bottom: 6px; }
+  header h1 { font-size: 18px; letter-spacing: -0.01em; }
+  header p { margin: 0; }
+  nav { display: block; padding: 0; position: sticky; top: 0; z-index: 5; background: var(--bg); overflow: visible; }
+  nav .bar { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+  nav .bar::-webkit-scrollbar { display: none; }
+  nav button { padding: 11px 0; font-family: inherit; font-weight: 500; }
+  nav button:hover { color: var(--text); }
+  nav #subnav { gap: 8px; padding-top: 4px; padding-bottom: 10px; }
+  nav #subnav[hidden] { display: none; }
+  nav #subnav button { padding: 4px 12px; font-size: 13px; border: 1px solid var(--border); border-radius: 999px; }
+  nav #subnav button.active { background: var(--raised); border-color: var(--accent); }
+  button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 1240px; padding: 24px 24px 48px; }
+  h3.section-title { font-size: 15px; font-weight: 600; color: var(--text); margin: 28px 0 12px; }
+  section > h3.section-title:first-child { margin-top: 0; }
+  .section-note { text-align: left; margin: 0 0 16px; max-width: 80ch; }
+  #year-summary-note { text-align: center; max-width: none; margin-top: -8px; }
+  .card, .goal, .pb, .panel, .chart-box, .fitness, .session { border-radius: 10px; }
+  .card .value, .kpi .value { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  table { font-variant-numeric: tabular-nums; }
+  th { white-space: nowrap; } td .nowrap, .nowrap { white-space: nowrap; }
+  tbody tr:hover td { background: var(--raised); }
+  .panel { background: var(--card); border: 1px solid var(--border); padding: 18px 20px; min-width: 0; }
+  .panel > h3 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+  .call-word { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+  .call-text { margin: 6px 0 14px; color: var(--muted); }
+  .signal { display: grid; grid-template-columns: 10px 84px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); align-items: baseline; }
+  .signal .mark { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); align-self: start; margin-top: 6px; }
+  .signal.good .mark { background: var(--good); } .signal.warn .mark { background: var(--warn); }
+  .signal.bad .mark { background: var(--bad); } .signal.neutral .mark { background: var(--accent); }
+  .signal .label { color: var(--muted); font-size: 13px; }
+  .signal .word { font-weight: 600; }
+  .signal .sub { color: var(--muted); font-size: 12px; }
+  details.how { border-top: 1px solid var(--border); padding-top: 10px; }
+  details.how summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details.how .matrix-wrap { background: none; border: none; padding: 12px 0 0; margin: 0; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 7px; flex: none; }
+  .session-list { display: grid; }
+  .item { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); align-items: baseline; }
+  .item:first-child { border-top: none; padding-top: 0; }
+  .item .when { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .item .what { font-weight: 500; }
+  .item .sub { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .item .amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+  .item.next .what { font-size: 17px; font-weight: 600; }
+  .item.next .when { color: var(--text); font-weight: 600; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .pill.done { color: var(--good); border-color: rgba(62,207,142,0.4); }
+  .pill.missed { color: var(--bad); border-color: rgba(239,83,80,0.45); }
+  .pill.today { color: var(--text); border-color: var(--accent); }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; min-width: 0; }
+  .kpi .label { color: var(--muted); font-size: 13px; }
+  .kpi .value { font-size: 24px; font-weight: 650; margin-top: 2px; }
+  .kpi .value small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .kpi svg { width: 100%; height: 34px; margin: 8px 0; display: block; overflow: visible; }
+  .kpi .sub { color: var(--muted); font-size: 12px; margin-top: auto; }
+  .kpi .up { color: var(--good); font-weight: 600; }
+  .kpi .flat { color: var(--text); font-weight: 600; }
+  .week-compare { margin: 0 0 16px; }
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .charts .chart-box { margin: 0; }
+  .charts .chart-box:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .chart-box { display: flex; flex-direction: column; height: 340px; padding: 16px 18px; min-width: 0; }
+  .chart-title { font-size: 14px; font-weight: 600; }
+  .chart-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .chart-canvas { position: relative; flex: 1; min-height: 0; margin-top: 10px; }
+  .goal-fill { background: var(--accent); }
+  .goal-track { height: 8px; }
+  .calendar-header h2 { font-size: 20px; font-weight: 600; }
+  .calendar-day { font-size: 12px; min-height: 92px; }
+  .calendar-day.is-today { border-color: var(--accent); }
+  .cal-item { display: flex; align-items: center; margin-top: 4px; min-width: 0; font-variant-numeric: tabular-nums; }
+  .cal-item .dot { margin-right: 5px; }
+  .cal-item .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-item .min { color: var(--muted); margin-left: auto; padding-left: 4px; }
+  .cal-item.planned { color: var(--muted); }
+  .cal-item.planned .dot { background: none !important; border: 2px solid var(--c); }
+  .cal-item.missed { text-decoration: line-through; color: var(--muted); }
+  @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .top, .charts { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .bar { padding: 0 16px; }
+    nav, header { padding: 0; }
+    nav .bar { gap: 14px; }
+    nav button { font-size: 13px; }
+    nav button { padding: 11px 0; }
+    main { padding: 16px 16px 40px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel { padding: 16px; }
+    .item { grid-template-columns: 74px minmax(0, 1fr) auto; gap: 8px; }
+    .chart-box { height: 320px; padding: 14px; }
+    .cal-item .name { display: none; }
+    .cal-item .min { margin-left: 0; padding-left: 0; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Training Load Dashboard</h1>
-  <p id="subtitle">Loading…</p>
+  <div class="bar">
+    <h1>Training Load Dashboard</h1>
+    <p id="subtitle">Loading…</p>
+  </div>
 </header>
 
-<nav>
-  <button data-section="overview" class="active">Overview</button>
-  <button data-section="plan">Plan</button>
-  <button data-section="progress">Progress</button>
-  <button data-section="daily">Daily</button>
-  <button data-section="weekly">Weekly</button>
-  <button data-section="monthly">Monthly</button>
-  <button data-section="yearly">Year in Review</button>
-  <button data-section="trends">Fitness Trends</button>
-  <button data-section="calendar">Calendar</button>
-  <button data-section="activities">Activities</button>
+<nav aria-label="Sections">
+  <div class="bar" id="mainnav">
+    <button data-section="overview" class="active">Overview</button>
+    <button data-section="plan">Plan</button>
+    <button data-section="progress">Performance</button>
+    <button data-section="trends">Body &amp; recovery</button>
+    <button data-section="daily" data-group="history">History</button>
+  </div>
+  <div class="bar" id="subnav" hidden>
+    <button data-section="daily">Day</button>
+    <button data-section="weekly">Week</button>
+    <button data-section="monthly">Month</button>
+    <button data-section="yearly">Year</button>
+    <button data-section="calendar">Calendar</button>
+    <button data-section="activities">Activities</button>
+  </div>
 </nav>
 
 <main>
   <section id="overview" class="active">
-    <div class="status-tiles" id="overview-status"></div>
-    <div class="matrix-wrap" id="overview-matrix"></div>
+    <div class="top">
+      <div class="panel">
+        <h3>Today</h3>
+        <div id="overview-call"></div>
+        <div id="overview-status"></div>
+        <details class="how"><summary>How form and recovery combine</summary><div class="matrix-wrap" id="overview-matrix"></div></details>
+      </div>
+      <div class="panel">
+        <h3>Coming up</h3>
+        <div class="session-list" id="overview-upcoming"></div>
+      </div>
+    </div>
+    <h3 class="section-title">Performance</h3>
+    <div class="kpis" id="overview-kpis"></div>
     <p class="week-compare" id="overview-week-compare"></p>
-    <h3 class="section-title">Goals</h3>
-    <div class="goals" id="overview-goals"></div>
-    <h3 class="section-title">Personal bests (🎉 = set in the last 14 days)</h3>
-    <div class="pbs" id="overview-pbs"></div>
-    <h3 class="section-title">Latest numbers</h3>
-    <div class="cards" id="overview-cards"></div>
+    <h3 class="section-title">Fitness, fatigue and form</h3>
     <div class="fitness">
       <div class="fitness-head">
         <div class="session-picker" id="fitness-ranges"></div>
@@ -217,14 +314,18 @@
       </div>
       <div class="fitness-chart"><canvas id="fitness-chart" tabindex="0" role="img" aria-label="Fitness, fatigue and form over time. Use the left and right arrow keys to read each day."></canvas></div>
       <div class="fitness-day" id="fitness-day"></div>
-      <p class="note">Fitness = 42-day average of training load, fatigue = 7-day average, form = fitness − fatigue. Zones use form in points, as on intervals.icu; the Form tile above uses form as a % of fitness, so the two can differ. Dashed = projection if you do every session on the calendar; it ends at the last planned one. Run and walk loads are estimated from your own recent sessions, so it can sit above the intervals.icu projection.</p>
+      <p class="note">Fitness = 42-day average of training load, fatigue = 7-day average, form = fitness − fatigue. Zones use form in points, as on intervals.icu; the form line under Today uses form as a % of fitness, so the two can differ. Dashed = projection if you do every session on the calendar; it ends at the last planned one. Run and walk loads are estimated from your own recent sessions, so it can sit above the intervals.icu projection.</p>
     </div>
+    <h3 class="section-title">Goals</h3>
+    <div class="goals" id="overview-goals"></div>
   </section>
 
   <section id="plan">
     <div class="cards" id="plan-cards"></div>
-    <h3 class="section-title">This week</h3>
-    <div class="plan-week" id="plan-week"></div>
+    <div class="top">
+      <div class="panel"><h3>This week</h3><div class="session-list" id="plan-week"></div></div>
+      <div class="panel"><h3>Next week</h3><div class="session-list" id="plan-next-week"></div></div>
+    </div>
     <div class="chart-box"><canvas id="plan-weekly-chart"></canvas></div>
     <h3 class="section-title">Week by week</h3>
     <div class="table-wrap" style="margin-bottom:20px"><table id="plan-weekly-table"></table></div>
@@ -235,12 +336,23 @@
   <section id="progress">
     <p class="section-note">Fitness markers, not volume: they should improve as your aerobic base grows. Each chart only uses sessions where the marker is meaningful.</p>
     <div class="cards" id="progress-cards"></div>
-    <div class="chart-box"><canvas id="progress-pwhr-chart"></canvas></div>
-    <div class="chart-box"><canvas id="progress-decoupling-chart"></canvas></div>
-    <div class="chart-box"><canvas id="progress-heat-chart"></canvas></div>
-    <div class="chart-box"><canvas id="progress-run-chart"></canvas></div>
-    <div class="chart-box"><canvas id="progress-power-chart"></canvas></div>
-    <div class="chart-box"><canvas id="progress-ftp-chart"></canvas></div>
+    <h3 class="section-title">Cycling</h3>
+    <div class="charts">
+      <div class="chart-box"><canvas id="progress-pwhr-chart"></canvas></div>
+      <div class="chart-box"><canvas id="progress-decoupling-chart"></canvas></div>
+      <div class="chart-box"><canvas id="progress-ftp-chart"></canvas></div>
+      <div class="chart-box"><canvas id="progress-power-chart"></canvas></div>
+      <div class="chart-box"><canvas id="power-chart"></canvas></div>
+      <div class="chart-box"><canvas id="progress-heat-chart"></canvas></div>
+    </div>
+    <h3 class="section-title">Running</h3>
+    <div class="charts">
+      <div class="chart-box"><canvas id="progress-run-chart"></canvas></div>
+      <div class="chart-box"><canvas id="progress-mpb-chart"></canvas></div>
+      <div class="chart-box"><canvas id="pace-chart"></canvas></div>
+    </div>
+    <h3 class="section-title">Personal bests</h3>
+    <div class="pbs" id="overview-pbs"></div>
   </section>
 
   <section id="daily">
@@ -259,8 +371,10 @@
       <div id="session-body"></div>
     </div>
 
+    <div class="charts">
     <div class="chart-box"><canvas id="daily-chart"></canvas></div>
     <div class="chart-box"><canvas id="daily-minutes-chart"></canvas></div>
+    </div>
     <div class="table-wrap"><table id="daily-table"></table></div>
   </section>
 
@@ -272,8 +386,10 @@
     </div>
     <div class="cards" id="weekly-summary-cards"></div>
 
+    <div class="charts">
     <div class="chart-box"><canvas id="weekly-chart"></canvas></div>
     <div class="chart-box"><canvas id="weekly-minutes-chart"></canvas></div>
+    </div>
     <div class="table-wrap"><table id="weekly-table"></table></div>
   </section>
 
@@ -286,8 +402,10 @@
     <div class="cards" id="month-summary-cards"></div>
     <div class="zones" id="month-zones"></div>
 
+    <div class="charts">
     <div class="chart-box"><canvas id="monthly-chart"></canvas></div>
     <div class="chart-box"><canvas id="monthly-minutes-chart"></canvas></div>
+    </div>
     <div class="table-wrap"><table id="monthly-table"></table></div>
   </section>
 
@@ -312,14 +430,20 @@
   </section>
 
   <section id="trends">
-    <div class="chart-box"><canvas id="weight-chart"></canvas></div>
-    <div class="chart-box"><canvas id="body-fat-chart"></canvas></div>
-    <div class="chart-box"><canvas id="body-comp-chart"></canvas></div>
-    <div class="chart-box"><canvas id="sleep-chart"></canvas></div>
-    <div class="chart-box"><canvas id="rhr-chart"></canvas></div>
-    <div class="chart-box"><canvas id="hrv-chart"></canvas></div>
-    <div class="chart-box"><canvas id="power-chart"></canvas></div>
-    <div class="chart-box"><canvas id="pace-chart"></canvas></div>
+    <div class="cards" id="overview-cards"></div>
+    <h3 class="section-title">Recovery</h3>
+    <div class="charts">
+      <div class="chart-box"><canvas id="hrv-chart"></canvas></div>
+      <div class="chart-box"><canvas id="rhr-chart"></canvas></div>
+      <div class="chart-box"><canvas id="sleep-chart"></canvas></div>
+      <div class="chart-box"><canvas id="sleep-score-chart"></canvas></div>
+    </div>
+    <h3 class="section-title">Body composition</h3>
+    <div class="charts">
+      <div class="chart-box"><canvas id="weight-chart"></canvas></div>
+      <div class="chart-box"><canvas id="body-fat-chart"></canvas></div>
+      <div class="chart-box"><canvas id="body-comp-chart"></canvas></div>
+    </div>
   </section>
 
   <section id="calendar">
@@ -343,6 +467,79 @@
 
 <script>
 const DATA_BASE = "data";
+
+Chart.defaults.color = "#a0a7b1";
+Chart.defaults.font.family = "-apple-system, 'Segoe UI', Roboto, sans-serif";
+Chart.defaults.borderColor = "rgba(160,167,177,0.12)";
+Chart.defaults.animation = false;
+Chart.defaults.locale = "en-GB";
+Chart.defaults.elements.bar.borderRadius = 4;
+Chart.defaults.elements.line.borderWidth = 2;
+Chart.defaults.datasets.bar.maxBarThickness = 28;
+Object.assign(Chart.defaults.plugins.legend, { align: "start" });
+Object.assign(Chart.defaults.plugins.legend.labels, { boxWidth: 10, boxHeight: 10, padding: 14 });
+Object.assign(Chart.defaults.plugins.tooltip, { backgroundColor: "#262b34", padding: 10, cornerRadius: 6, boxPadding: 4 });
+
+// "2026-12-30" -> "30 Dec", "2026-12" -> "Dec 26"; anything else unchanged.
+function axisDate(label, withYear = false) {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(label);
+  if (!m) return label;
+  const d = new Date(`${m[1]}-${m[2]}-${m[3] || "01"}T00:00:00Z`);
+  return d.toLocaleDateString("en-GB", m[3]
+    ? { day: "numeric", month: "short", timeZone: "UTC", ...(withYear ? { year: "numeric" } : {}) }
+    : { month: "short", year: "2-digit", timeZone: "UTC" });
+}
+
+// All charts go through here. The chart title ("Title\nExplanation") becomes HTML above
+// the canvas, so it wraps on phones; ISO dates become short dates on the axis. One data
+// series needs no legend.
+function makeChart(canvas, config) {
+  const box = canvas.closest(".chart-box"), options = config.options ||= {}, plugins = options.plugins ||= {};
+  if (box) {
+    if (!box.querySelector(".chart-canvas")) {
+      box.insertAdjacentHTML("afterbegin", '<div class="chart-title"></div><div class="chart-sub"></div>');
+      const wrap = document.createElement("div");
+      wrap.className = "chart-canvas";
+      box.append(wrap);
+      wrap.append(canvas);
+    }
+    const [title, sub = ""] = (plugins.title?.text || "").split("\n");
+    box.querySelector(".chart-title").textContent = title;
+    box.querySelector(".chart-sub").textContent = sub;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", title);
+    plugins.title = { display: false };
+    if (config.data.datasets.length === 1) plugins.legend = { display: false };
+    if (config.data.labels) {
+      const x = (options.scales ||= {}).x ||= {};
+      // Longer than ~10 months: day and month alone would be ambiguous.
+      const first = Date.parse(config.data.labels[0]), end = Date.parse(config.data.labels.at(-1));
+      const long = end - first > 300 * 86400000;
+      x.grid ||= { display: false };
+      x.ticks = { maxRotation: 0, autoSkipPadding: 18, callback(v) { const l = this.getLabelForValue(v); return long ? axisDate(l.slice(0, 7)) : axisDate(l); }, ...x.ticks };
+      options.interaction ||= { mode: "index", intersect: false };
+      const callbacks = (plugins.tooltip ||= {}).callbacks ||= {};
+      callbacks.title ||= items => items.length ? axisDate(items[0].label, true) : "";
+    }
+  }
+  return new Chart(canvas, config);
+}
+
+const tableDate = v => `<span class="nowrap">${axisDate(v.slice(0, 10), true)}</span>`;
+
+// Sport identity: one fixed colour per sport on every tab, always next to its name.
+const SPORTS = [
+  { name: "Ride", color: "#338ced", types: ["Ride", "VirtualRide", "GravelRide", "MountainBikeRide", "EBikeRide"] },
+  { name: "Run", color: "#e76624", types: ["Run", "TrailRun", "VirtualRun"] },
+  { name: "Walk", color: "#00a888", types: ["Walk", "Hike"] },
+  { name: "Strength", color: "#d28e05", types: ["WeightTraining"] },
+  { name: "Tennis", color: "#e24d8b", types: ["Tennis"] },
+];
+const OTHER_SPORT = { name: "Other", color: "#7d8590", types: [] };
+const sportOf = type => SPORTS.find(x => x.types.includes(type)) || OTHER_SPORT;
+const sportDot = type => `<span class="dot" style="background:${sportOf(type).color}" title="${sportOf(type).name}"></span>`;
+// The day is already shown next to the name, so drop "Wed 30 Dec - " from planned names.
+const cleanName = name => String(name || "").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} [A-Z][a-z]{2} - /, "");
 
 async function loadJSON(name) {
   // Preferred: data bundled by the export script (works from file://).
@@ -409,7 +606,7 @@ function lineDataset(label, data, color, extra = {}) {
 }
 
 function targetBandChart(canvasId, labels, actual, targetMin, targetMax, barLabel, barColor, title) {
-  new Chart(document.getElementById(canvasId), {
+  makeChart(document.getElementById(canvasId), {
     data: {
       labels,
       datasets: [
@@ -438,19 +635,16 @@ function progressBarHTML(current, min, max) {
   </div>`;
 }
 
-const ACTIVITY_ICONS = {
-  Ride: "🚴", VirtualRide: "🚴🖥️",
-  Run: "🏃", VirtualRun: "🏃🖥️", TrailRun: "🥾",
-  Walk: "🚶", WeightTraining: "🏋️", Yoga: "🧘", Tennis: "🎾", Workout: "💪",
-};
-const DEFAULT_ICON = "⚡";
-
-
 let calendarState = { year: null, month: null };
 let activitiesByDate = {};
 let dailyByDate = {};
+let plannedByDay = {};  // sessions still to do or missed; done ones show as the activity
+let calendarToday = "";
 
-function buildCalendarLookups(activities, daily) {
+function buildCalendarLookups(activities, daily, planned) {
+  plannedByDay = {};
+  planned.filter(p => p.status !== "done").forEach(p => (plannedByDay[p.event_date.slice(0, 10)] ||= []).push(p));
+  calendarToday = daily[daily.length - 1].calendar_date.slice(0, 10);
   activitiesByDate = {};
   activities.forEach(a => {
     const d = a.activity_date.slice(0, 10);
@@ -486,7 +680,11 @@ function renderCalendar() {
 
     const dayActs = activitiesByDate[dateStr] || [];
     const dailyRow = dailyByDate[dateStr];
-    const icons = dayActs.map(a => ACTIVITY_ICONS[a.activity_type] || DEFAULT_ICON).join(" ");
+    const item = (type, min, cls = "") => `<div class="cal-item ${cls}" style="--c:${sportOf(type).color}">${sportDot(type)}` +
+      `<span class="name">${sportOf(type) === OTHER_SPORT ? escapeHTML(type) : sportOf(type).name}</span><span class="min">${fmt(min)}<span class="name">&nbsp;min</span></span></div>`;
+    const dayPlans = plannedByDay[dateStr] || [];
+    const items = dayActs.map(a => item(a.activity_type, a.moving_time_min)).join("") +
+      dayPlans.map(p => item(p.event_type, p.planned_min, p.status === "missed" ? "missed" : "planned")).join("");
 
     let tooltip = dateStr;
     if (dayActs.length) {
@@ -494,11 +692,13 @@ function renderCalendar() {
     } else if (dailyRow && !dailyRow.is_active_day) {
       tooltip += "\nRest day";
     }
+    dayPlans.forEach(p => { tooltip += `\n${p.status === "missed" ? "Missed" : "Planned"}: ${cleanName(p.event_name)}, ${fmt(p.planned_min)} min`; });
+    if (dateStr === calendarToday) cell.classList.add("is-today");
     if (dailyRow) tooltip += `\nCalories: ${dailyRow.total_calories ?? 0}`;
 
     cell.title = tooltip;
 
-    cell.innerHTML = `<div class="day-head"><span class="day-num">${day}</span></div><div class="icons">${icons}</div>`;
+    cell.innerHTML = `<div class="day-head"><span class="day-num">${day}</span></div>${items}`;
     grid.appendChild(cell);
   }
 }
@@ -741,7 +941,7 @@ function yearHighlightCards(acts, yearDaily, yearWeekly) {
     { label: "Biggest calorie burn", value: biggestBurn?.calories ? fmtInt(biggestBurn.calories) : "—", sub: biggestBurn?.calories ? actSub(biggestBurn) : "" },
     { label: "Biggest week", value: bestWeek ? `${fmt(bestWeek.total_moving_time_hours, 1)} h` : "—", sub: bestWeek ? `week of ${formatShortDate(bestWeek.week_start)}` : "" },
     { label: "Longest active streak", value: `${longestStreak(yearDaily)} days` },
-    { label: "Most time spent", value: topType ? `${ACTIVITY_ICONS[topType.activity_type] || DEFAULT_ICON} ${fmt(topType.minutes / 60, 1)} h` : "—", sub: topType ? `${topType.activity_type} · ${topType.count} sessions` : "" },
+    { label: "Most time spent", value: topType ? `${sportDot(topType.activity_type)} ${fmt(topType.minutes / 60, 1)} h` : "—", sub: topType ? `${topType.activity_type} · ${topType.count} sessions` : "" },
   ];
 }
 
@@ -802,11 +1002,11 @@ function renderYearDetails(row, acts, { daily, weekly, monthly, zonesYearly }) {
   renderZones(document.getElementById("year-zones"), zonesYearly.filter(z => z.year === row.year));
 
   if (yearlyHoursChart) yearlyHoursChart.destroy();
-  yearlyHoursChart = new Chart(document.getElementById("yearly-hours-chart"), {
+  yearlyHoursChart = makeChart(document.getElementById("yearly-hours-chart"), {
     type: "bar",
     data: {
       labels: yearMonthly.map(m => new Date(m.month.slice(0, 10) + "T00:00:00Z").toLocaleDateString("default", { month: "short", timeZone: "UTC" })),
-      datasets: [{ label: "Hours", data: yearMonthly.map(m => m.total_moving_time_hours), backgroundColor: "#4f8cff", borderRadius: 4 }],
+      datasets: [{ label: "Hours", data: yearMonthly.map(m => m.total_moving_time_hours), backgroundColor: "#338ced", borderRadius: 4 }],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
@@ -815,7 +1015,7 @@ function renderYearDetails(row, acts, { daily, weekly, monthly, zonesYearly }) {
   });
 
   buildTable(document.getElementById("yearly-types-table"), groupByType(acts), [
-    { key: "activity_type", label: "Type", format: v => `${ACTIVITY_ICONS[v] || DEFAULT_ICON} ${v}` },
+    { key: "activity_type", label: "Type", format: v => `${sportDot(v)} ${v}` },
     { key: "count", label: "Sessions" },
     { key: "minutes", label: "Hours", format: v => fmt(v / 60, 1) },
     { key: "distance_km", label: "Distance (km)", format: v => v ? fmt(v, 1) : "—" },
@@ -855,11 +1055,40 @@ function escapeHTML(s) {
 }
 
 const PLAN_STATUS = {
-  done: { icon: "✅", label: "Done", cls: "status-within" },
-  missed: { icon: "❌", label: "Missed", cls: "status-bad" },
-  today: { icon: "⏳", label: "Today", cls: "status-above" },
-  upcoming: { icon: "○", label: "Upcoming", cls: "" },
+  done: { label: "Done", cls: "done" },
+  missed: { label: "Missed", cls: "missed" },
+  today: { label: "Today", cls: "today" },
+  upcoming: { label: "Planned", cls: "" },
 };
+const statusPill = status => { const st = PLAN_STATUS[status] || PLAN_STATUS.upcoming; return `<span class="pill ${st.cls}">${st.label}</span>`; };
+const dayLabel = iso => new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "");
+
+// What to hold in a planned session: heart rate for runs, watts for rides.
+function targetText(s) {
+  if (s.sport_family === "WeightTraining") return "Rep-count workout on the watch";
+  if (s.power_cap_applies && currentFtp) return `Easy: stay under ${Math.round(0.75 * currentFtp)} W`;
+  if (s.hr_cap_applies) return `Easy: heart rate up to ${EASY_HR_CAP}`;
+  return "";
+}
+
+// One session per row; done sessions show what happened, the others what to do.
+function sessionRowsHTML(sessions, { pill = true, highlightNext = false } = {}) {
+  return sessions.map((s, i) => {
+    let sub = targetText(s);
+    if (s.status === "done") {
+      const over = easyLimit(s);
+      sub = [
+        s.sport_family === "Ride" && s.avg_watts ? `${fmt(s.avg_watts)} W avg` : s.avg_heartrate ? `HR ${fmt(s.avg_heartrate)} avg` : "",
+        over ? `<span class="${overClass(over.mins)}">${fmt(over.mins)} min</span> over ${over.limit}` : "",
+      ].filter(Boolean).join(" · ");
+    }
+    if (s.status === "missed") sub = "";
+    const amount = s.status === "done" ? `${fmt(s.actual_min)} / ${fmt(s.planned_min)} min` : `${fmt(s.planned_min)} min`;
+    return `<div class="item${highlightNext && i === 0 ? " next" : ""}"><div class="when">${s.status === "today" ? "Today" : dayLabel(s.event_date)}</div>` +
+      `<div><div class="what">${sportDot(s.event_type)}${escapeHTML(cleanName(s.event_name))}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>` +
+      `<div class="amount">${amount}${pill ? `<div>${statusPill(s.status)}</div>` : ""}</div></div>`;
+  }).join("");
+}
 
 // Weeks in a row, ending with the current week, with planned sessions and none
 // missed. The current week counts as long as nothing has been missed yet.
@@ -877,16 +1106,14 @@ function planStreak(weeklyPlan) {
 function planWeekCard(weeklyPlan) {
   const w = weeklyPlan.find(x => x.is_current_week);
   if (!w || !w.planned_sessions) return { label: "This week's plan", value: "—", sub: "no sessions planned", extra: "" };
-  const streak = planStreak(weeklyPlan);
   const bits = [];
   if (w.missed_sessions) bits.push(`${w.missed_sessions} missed`);
   if (w.remaining_sessions) bits.push(`${w.remaining_sessions} to go`);
-  bits.push(`streak ${streak} wk${streak === 1 ? "" : "s"}`);
   return {
     label: "This week's plan",
     value: `${w.done_sessions} / ${w.planned_sessions} done`,
     sub: bits.join(" · "),
-    extra: progressBarHTML(w.done_sessions, w.planned_sessions, w.planned_sessions),
+    extra: `<div class="goal-track" style="height:6px;margin:8px 0 0"><div class="goal-fill" style="width:${100 * w.done_sessions / w.planned_sessions}%"></div></div>`,
   };
 }
 
@@ -903,11 +1130,14 @@ function weekOverText(w) {
     (w.mins_over_power_cap ? ` · rides ${fmt(w.mins_over_power_cap)} min over easy power` : "");
 }
 
+const overClass = mins => { const m = Math.round(mins); return m === 0 ? "status-within" : m > 10 ? "status-bad" : "status-below"; };
+let currentFtp = null;
+
 function capText(s) {
   const over = easyLimit(s);
   if (s.status !== "done" || !over) return "—";
   const m = Math.round(over.mins);
-  return `<span class="${m === 0 ? "status-within" : m > 10 ? "status-bad" : "status-below"}">${m} min</span> &gt; ${over.limit}`;
+  return `<span class="${overClass(m)}">${m} min</span> &gt; ${over.limit}`;
 }
 
 function renderPlan(planned, weeklyPlan) {
@@ -917,32 +1147,23 @@ function renderPlan(planned, weeklyPlan) {
   const done = weeklyPlan.reduce((n, w) => n + w.done_sessions, 0);
   document.getElementById("plan-cards").innerHTML = cardsHTML([
     planWeekCard(weeklyPlan),
-    { label: "Rides this week", value: current ? `${current.done_rides} / ${current.planned_rides}` : "—" },
-    { label: "Runs this week", value: current ? `${current.done_runs} / ${current.planned_runs}` : "—" },
-    { label: "Completed weeks in a row", value: `${streak}`, sub: "weeks with nothing missed" },
-    { label: "All planned sessions", value: due ? `${Math.round(100 * done / due)}%` : "—", sub: `${done} of ${due} due sessions done` },
+    { label: "Rides · runs this week", value: current ? `${current.done_rides}/${current.planned_rides} · ${current.done_runs}/${current.planned_runs}` : "—", sub: "done / planned" },
+    { label: "Weeks without a miss", value: `${streak}`, sub: "in a row, including this week" },
+    { label: "Plan completed", value: due ? `${Math.round(100 * done / due)}%` : "—", sub: `${done} of ${due} due sessions done` },
     { label: "Tennis this week", value: current ? `${current.tennis_sessions}` : "—", sub: "agreed limit: 2" },
   ]);
 
   // This week's sessions, Monday to Sunday.
   const weekStart = current ? current.week_start.slice(0, 10) : null;
   const thisWeek = planned.filter(s => s.week_start.slice(0, 10) === weekStart);
-  document.getElementById("plan-week").innerHTML = thisWeek.length ? thisWeek.map(s => {
-    const st = PLAN_STATUS[s.status] || PLAN_STATUS.upcoming;
-    const day = new Date(s.event_date.slice(0, 10) + "T00:00:00Z").toLocaleDateString("default", { weekday: "short", day: "numeric", timeZone: "UTC" });
-    const over = easyLimit(s);
-    const capBit = over ? ` · ${fmt(over.mins)} min over ${over.limit}` : "";
-    const effort = s.sport_family === "Ride" && s.avg_watts ? ` · avg ${fmt(s.avg_watts)} W` : s.avg_heartrate ? ` · avg HR ${fmt(s.avg_heartrate)}` : "";
-    const detail = s.status === "done"
-      ? `${fmt(s.actual_min)} of ${fmt(s.planned_min)} min${effort}${capBit}`
-      : `${fmt(s.planned_min)} min planned`;
-    return `<div class="plan-row"><span class="plan-icon">${st.icon}</span><span class="plan-day">${escapeHTML(day)}</span>` +
-      `<span class="plan-name">${escapeHTML(s.event_name)}<span class="plan-detail">${detail}</span></span>` +
-      `<span class="plan-status ${st.cls}">${st.label}</span></div>`;
-  }).join("") : `<div class="zone-empty">No sessions planned this week.</div>`;
+  const none = text => `<div class="zone-empty">${text}</div>`;
+  document.getElementById("plan-week").innerHTML = sessionRowsHTML(thisWeek) || none("No sessions planned this week.");
+  const nextStart = weekStart ? addDaysISO(weekStart, 7) : null;
+  document.getElementById("plan-next-week").innerHTML =
+    sessionRowsHTML(planned.filter(s => s.week_start.slice(0, 10) === nextStart)) || none("Nothing on the calendar yet.");
 
   const weeks = weeklyPlan.filter(w => w.planned_sessions > 0 || w.is_current_week);
-  new Chart(document.getElementById("plan-weekly-chart"), {
+  makeChart(document.getElementById("plan-weekly-chart"), {
     type: "bar",
     data: {
       labels: weeks.map(w => w.week_start.slice(0, 10)),
@@ -950,19 +1171,19 @@ function renderPlan(planned, weeklyPlan) {
         { label: "Done", data: weeks.map(w => w.done_sessions), backgroundColor: "#3ecf8e", stack: "plan" },
         { label: "Missed", data: weeks.map(w => w.missed_sessions), backgroundColor: "#ef5350", stack: "plan" },
         { label: "Still to do", data: weeks.map(w => w.remaining_sessions), backgroundColor: "#3a3f4b", stack: "plan" },
-        { label: "Tennis (unplanned)", data: weeks.map(w => w.tennis_sessions), backgroundColor: "#f5a623", stack: "extra" },
-        { label: "Strength (unplanned)", data: weeks.map(w => w.strength_sessions), backgroundColor: "#9aa1ab", stack: "extra" },
+        { label: "Tennis (unplanned)", data: weeks.map(w => w.tennis_sessions), backgroundColor: "#e24d8b", stack: "extra" },
+        { label: "Strength (unplanned)", data: weeks.map(w => w.strength_sessions), backgroundColor: "#d28e05", stack: "extra" },
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Sessions" } } },
-      plugins: { title: { display: true, text: "Planned sessions per week (week starting)" } },
+      plugins: { title: { display: true, text: "Sessions per week\nPlanned sessions by outcome; unplanned tennis and strength in the second bar." } },
     },
   });
 
   buildTable(document.getElementById("plan-weekly-table"), [...weeks].reverse(), [
-    { key: "week_start", label: "Week of", format: v => v.slice(0, 10) },
+    { key: "week_start", label: "Week of", format: v => tableDate(v) },
     { key: "done_sessions", label: "Done", format: (v, r) => `${v} / ${r.planned_sessions}` },
     { key: "completion_pct", label: "Completed", format: v => v == null ? "—" : `${fmt(v)}%` },
     { key: "done_rides", label: "Rides", format: (v, r) => `${v} / ${r.planned_rides}` },
@@ -978,9 +1199,9 @@ function renderPlan(planned, weeklyPlan) {
   const horizon = addDaysISO(today, 7);
   const rows = planned.filter(s => s.event_date.slice(0, 10) <= horizon).reverse();
   buildTable(document.getElementById("plan-table"), rows, [
-    { key: "event_date", label: "Date", format: v => v.slice(0, 10) },
-    { key: "event_name", label: "Planned session", format: v => escapeHTML(v) },
-    { key: "status", label: "Status", format: v => { const st = PLAN_STATUS[v] || PLAN_STATUS.upcoming; return `<span class="${st.cls}">${st.icon} ${st.label}</span>`; } },
+    { key: "event_date", label: "Date", format: v => tableDate(v) },
+    { key: "event_name", label: "Planned session", format: (v, r) => `${sportDot(r.event_type)}${escapeHTML(cleanName(v))}` },
+    { key: "status", label: "Status", format: v => statusPill(v) },
     { key: "planned_min", label: "Planned min", format: v => fmt(v) },
     { key: "actual_min", label: "Actual min", format: v => fmt(v) },
     { key: "duration_pct", label: "% of plan", format: v => v == null ? "—" : `${fmt(v)}%` },
@@ -1010,7 +1231,7 @@ function progressChart(canvasId, rows, key, label, color, title, { refLine, refL
   const fit = linearFit(rows.map(r => dayNumber(r.activity_date)), values);
   if (fit) datasets.push(lineDataset("Trend", rows.map(r => fit(dayNumber(r.activity_date))), "#9aa4b2", { borderDash: [6, 4], borderWidth: 2 }));
   if (refLine != null) datasets.push(lineDataset(refLabel, rows.map(() => refLine), "#3ecf8e", { borderDash: [2, 3], borderWidth: 1 }));
-  new Chart(document.getElementById(canvasId), {
+  makeChart(document.getElementById(canvasId), {
     type: "line",
     data: { labels, datasets },
     options: {
@@ -1029,7 +1250,7 @@ function renderProgress(rides, runs) {
   const steady = rides.filter(r => r.decoupling_valid);
   const powered = rides.filter(r => r.best_20m_w || r.best_5m_w || r.best_1m_w);
   const best20 = maxBy(powered.filter(r => r.best_20m_w), "best_20m_w");
-  const lastZ2 = z2[z2.length - 1], firstZ2 = z2[0];
+  const lastZ2 = z2[z2.length - 1];
   const lastSteady = steady[steady.length - 1];
   const lastRide = rides[rides.length - 1];
   const gapRuns = runs.filter(r => r.gap_pace_min_per_km);
@@ -1038,36 +1259,38 @@ function renderProgress(rides, runs) {
   // Compare 5-ride averages rather than single rides: one odd session (e.g. a
   // short or hot ride) would otherwise dominate the change.
   const avgOf = rs => rs.reduce((s, r) => s + Number(r.power_hr_z2), 0) / rs.length;
-  const z2Change = z2.length >= 10 ? (avgOf(z2.slice(-5)) / avgOf(z2.slice(0, 5)) - 1) * 100 : null;
+  // Only rides since the HR zones changed: Z2 covers other heart rates before that.
+  const z2Now = z2.filter(r => r.activity_date.slice(0, 10) >= ZONES_CHANGED);
+  const z2Change = z2Now.length >= 6 ? (avgOf(z2Now.slice(-3)) / avgOf(z2Now.slice(0, 3)) - 1) * 100 : null;
   document.getElementById("progress-cards").innerHTML = cardsHTML([
     {
       label: "Watts per heartbeat (HR Z2)", value: lastZ2 ? fmt(lastZ2.power_hr_z2, 2) : "—",
       sub: z2Change !== null
-        ? `last 5 rides ${z2Change >= 0 ? "+" : ""}${z2Change.toFixed(0)}% vs first 5 (since ${firstZ2.activity_date.slice(0, 10)}) · higher = fitter`
+        ? `last 3 rides ${z2Change >= 0 ? "+" : ""}${z2Change.toFixed(0)}% vs first 3 since the zone change · higher = fitter`
         : "higher = fitter",
     },
     { label: "HR drift, last steady ride", value: lastSteady ? `${fmt(lastSteady.decoupling, 1)}%` : "—", sub: "target: under 5%" },
-    { label: "Best 20-min power", value: best20 ? `${fmt(best20.best_20m_w)} W` : "—", sub: best20 ? best20.activity_date.slice(0, 10) : "" },
+    { label: "Best 20-min power", value: best20 ? `${fmt(best20.best_20m_w)} W` : "—", sub: best20 ? axisDate(best20.activity_date.slice(0, 10), true) : "" },
     { label: "Estimated FTP (eFTP)", value: lastRide && lastRide.eftp_w ? `${fmt(lastRide.eftp_w)} W` : "—", sub: lastRide && lastRide.ftp_w ? `set FTP ${fmt(lastRide.ftp_w)} W` : "" },
-    { label: "Last run, grade-adjusted pace", value: lastRun ? formatPace(lastRun.gap_pace_min_per_km) : "—", sub: lastRun ? `avg HR ${fmt(lastRun.avg_heartrate)} · ${lastRun.activity_date.slice(0, 10)}` : "" },
+    { label: "Last run, grade-adjusted pace", value: lastRun ? formatPace(lastRun.gap_pace_min_per_km) : "—", sub: lastRun ? `avg HR ${fmt(lastRun.avg_heartrate)} · ${axisDate(lastRun.activity_date.slice(0, 10))}` : "" },
   ]);
 
-  progressChart("progress-pwhr-chart", z2, "power_hr_z2", "Watts per heartbeat in HR Z2", "#4f8cff",
-    "Watts per heartbeat in HR Z2 (steady rides, 10+ min in Z2). Z2 was 127-140 bpm until 25 Nov 2026, 136-148 after: compare within each period", { unit: "W/bpm" });
-  progressChart("progress-decoupling-chart", steady, "decoupling", "HR drift (%)", "#ef5350",
-    "Heart-rate drift on steady rides (30+ min): lower = stronger aerobic base", { refLine: 5, refLabel: "5% target", unit: "%" });
+  progressChart("progress-pwhr-chart", z2, "power_hr_z2", "Watts per heartbeat in HR Z2", "#338ced",
+    "Watts per heartbeat\nSteady rides with 10+ min in HR Z2; higher = fitter. Z2 moved from 127-140 to 136-148 bpm on 25 Nov 2026: compare within each period.", { unit: "W/bpm" });
+  progressChart("progress-decoupling-chart", steady, "decoupling", "HR drift (%)", "#338ced",
+    "Heart-rate drift\nSteady rides of 30+ min; lower = stronger aerobic base, target under 5%.", { refLine: 5, refLabel: "5% target", unit: "%" });
 
   // Heat vs HR drift on steady indoor rides (Edge 830 = room temperature).
   const heatRides = steady.filter(r => r.trainer && r.device_avg_temp_c != null && r.decoupling != null);
   const heatFit = linearFit(heatRides.map(r => Number(r.device_avg_temp_c)), heatRides.map(r => Number(r.decoupling)));
   const temps = heatRides.map(r => Number(r.device_avg_temp_c));
   const tMin = Math.min(...temps), tMax = Math.max(...temps);
-  new Chart(document.getElementById("progress-heat-chart"), {
+  makeChart(document.getElementById("progress-heat-chart"), {
     type: "scatter",
     data: {
       datasets: [
         { label: "Steady indoor ride", data: heatRides.map(r => ({ x: Number(r.device_avg_temp_c), y: Number(r.decoupling), name: r.activity_name, date: r.activity_date.slice(0, 10) })),
-          backgroundColor: "#ef5350", pointRadius: 5 },
+          backgroundColor: "#338ced", pointRadius: 5 },
         ...(heatFit && heatRides.length >= 5 ? [{ type: "line", label: "Trend", data: [{ x: tMin, y: heatFit(tMin) }, { x: tMax, y: heatFit(tMax) }],
           borderColor: "#9aa4b2", borderDash: [6, 4], pointRadius: 0 }] : []),
         { type: "line", label: "5% target", data: [{ x: tMin, y: 5 }, { x: tMax, y: 5 }], borderColor: "#3ecf8e", borderDash: [2, 3], borderWidth: 1, pointRadius: 0 },
@@ -1077,36 +1300,37 @@ function renderProgress(rides, runs) {
       responsive: true, maintainAspectRatio: false,
       scales: { x: { type: "linear", title: { display: true, text: "Room temperature (°C, Edge 830)" } }, y: { title: { display: true, text: "HR drift %" } } },
       plugins: {
-        title: { display: true, text: heatRides.length ? "Room temperature vs heart-rate drift on steady indoor rides (one dot per ride)" : "Heat vs heart-rate drift (no steady indoor rides yet)" },
+        title: { display: true, text: heatRides.length ? "Heat and heart-rate drift\nSteady indoor rides, one dot per ride." : "Heat vs heart-rate drift (no steady indoor rides yet)" },
         tooltip: { callbacks: { label: ctx => ctx.raw.name ? `${ctx.raw.date} · ${ctx.raw.name}: ${ctx.raw.x}°C, drift ${ctx.raw.y}%` : `${ctx.dataset.label}` } },
       },
     },
   });
 
-  // Runs: grade-adjusted pace (left, faster = up) and metres per heartbeat (right).
-  new Chart(document.getElementById("progress-run-chart"), {
+  // Runs: pace and efficiency in separate charts, so neither scale distorts the other.
+  const runLabels = gapRuns.map(r => r.activity_date.slice(0, 10));
+  const runNote = ctx => `${gapRuns[ctx.dataIndex].activity_name} · avg HR ${fmt(gapRuns[ctx.dataIndex].avg_heartrate)}`;
+  makeChart(document.getElementById("progress-run-chart"), {
     type: "line",
-    data: {
-      labels: gapRuns.map(r => r.activity_date.slice(0, 10)),
-      datasets: [
-        lineDataset("Grade-adjusted pace", gapRuns.map(r => Number(r.gap_pace_min_per_km)), "#3ecf8e",
-          { showLine: true, pointRadius: gapRuns.map(r => r.is_benchmark ? 7 : 4), pointStyle: gapRuns.map(r => r.is_benchmark ? "star" : "circle"), tension: 0, yAxisID: "y" }),
-        lineDataset("Metres per heartbeat", gapRuns.map(r => Number(r.meters_per_beat)), "#f5a623",
-          { showLine: true, pointRadius: 3, tension: 0, yAxisID: "y1" }),
-      ],
-    },
+    data: { labels: runLabels, datasets: [lineDataset("Grade-adjusted pace", gapRuns.map(r => Number(r.gap_pace_min_per_km)), "#e76624",
+      { showLine: true, pointRadius: gapRuns.map(r => r.is_benchmark ? 7 : 4), pointStyle: gapRuns.map(r => r.is_benchmark ? "star" : "circle"), tension: 0 })] },
     options: {
       responsive: true, maintainAspectRatio: false,
-      scales: {
-        y: { reverse: true, title: { display: true, text: "min/km" }, ticks: { callback: v => formatPace(v).replace(" /km", "") } },
-        y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "m per beat" } },
-      },
+      scales: { y: { reverse: true, title: { display: true, text: "min/km" }, ticks: { callback: v => formatPace(v).replace(" /km", "") } } },
       plugins: {
-        title: { display: true, text: "Running: grade-adjusted pace and metres per heartbeat (stars = benchmark runs; run/walk includes walking)" },
-        tooltip: { callbacks: {
-          label: ctx => ctx.datasetIndex === 0 ? `Pace ${formatPace(ctx.parsed.y)}` : `${ctx.parsed.y.toFixed(2)} m/beat`,
-          afterLabel: ctx => `${gapRuns[ctx.dataIndex].activity_name} · avg HR ${fmt(gapRuns[ctx.dataIndex].avg_heartrate)}`,
-        } },
+        title: { display: true, text: "Grade-adjusted pace\nUp = faster. Stars = benchmark runs; run/walk sessions include the walking." },
+        tooltip: { callbacks: { label: ctx => `Pace ${formatPace(ctx.parsed.y)}`, afterLabel: runNote } },
+      },
+    },
+  });
+  makeChart(document.getElementById("progress-mpb-chart"), {
+    type: "line",
+    data: { labels: runLabels, datasets: [lineDataset("Metres per heartbeat", gapRuns.map(r => Number(r.meters_per_beat)), "#e76624", { showLine: true, pointRadius: 4, tension: 0 })] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { title: { display: true, text: "m per beat" } } },
+      plugins: {
+        title: { display: true, text: "Metres per heartbeat\nHigher = more distance for the same effort. Hills lower it." },
+        tooltip: { callbacks: { label: ctx => `${ctx.parsed.y.toFixed(2)} m/beat`, afterLabel: runNote } },
       },
     },
   });
@@ -1119,14 +1343,14 @@ function renderProgress(rides, runs) {
     ["best_1m_w", "best_5m_w", "best_20m_w"].forEach(k => { if (r[k] != null && (cur[k] == null || r[k] > cur[k])) cur[k] = r[k]; });
   });
   const monthKeys = Object.keys(months).sort();
-  new Chart(document.getElementById("progress-power-chart"), {
+  makeChart(document.getElementById("progress-power-chart"), {
     type: "bar",
     data: {
       labels: monthKeys,
       datasets: [
-        { label: "Best 1 min", data: monthKeys.map(m => months[m].best_1m_w), backgroundColor: "#ef5350" },
-        { label: "Best 5 min", data: monthKeys.map(m => months[m].best_5m_w), backgroundColor: "#f5a623" },
-        { label: "Best 20 min", data: monthKeys.map(m => months[m].best_20m_w), backgroundColor: "#4f8cff" },
+        { label: "Best 1 min", data: monthKeys.map(m => months[m].best_1m_w), backgroundColor: "#9dc8f7" },
+        { label: "Best 5 min", data: monthKeys.map(m => months[m].best_5m_w), backgroundColor: "#519ced" },
+        { label: "Best 20 min", data: monthKeys.map(m => months[m].best_20m_w), backgroundColor: "#2370cd" },
       ],
     },
     options: {
@@ -1137,19 +1361,19 @@ function renderProgress(rides, runs) {
   });
 
   const ftpRides = rides.filter(r => r.eftp_w || r.ftp_w);
-  new Chart(document.getElementById("progress-ftp-chart"), {
+  makeChart(document.getElementById("progress-ftp-chart"), {
     type: "line",
     data: {
       labels: ftpRides.map(r => r.activity_date.slice(0, 10)),
       datasets: [
         lineDataset("FTP set in intervals.icu", ftpRides.map(r => r.ftp_w), "#9aa1ab", { stepped: true, borderWidth: 2 }),
-        lineDataset("Estimated FTP (eFTP)", ftpRides.map(r => r.eftp_w), "#4f8cff", { showLine: true, pointRadius: 3, tension: 0 }),
+        lineDataset("Estimated FTP (eFTP)", ftpRides.map(r => r.eftp_w), "#338ced", { showLine: true, pointRadius: 3, tension: 0 }),
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: { y: { title: { display: true, text: "W" } } },
-      plugins: { title: { display: true, text: "FTP: set value vs intervals.icu estimate" } },
+      plugins: { title: { display: true, text: "FTP\nThe value your zones use vs the intervals.icu estimate." } },
     },
   });
 }
@@ -1182,7 +1406,7 @@ function meanSd(values) {
 const MATRIX_CELLS = {
   "fatigued-good": { cls: "good", title: "Productive", text: "Training is being absorbed. Stick to the plan." },
   "fatigued-poor": { cls: "bad", title: "Overreaching", text: "Load is outpacing recovery. Cut intensity or volume for 2-3 days." },
-  "fresh-good": { cls: "fresh", title: "Fresh", text: "Good day for a key session, test or race." },
+  "fresh-good": { cls: "fresh", title: "Ready to train", text: "Train as planned. A harder session is fine if one is due." },
   "fresh-poor": { cls: "warn", title: "Not training-related", text: "Low fatigue but poor recovery: illness, stress or sleep. Easy day or rest." },
 };
 
@@ -1205,6 +1429,66 @@ function formRecoveryMatrixHTML(latest, readiness) {
     `<div class="axis">Carrying fatigue<br>(form &lt; −10%)</div>${cell("fatigued-good")}${cell("fatigued-poor")}` +
     `<div class="axis">Fresh / balanced<br>(form ≥ −10%)</div>${cell("fresh-good")}${cell("fresh-poor")}` +
     `</div>`;
+}
+
+// The one-line verdict on top of the Overview: today's cell of the matrix.
+function todayCallHTML(latest, readiness) {
+  const pct = latest.ctl ? (latest.tsb / latest.ctl) * 100 : null;
+  const good = readiness.level === "good", known = good || readiness.level === "warn" || readiness.level === "bad";
+  if (pct == null || !known) return `<div class="call-word">Not enough data</div><p class="call-text">${readiness.detail}</p>`;
+  const c = MATRIX_CELLS[`${pct < -10 ? "fatigued" : "fresh"}-${good ? "good" : "poor"}`];
+  return `<div class="call-word">${c.title}</div><p class="call-text">${c.text}</p>`;
+}
+
+// Sparkline without axes: shape only, the numbers are in the tile.
+function sparkHTML(values, color, label) {
+  const v = values.filter(x => x != null).map(Number);
+  if (v.length < 2) return "";
+  const min = Math.min(...v), span = Math.max(...v) - min || 1;
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * 100).toFixed(2)},${(30 - (y - min) / span * 28).toFixed(2)}`).join(" ");
+  return `<svg viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="${label}"><title>${label}</title>` +
+    `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function renderKpis(daily, rides, runs, weightTrend) {
+  const latest = daily[daily.length - 1], lastDay = latest.calendar_date.slice(0, 10);
+  const since = addDaysISO(lastDay, -90), monthAgo = addDaysISO(lastDay, -28);
+  const recent = (rows, key) => rows.filter(r => r[key].slice(0, 10) >= since);
+  const mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+  // Green only for a real improvement; a drop is stated, not alarmed about.
+  const delta = (d, digits, unit, better = 1) => {
+    const flat = Math.abs(d) < 0.5 / 10 ** digits;
+    return `<span class="${!flat && d * better > 0 ? "up" : "flat"}">${flat ? "±" : d > 0 ? "▲ " : "▼ "}${Math.abs(d).toFixed(digits)}${unit}</span>`;
+  };
+  const tiles = [];
+  const add = (label, value, unit, spark, sub) => tiles.push(`<div class="kpi"><div class="label">${label}</div>` +
+    `<div class="value">${value}${unit ? ` <small>${unit}</small>` : ""}</div>${spark}<div class="sub">${sub}</div></div>`);
+
+  const ctlBefore = daily.find(d => d.calendar_date.slice(0, 10) === monthAgo);
+  add("Fitness", fmt(latest.ctl, 1), "CTL", sparkHTML(daily.slice(-90).map(d => d.ctl), "#a0a7b1", "Fitness, last 90 days"),
+    ctlBefore && ctlBefore.ctl != null ? `${delta(latest.ctl - ctlBefore.ctl, 1, "")} in 4 weeks` : "");
+
+  const ftp = rides.filter(r => r.eftp_w), lastFtp = ftp[ftp.length - 1];
+  const ftpBefore = ftp.filter(r => r.activity_date.slice(0, 10) <= monthAgo).pop();
+  if (lastFtp) add("Estimated FTP", fmt(lastFtp.eftp_w), "W", sparkHTML(recent(ftp, "activity_date").map(r => r.eftp_w), sportOf("Ride").color, "Estimated FTP, last 90 days"),
+    `${ftpBefore ? `${delta(lastFtp.eftp_w - ftpBefore.eftp_w, 0, " W")} in 4 weeks · ` : ""}set ${fmt(lastFtp.ftp_w)} W`);
+
+  const z2 = rides.filter(r => r.z2_marker_valid && r.activity_date.slice(0, 10) >= ZONES_CHANGED), n = Math.min(3, Math.floor(z2.length / 2));
+  if (z2.length) add("Cycling efficiency", fmt(z2[z2.length - 1].power_hr_z2, 2), "W per beat", sparkHTML(z2.map(r => r.power_hr_z2), sportOf("Ride").color, "Watts per heartbeat since 25 Nov"),
+    n >= 3 ? `${delta((mean(z2.slice(-n).map(r => Number(r.power_hr_z2))) / mean(z2.slice(0, n).map(r => Number(r.power_hr_z2))) - 1) * 100, 0, "%")} last 3 vs first 3 rides since 25 Nov`
+      : `steady rides since 25 Nov: ${z2.length}, too few for a trend`);
+
+  const eff = runs.filter(r => r.meters_per_beat);
+  if (eff.length) {
+    const v = eff.map(r => Number(r.meters_per_beat));
+    add("Running efficiency", fmt(v[v.length - 1], 2), "m per beat", sparkHTML(recent(eff, "activity_date").map(r => r.meters_per_beat), sportOf("Run").color, "Metres per heartbeat, last 90 days"),
+      v.length >= 10 ? `${delta((mean(v.slice(-5)) / mean(v.slice(-10, -5)) - 1) * 100, 0, "%")} last 5 vs 5 runs before` : "last run");
+  }
+
+  const weighIns = daily.filter(d => d.is_weigh_in_day && d.weight_kg != null);
+  if (weighIns.length) add("Weight", fmt(weighIns[weighIns.length - 1].weight_kg, 1), "kg", sparkHTML(recent(weighIns, "calendar_date").map(d => d.weight_kg), "#a0a7b1", "Weigh-ins, last 90 days"),
+    weightTrend ? `${delta(weightTrend.perWeek, 2, " kg/week", -1)} over 6 weeks` : axisDate(weighIns[weighIns.length - 1].calendar_date.slice(0, 10)));
+  document.getElementById("overview-kpis").innerHTML = tiles.join("");
 }
 
 function readinessStatus(daily) {
@@ -1236,7 +1520,7 @@ function formStatus(latest) {
   const detail = `Form ${fmt(latest.tsb, 1)} = ${fmt(pct)}% of fitness ${fmt(latest.ctl, 1)}`;
   // Form alone is the model's view; whether this is overreaching depends on
   // recovery, which the Form x recovery matrix combines.
-  if (pct < -30) return { level: "warn", word: "High fatigue", detail: detail + " · fatigue well above fitness; see the matrix below" };
+  if (pct < -30) return { level: "warn", word: "High fatigue", detail: detail + " · fatigue well above fitness; see how form and recovery combine" };
   if (pct < -10) return { level: "good", word: "Productive", detail: detail + " · building fitness" };
   if (pct <= 5) return { level: "neutral", word: "Neutral", detail };
   if (pct <= 20) return { level: "good", word: "Fresh", detail: detail + " · ready for a key session" };
@@ -1253,17 +1537,9 @@ function weekStatus(weeklyPlan) {
   return { level: "good", word: "On track", detail };
 }
 
-function nextSession(planned) {
-  const s = planned.find(p => p.status === "today" || p.status === "upcoming");
-  if (!s) return { level: "na", word: "Nothing planned", detail: "Push the next block" };
-  const day = s.status === "today" ? "Today" :
-    new Date(s.event_date.slice(0, 10) + "T00:00:00Z").toLocaleDateString("default", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" });
-  return { level: "neutral", word: day, detail: `${escapeHTML(s.event_name)} · ${fmt(s.planned_min)} min` };
-}
-
-function statusTilesHTML(tiles) {
-  return tiles.map(t => `<div class="status-tile status-${t.level}"><div class="label">${t.label}</div>` +
-    `<div class="status-word">${t.word}</div><div class="sub">${t.detail}</div></div>`).join("");
+function signalsHTML(signals) {
+  return signals.map(t => `<div class="signal ${t.level}"><span class="mark"></span><span class="label">${t.label}</span>` +
+    `<div><span class="word">${t.word}</span><div class="sub">${t.detail}</div></div></div>`).join("");
 }
 
 // This week so far vs the same days of last week (Mon..today's weekday).
@@ -1312,7 +1588,7 @@ function renderGoals(daily, activities, weightTrend) {
       eta = ` · at ${fmt(-weightTrend.perWeek, 2)} kg/week: ${nextMilestone} kg in ~${Math.ceil((current - nextMilestone) / -weightTrend.perWeek)} wk, goal in ~${Math.ceil(weeks)} wk`;
     }
     parts.push(goalBarHTML(`Weight: ${fmt(start.weight_kg, 1)} → ${GOALS.weightKg} kg`, `${fmt(current, 1)} kg`, (done / total) * 100,
-      `${fmt(done, 1)} of ${fmt(total, 1)} kg lost (${fmt((done / total) * 100)}%) since ${start.calendar_date.slice(0, 10)}${eta}`));
+      `${fmt(done, 1)} of ${fmt(total, 1)} kg lost (${fmt((done / total) * 100)}%) since ${axisDate(start.calendar_date.slice(0, 10), true)}${eta}`));
   }
   // 10K: longest run distance and time on feet in the last 6 weeks (current ability).
   const since = addDaysISO(lastDay, -GOALS.recentDays);
@@ -1321,14 +1597,14 @@ function renderGoals(daily, activities, weightTrend) {
   const longestMin = maxBy(runs, "moving_time_min");
   parts.push(goalBarHTML(`Trail 10K: longest run, last ${GOALS.recentDays / 7} weeks`, longestKm ? `${fmt(longestKm.distance_km, 1)} km` : "—",
     longestKm ? (longestKm.distance_km / GOALS.runKm) * 100 : 0,
-    longestKm ? `${fmt((longestKm.distance_km / GOALS.runKm) * 100)}% of ${GOALS.runKm} km · ${longestKm.activity_date.slice(0, 10)}` : "No runs in the last 6 weeks"));
+    longestKm ? `${fmt((longestKm.distance_km / GOALS.runKm) * 100)}% of ${GOALS.runKm} km · ${axisDate(longestKm.activity_date.slice(0, 10))}` : "No runs in the last 6 weeks"));
   parts.push(goalBarHTML(`Trail 10K: longest time on feet, last ${GOALS.recentDays / 7} weeks`, longestMin ? `${fmt(longestMin.moving_time_min)} min` : "—",
     longestMin ? (longestMin.moving_time_min / GOALS.runMinutes) * 100 : 0,
     `target ~${GOALS.runMinutes} min, roughly what 10 km of trail takes at your pace`));
   document.getElementById("overview-goals").innerHTML = parts.join("");
 }
 
-// Personal bests across the whole history; 🎉 when set in the last 14 days.
+// Personal bests across the whole history; marked New when set in the last 14 days.
 function renderPersonalBests(activities, rides) {
   const lastDay = activities.reduce((m, a) => (a.activity_date > m ? a.activity_date : m), "").slice(0, 10);
   const recent = d => d && d.slice(0, 10) >= addDaysISO(lastDay, -14);
@@ -1349,8 +1625,8 @@ function renderPersonalBests(activities, rides) {
   ].filter(([, r]) => r);
   document.getElementById("overview-pbs").innerHTML = rows.map(([label, r, f]) => {
     const isNew = recent(r.activity_date);
-    return `<div class="pb${isNew ? " pb-new" : ""}"><div class="label">${isNew ? "🎉 New · " : ""}${label}</div>` +
-      `<div class="pb-value">${f(r)}</div><div class="sub">${r.activity_date.slice(0, 10)} · ${escapeHTML(r.activity_name)}</div></div>`;
+    return `<div class="pb${isNew ? " pb-new" : ""}"><div class="label">${isNew ? "New · " : ""}${label}</div>` +
+      `<div class="pb-value">${f(r)}</div><div class="sub">${axisDate(r.activity_date.slice(0, 10), true)} · ${escapeHTML(r.activity_name)}</div></div>`;
   }).join("");
 }
 
@@ -1530,7 +1806,7 @@ function renderSession(acts) {
   const picker = document.getElementById("session-picker");
   picker.innerHTML = list.length < 2 ? "" : list.map(a =>
     `<button data-id="${a.activity_id}" class="${a.activity_id === sessionSelected ? "active" : ""}">` +
-    `${ACTIVITY_ICONS[a.activity_type] || "•"} ${a.start_date_local.slice(11, 16)} ${escapeHTML(a.activity_name)}` +
+    `${sportDot(a.activity_type)} ${a.start_date_local.slice(11, 16)} ${escapeHTML(a.activity_name)}` +
     `${a.parts.length > 1 ? ` (${a.parts.length} parts)` : ""}</button>`).join("");
   picker.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     sessionSelected = b.dataset.id;
@@ -1661,7 +1937,7 @@ function drawSession(act, s) {
     <p class="note">${notes.join(" ")}</p>
     ${lapRows}`;
 
-  sessionChart = new Chart(document.getElementById("session-chart"), {
+  sessionChart = makeChart(document.getElementById("session-chart"), {
     type: "line",
     data: { datasets },
     plugins: [lapShading],
@@ -1733,7 +2009,7 @@ function renderFitness(daily, activities, projection, planned) {
       + item(`Form · ${zone.name}`, fmt(row.tsb, 1), zone.color);
     const acts = byDate[date] || [];
     const todo = (plannedByDate[date] || []).map(p =>
-      `<div>🗓️ ${escapeHTML(p.event_name)} <span class="muted">planned${p.planned_min ? ` · ${fmt(p.planned_min)} min` : ""}</span></div>`).join("")
+      `<div>${sportDot(p.event_type)}${escapeHTML(cleanName(p.event_name))} <span class="muted">planned${p.planned_min ? ` · ${fmt(p.planned_min)} min` : ""}</span></div>`).join("")
       + (row.projected && row.planned_load ? `<div class="muted">Expected load ${fmt(row.planned_load)}</div>` : "");
     document.getElementById("fitness-day").innerHTML = acts.map(a => {
       const parts = [
@@ -1742,7 +2018,7 @@ function renderFitness(daily, activities, projection, planned) {
         a.training_load != null ? `load ${fmt(a.training_load)}` : "",
         a.avg_heartrate ? `${fmt(a.avg_heartrate)} bpm` : "",
       ].filter(Boolean).join(" · ");
-      return `<div>${ACTIVITY_ICONS[a.activity_type] || DEFAULT_ICON} ${escapeHTML(a.activity_name || a.activity_type)} <span class="muted">${parts}</span></div>`;
+      return `<div>${sportDot(a.activity_type)} ${escapeHTML(a.activity_name || a.activity_type)} <span class="muted">${parts}</span></div>`;
     }).join("") + todo || `<span class="muted">${row.projected ? "Rest day" : "No activity"}</span>`;
   }
 
@@ -1817,7 +2093,7 @@ function renderFitness(daily, activities, projection, planned) {
         tension: 0, borderWidth: 2, ...extra,
         segment: { borderDash: seg => seg.p1DataIndex > last ? [5, 4] : undefined, ...extra.segment },
       });
-    chart = new Chart(canvas, {
+    chart = makeChart(canvas, {
       type: "line",
       data: {
         labels: rows.map(d => new Date(`${d.calendar_date.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB",
@@ -1893,10 +2169,9 @@ async function main() {
     ["planned", "weekly_plan", "ride_progress", "run_progress", "projection"].map(n => loadJSON(n).catch(() => [])));
 
   document.getElementById("subtitle").textContent =
-    `${daily.length} days tracked · ${new Set(activities.map(a => a.session_id || a.activity_id)).size} activities · updated ${daily[daily.length - 1].calendar_date.slice(0,10)}`;
+    `Updated ${axisDate(daily[daily.length - 1].calendar_date.slice(0, 10), true)} · ${new Set(activities.map(a => a.session_id || a.activity_id)).size} activities`;
 
   const latest = daily[daily.length - 1];
-  const latestWeek = weekly[weekly.length - 1];
   STREAM_IDS = new Set(await loadJSON("stream_ids").catch(() => []));
   STREAMS_VERSION = latest.calendar_date.slice(0, 10);
   // Wellness for today often arrives later than the activity data, so show the
@@ -1917,30 +2192,22 @@ async function main() {
     recoveryCard("Sleep", "sleep_hours", "sleep_hours_7d_avg", v => `${fmt(v, 1)} h`),
     recoveryCard("Resting HR", "resting_hr", "resting_hr_7d_avg", v => `${fmt(v)} bpm`),
     recoveryCard("HRV", "hrv", "hrv_7d_avg", v => `${fmt(v)} ms`),
-    { label: "Fitness (CTL)", value: fmt(latest.ctl, 1), extra: "" },
-    { label: "Fatigue (ATL)", value: fmt(latest.atl, 1), extra: "" },
-    { label: "Form (TSB)", value: fmt(latest.tsb, 1), extra: "" },
-    {
-      label: "This week's calories",
-      value: `${fmt(latestWeek.total_calories)} / ${latestWeek.exercise_calorie_target_min}-${latestWeek.exercise_calorie_target_max}`,
-      extra: progressBarHTML(latestWeek.total_calories, latestWeek.exercise_calorie_target_min, latestWeek.exercise_calorie_target_max),
-    },
-    {
-      label: "This week's minutes",
-      value: `${fmt(latestWeek.total_moving_time_hours * 60)} / ${latestWeek.exercise_minutes_target_min}-${latestWeek.exercise_minutes_target_max}`,
-      extra: progressBarHTML(latestWeek.total_moving_time_hours * 60, latestWeek.exercise_minutes_target_min, latestWeek.exercise_minutes_target_max),
-    },
   ];
   document.getElementById("overview-cards").innerHTML = cardsHTML(overviewCards);
+  currentFtp = [...rideProgress].reverse().find(r => r.ftp_w)?.ftp_w ?? null;
   renderPlan(planned, weeklyPlan);
   renderProgress(rideProgress, runProgress);
   const readiness = readinessStatus(daily), form = formStatus(latest);
-  document.getElementById("overview-status").innerHTML = statusTilesHTML([
-    { label: "Readiness (HRV & resting HR vs your normal)", ...readiness },
-    { label: "Form (fatigue vs fitness)", ...form },
-    { label: "This week's plan", ...weekStatus(weeklyPlan) },
-    { label: "Next session", ...nextSession(planned) },
+  document.getElementById("overview-status").innerHTML = signalsHTML([
+    { label: "Recovery", ...readiness },
+    { label: "Form", ...form },
+    { label: "This week", ...weekStatus(weeklyPlan) },
   ]);
+  document.getElementById("overview-call").innerHTML = todayCallHTML(latest, readiness);
+  document.getElementById("overview-upcoming").innerHTML =
+    sessionRowsHTML(planned.filter(p => p.status === "today" || p.status === "upcoming").slice(0, 6), { pill: false, highlightNext: true })
+    || `<div class="zone-empty">Nothing on the calendar yet.</div>`;
+  renderKpis(daily, rideProgress, runProgress, weightTrend);
   document.getElementById("overview-matrix").innerHTML = formRecoveryMatrixHTML(latest, readiness);
   document.getElementById("overview-week-compare").innerHTML = weekComparison(daily, activities);
   renderGoals(daily, activities, weightTrend);
@@ -1949,15 +2216,15 @@ async function main() {
   renderFitness(daily, activities, projection, planned);
 
   const last30 = daily.slice(-30);
-  targetBandChart("daily-chart", last30.map(d => d.calendar_date.slice(5, 10)),
+  targetBandChart("daily-chart", last30.map(d => d.calendar_date.slice(0, 10)),
     last30.map(d => d.total_calories), last30.map(d => d.exercise_calorie_target_min), last30.map(d => d.exercise_calorie_target_max),
-    "Calories", "#4f8cff", "Exercise calories vs target");
-  targetBandChart("daily-minutes-chart", last30.map(d => d.calendar_date.slice(5, 10)),
+    "Calories", "#338ced", "Exercise calories\nDashed lines = target range.");
+  targetBandChart("daily-minutes-chart", last30.map(d => d.calendar_date.slice(0, 10)),
     last30.map(d => d.total_moving_time_min), last30.map(d => d.exercise_minutes_target_min), last30.map(d => d.exercise_minutes_target_max),
-    "Minutes", "#3ecf8e", "Exercise minutes vs target");
+    "Minutes", "#338ced", "Exercise minutes\nDashed lines = target range.");
 
   buildTable(document.getElementById("daily-table"), [...daily].reverse().slice(0, 60), [
-    { key: "calendar_date", label: "Date", format: v => v.slice(0, 10) },
+    { key: "calendar_date", label: "Date", format: v => tableDate(v) },
     { key: "activity_count", label: "Activities" },
     { key: "total_calories", label: "Calories" },
     { key: "exercise_calorie_target_status", label: "Cal. status", statusClass: "exercise_calorie_target_status", format: v => v?.replace("_", " ") },
@@ -1971,13 +2238,13 @@ async function main() {
 
   targetBandChart("weekly-chart", weekly.map(w => w.week_start.slice(0, 10)),
     weekly.map(w => w.total_calories), weekly.map(w => w.exercise_calorie_target_min), weekly.map(w => w.exercise_calorie_target_max),
-    "Calories", "#4f8cff", "Exercise calories vs target");
+    "Calories", "#338ced", "Exercise calories\nDashed lines = target range.");
   targetBandChart("weekly-minutes-chart", weekly.map(w => w.week_start.slice(0, 10)),
     weekly.map(w => w.total_moving_time_hours * 60), weekly.map(w => w.exercise_minutes_target_min), weekly.map(w => w.exercise_minutes_target_max),
-    "Minutes", "#3ecf8e", "Exercise minutes vs target");
+    "Minutes", "#338ced", "Exercise minutes\nDashed lines = target range.");
 
   buildTable(document.getElementById("weekly-table"), [...weekly].reverse(), [
-    { key: "week_start", label: "Week of", format: v => v.slice(0, 10) },
+    { key: "week_start", label: "Week of", format: v => tableDate(v) },
     { key: "active_days", label: "Active days" },
     { key: "total_calories", label: "Calories" },
     { key: "exercise_calorie_target_status", label: "Cal. status", statusClass: "exercise_calorie_target_status", format: v => v?.replace("_", " ") },
@@ -1991,10 +2258,10 @@ async function main() {
 
   targetBandChart("monthly-chart", monthly.map(m => m.month.slice(0, 7)),
     monthly.map(m => m.total_calories), monthly.map(m => m.exercise_calorie_target_min), monthly.map(m => m.exercise_calorie_target_max),
-    "Calories", "#4f8cff", "Exercise calories vs target");
+    "Calories", "#338ced", "Exercise calories\nDashed lines = target range.");
   targetBandChart("monthly-minutes-chart", monthly.map(m => m.month.slice(0, 7)),
     monthly.map(m => m.total_moving_time_hours * 60), monthly.map(m => m.exercise_minutes_target_min), monthly.map(m => m.exercise_minutes_target_max),
-    "Minutes", "#3ecf8e", "Exercise minutes vs target");
+    "Minutes", "#338ced", "Exercise minutes\nDashed lines = target range.");
 
   buildTable(document.getElementById("monthly-table"), [...monthly].reverse(), [
     { key: "month", label: "Month", format: v => v.slice(0, 7) },
@@ -2014,19 +2281,19 @@ async function main() {
   const firstWeighIn = daily.findIndex(d => d.is_weigh_in_day);
   const weightDays = firstWeighIn >= 0 ? daily.slice(firstWeighIn) : [];
   const weightDatasets = [lineDataset("Weigh-ins (kg)",
-    weightDays.map(d => d.is_weigh_in_day ? d.weight_kg : null), "#3ecf8e", { showLine: true, pointRadius: 3, spanGaps: true })];
+    weightDays.map(d => d.is_weigh_in_day ? d.weight_kg : null), "#338ced", { showLine: true, pointRadius: 3, spanGaps: true })];
   if (weightTrend) {
     weightDatasets.push(lineDataset(`Trend, last ${weightTrend.windowDays} days`,
       weightDays.map(d => weightTrend.valueAt(d.calendar_date)), "#9aa4b2",
       { showLine: true, pointRadius: 0, borderDash: [6, 4], spanGaps: false }));
   }
-  new Chart(document.getElementById("weight-chart"), {
+  makeChart(document.getElementById("weight-chart"), {
     type: "line",
     data: { labels: weightDays.map(d => d.calendar_date.slice(0, 10)), datasets: weightDatasets },
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: { x: { ticks: { maxTicksLimit: 12 } } },
-      plugins: { title: { display: true, text: weightTrend ? `Weight trend: ${weightTrend.text}` : "Weight trend" } },
+      plugins: { title: { display: true, text: weightTrend ? `Weight\nTrend ${weightTrend.text}.` : "Weight" } },
     },
   });
 
@@ -2034,7 +2301,7 @@ async function main() {
   // value changes rather than a flat line across every day.
   function readingChart(canvasId, key, label, color, title) {
     const points = daily.filter((d, i) => d[key] != null && (i === 0 || d[key] !== daily[i - 1][key]));
-    new Chart(document.getElementById(canvasId), {
+    makeChart(document.getElementById(canvasId), {
       type: "line",
       data: {
         labels: points.map(d => d.calendar_date.slice(0, 10)),
@@ -2046,48 +2313,54 @@ async function main() {
       },
     });
   }
-  readingChart("body-fat-chart", "body_fat_pct", "Body fat (%)", "#f5a623", "Body fat trend");
+  readingChart("body-fat-chart", "body_fat_pct", "Body fat (%)", "#338ced", "Body fat\nHome scale, %.");
 
   const compPoints = daily.filter(d => d.is_weigh_in_day && d.fat_mass_kg != null);
-  new Chart(document.getElementById("body-comp-chart"), {
+  makeChart(document.getElementById("body-comp-chart"), {
     type: "line",
     data: {
       labels: compPoints.map(d => d.calendar_date.slice(0, 10)),
       datasets: [
-        lineDataset("Fat mass (kg)", compPoints.map(d => d.fat_mass_kg), "#ef5350", { showLine: true, pointRadius: 3 }),
-        lineDataset("Fat-free mass (kg)", compPoints.map(d => d.fat_free_mass_kg), "#4f8cff", { showLine: true, pointRadius: 3 }),
+        lineDataset("Fat mass (kg)", compPoints.map(d => d.fat_mass_kg), "#e76624", { showLine: true, pointRadius: 3 }),
+        lineDataset("Fat-free mass (kg)", compPoints.map(d => d.fat_free_mass_kg), "#338ced", { showLine: true, pointRadius: 3 }),
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { title: { display: true, text: compPoints.length ? "Fat mass vs fat-free mass (weight x body fat %)" : "Fat mass vs fat-free mass (no body fat readings yet)" } },
+      plugins: { title: { display: true, text: compPoints.length ? "Fat mass and fat-free mass\nWeight × body fat % from the home scale, so treat small changes with care." : "Fat mass vs fat-free mass (no body fat readings yet)" } },
     },
   });
 
   // Recovery (intervals.icu wellness, from Garmin): last 90 days.
   const rec = daily.slice(-90);
   const recLabels = rec.map(d => d.calendar_date.slice(0, 10));
-  new Chart(document.getElementById("sleep-chart"), {
+  makeChart(document.getElementById("sleep-chart"), {
     data: {
       labels: recLabels,
       datasets: [
-        { type: "bar", label: "Sleep (h)", data: rec.map(d => d.sleep_hours), backgroundColor: "#4f8cff99", yAxisID: "y", order: 2 },
-        { type: "line", label: "Sleep score", data: rec.map(d => d.sleep_score), borderColor: "#f5a623", backgroundColor: "#f5a623",
-          pointRadius: 2, tension: 0.2, spanGaps: true, yAxisID: "y1", order: 1 },
+        { type: "bar", label: "Sleep (h)", data: rec.map(d => d.sleep_hours), backgroundColor: "#338ced" },
       ],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: {
         x: { ticks: { maxTicksLimit: 12 } },
-        y: { position: "left", min: 0, suggestedMax: 10, title: { display: true, text: "Hours" } },
-        y1: { position: "right", min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: "Score" } },
+        y: { min: 0, suggestedMax: 10, title: { display: true, text: "Hours" } },
       },
-      plugins: { title: { display: true, text: "Sleep time and sleep score (last 90 days)" } },
+      plugins: { title: { display: true, text: "Sleep time\nLast 90 days." } },
+    },
+  });
+  makeChart(document.getElementById("sleep-score-chart"), {
+    type: "line",
+    data: { labels: recLabels, datasets: [lineDataset("Sleep score", rec.map(d => d.sleep_score), "#338ced", { pointRadius: 2, spanGaps: true })] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { suggestedMin: 30, max: 100, title: { display: true, text: "Score" } } },
+      plugins: { title: { display: true, text: "Sleep score\nGarmin, last 90 days." } },
     },
   });
   function recoveryChart(canvasId, key, avgKey, label, unit, color) {
-    new Chart(document.getElementById(canvasId), {
+    makeChart(document.getElementById(canvasId), {
       type: "line",
       data: {
         labels: recLabels,
@@ -2099,25 +2372,25 @@ async function main() {
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: { x: { ticks: { maxTicksLimit: 12 } }, y: { title: { display: true, text: unit } } },
-        plugins: { title: { display: true, text: `${label} (last 90 days)` } },
+        plugins: { title: { display: true, text: `${label}\nDaily value and 7-day average, last 90 days.` } },
       },
     });
   }
-  recoveryChart("rhr-chart", "resting_hr", "resting_hr_7d_avg", "Resting HR", "bpm", "#ef5350");
-  recoveryChart("hrv-chart", "hrv", "hrv_7d_avg", "HRV", "ms", "#3ecf8e");
+  recoveryChart("rhr-chart", "resting_hr", "resting_hr_7d_avg", "Resting HR", "bpm", "#338ced");
+  recoveryChart("hrv-chart", "hrv", "hrv_7d_avg", "HRV", "ms", "#338ced");
 
   const cyclingActs = activities
     .filter(a => a.activity_type === "Ride" || a.activity_type === "VirtualRide")
     .filter(a => a.weighted_avg_watts)
     .sort((a, b) => new Date(a.activity_date) - new Date(b.activity_date));
 
-  new Chart(document.getElementById("power-chart"), {
+  makeChart(document.getElementById("power-chart"), {
     type: "line",
     data: {
       labels: cyclingActs.map(a => a.activity_date.slice(0, 10)),
-      datasets: [lineDataset("Normalized power (W)", cyclingActs.map(a => a.weighted_avg_watts), "#4f8cff", { showLine: true, pointRadius: 3 })],
+      datasets: [lineDataset("Normalized power (W)", cyclingActs.map(a => a.weighted_avg_watts), "#338ced", { showLine: true, pointRadius: 3 })],
     },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: "Cycling power trend" } } },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: "Normalized power per ride" } } },
   });
 
   const runActs = activities
@@ -2126,25 +2399,25 @@ async function main() {
     .map(a => ({ ...a, pace_min_per_km: 60 / a.avg_speed_kph }))
     .sort((a, b) => new Date(a.activity_date) - new Date(b.activity_date));
 
-  new Chart(document.getElementById("pace-chart"), {
+  makeChart(document.getElementById("pace-chart"), {
     type: "line",
     data: {
       labels: runActs.map(a => a.activity_date.slice(0, 10)),
-      datasets: [lineDataset("Pace (min/km)", runActs.map(a => a.pace_min_per_km), "#f5a623", { showLine: true, pointRadius: 3 })],
+      datasets: [lineDataset("Pace (min/km)", runActs.map(a => a.pace_min_per_km), "#e76624", { showLine: true, pointRadius: 3 })],
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       // Pace is stored as decimal minutes; show it as min:sec on the axis and in tooltips.
       scales: { y: { reverse: true, ticks: { callback: v => formatPace(v).replace(" /km", "") } } },
       plugins: {
-        title: { display: true, text: "Running pace trend (min:sec per km, lower is faster)" },
+        title: { display: true, text: "Average pace per run\nUp = faster; not corrected for hills." },
         tooltip: { callbacks: { label: ctx => `Pace: ${formatPace(ctx.parsed.y)}` } },
       },
     },
   });
 
   buildTable(document.getElementById("activities-table"), activities, [
-    { key: "activity_date", label: "Date", format: v => v.slice(0, 10) },
+    { key: "activity_date", label: "Date", format: v => tableDate(v) },
     { key: "activity_name", label: "Activity" },
     { key: "activity_type", label: "Type" },
     { key: "moving_time_min", label: "Minutes", format: v => fmt(v) },
@@ -2157,12 +2430,13 @@ async function main() {
   document.getElementById("activities-note").textContent =
     "Temp = average from the device's own sensor. * = watch on the wrist: reads high from body heat, compare only with other watch values. Bike computer values are the air around you (room temperature indoors).";
 
-  buildCalendarLookups(activities, daily);
+  buildCalendarLookups(activities, daily, planned);
   const latestDate = new Date(latest.calendar_date.slice(0, 10));
   calendarState = { year: latestDate.getFullYear(), month: latestDate.getMonth() };
   renderCalendar();
   document.getElementById("calendar-legend").innerHTML =
-    Object.entries(ACTIVITY_ICONS).map(([type, icon]) => `<span>${icon} ${type}</span>`).join("");
+    [...SPORTS, OTHER_SPORT].map(x => `<span><span class="dot" style="background:${x.color}"></span>${x.name}</span>`).join("") +
+    `<span>Outlined = planned · struck through = missed</span>`;
 
   buildPeriodSummary({
     rows: daily,
@@ -2228,14 +2502,17 @@ async function main() {
   });
 }
 
-document.querySelectorAll("nav button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.section).classList.add("active");
-  });
-});
+function showSection(id) {
+  const inHistory = !!document.querySelector(`#subnav [data-section="${id}"]`);
+  document.querySelectorAll("main section").forEach(x => x.classList.toggle("active", x.id === id));
+  document.querySelectorAll("#mainnav button").forEach(b => b.classList.toggle("active", b.dataset.group ? inHistory : b.dataset.section === id));
+  document.querySelectorAll("#subnav button").forEach(b => b.classList.toggle("active", b.dataset.section === id));
+  document.getElementById("subnav").hidden = !inHistory;
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  showSection(b.dataset.section);
+  window.scrollTo(0, 0);
+}));
 
 main().catch(err => {
   document.getElementById("subtitle").textContent = `Error loading data: ${err.message}`;

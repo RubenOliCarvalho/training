@@ -800,13 +800,13 @@
     "power_cap_w":null
   },
   {
-    "event_id":175916065,
+    "event_id":-1,
     "event_date":"2027-01-04T00:00:00.000",
     "week_start":"2027-01-04T00:00:00.000",
     "sport_family":"WeightTraining",
     "event_type":"WeightTraining",
     "event_name":"Mon 4 Jan - Strength A (1 set)",
-    "planned_min":11.7,
+    "planned_min":12.0,
     "status":"upcoming",
     "activity_id":null,
     "matched_by":null,
@@ -824,13 +824,13 @@
     "power_cap_w":null
   },
   {
-    "event_id":175916071,
+    "event_id":-2,
     "event_date":"2027-01-06T00:00:00.000",
     "week_start":"2027-01-04T00:00:00.000",
     "sport_family":"WeightTraining",
     "event_type":"WeightTraining",
     "event_name":"Wed 6 Jan - Strength B (1 set)",
-    "planned_min":9.4,
+    "planned_min":9.0,
     "status":"upcoming",
     "activity_id":null,
     "matched_by":null,

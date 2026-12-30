@@ -1,7 +1,6 @@
-# Home strength, two short sessions a week (Mon A, Wed B after the ride). Weights and reps: Ruben's PDF.
-# Timed steps: planned strength reaches Garmin as timed steps, without reps or weights (forum reports).
-# Only W6 for now, to check how it shows on the watch; add W7-W9 after that.
-# Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\strength.yaml
+# Not on the calendar since 30 Dec 2026: the watch uses the rep-count .fit files instead
+# (pipeline/make_strength_fit.py) and the dashboard reads training_load/seeds/home_sessions.csv.
+# Timed fallback only; pushing this file puts the sessions back on the calendar.
 plan: strength
 workouts:
   - date: 2027-01-04
