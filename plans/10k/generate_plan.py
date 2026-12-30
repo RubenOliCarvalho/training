@@ -88,9 +88,11 @@ wk(3, 1, runwalk(N_RW, 7, 120, 120), runwalk(N_RW, 6, 120, 120), runwalk(N_LONG,
 wk(4, 1, runwalk(N_REC, 6, 90, 120), runwalk(N_REC, 5, 90, 120), runwalk(N_REC, 7, 90, 120))
 # Block 2: Base 2 (longer run segments, first strides)
 wk(5, 2, runwalk(N_RW, 5, 180, 120, strides=True), runwalk(N_RW, 5, 180, 120), runwalk(N_LONG, 7, 180, 120))
-wk(6, 2, runwalk(N_RW, 4, 240, 90, strides=True), runwalk(N_RW, 4, 240, 90), runwalk(N_LONG, 7, 240, 90))
-wk(7, 2, runwalk(N_RW, 4, 300, 90, strides=True), runwalk(N_RW, 4, 300, 90), runwalk(N_LONG, 6, 300, 90))
-wk(8, 2, runwalk(N_REC, 4, 240, 90), runwalk(N_REC, 4, 240, 90), runwalk(N_REC, 5, 240, 90))
+# W6-W8 reduced 30 Dec 2026: +7-8% per load week from the 45 run-min W5 repeat, and no run more than
+# 10% longer than the longest of the previous 30 days. Block 3 still has the old volume: rework before pushing.
+wk(6, 2, runwalk(N_RW, 4, 240, 90), runwalk(N_RW, 3, 240, 90), runwalk(N_LONG, 5, 240, 90))
+wk(7, 2, runwalk(N_RW, 4, 240, 90, strides=True), runwalk(N_RW, 3, 240, 90), runwalk(N_LONG, 6, 240, 90))
+wk(8, 2, runwalk(N_REC, 3, 240, 90), runwalk(N_REC, 3, 240, 90), runwalk(N_REC, 4, 240, 90))
 # Block 3: Base 3 (towards continuous running, drills for speed skill)
 wk(9, 3, runwalk(N_RW, 4, 360, 60, strides=True, drills=True), runwalk(N_RW, 4, 360, 60), runwalk(N_LONG, 5, 360, 60))
 wk(10, 3, runwalk(N_RW, 3, 480, 60, strides=True, drills=True), runwalk(N_RW, 3, 480, 60), runwalk(N_LONG, 4, 480, 60))

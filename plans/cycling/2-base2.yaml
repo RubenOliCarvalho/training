@@ -2,46 +2,18 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\cycling\2-base2.yaml
 plan: bike-base2
 workouts:
-  - date: 2027-01-04
-    name: "Mon 4 Jan - Bike W6 Force / climbing"
-    type: VirtualRide
-    description: |
-      Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 10m 65% 85-95rpm
-
-      Force 4x
-      - Climb 3m 75% 65rpm
-      - Easy 3m 55% 90rpm
-
-      - Endurance 6m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
   - date: 2027-01-06
-    name: "Wed 6 Jan - Bike W6 Tempo"
+    name: "Wed 6 Jan - Bike W6 Endurance"
     type: VirtualRide
     description: |
-      Tempo: comfortably hard, steady breathing, you can speak in short sentences.
+      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
       - Warm up 4m 50% 90rpm
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 8m 65% 85-95rpm
-
-      Tempo 2x
-      - Tempo 10m 80% 85-95rpm
-      - Easy 4m 55% 90rpm
-
-      - Endurance 5m 65% 85-95rpm
+      - Endurance 30m 62% 85-95rpm
 
       Cooldown
       - Cool down 3m 55% 85rpm
@@ -57,29 +29,7 @@ workouts:
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 45m 66% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-01-11
-    name: "Mon 11 Jan - Bike W7 Force / climbing"
-    type: VirtualRide
-    description: |
-      Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 8m 65% 85-95rpm
-
-      Force 4x
-      - Climb 4m 78% 65rpm
-      - Easy 3m 55% 90rpm
-
-      - Endurance 5m 65% 85-95rpm
+      - Endurance 30m 65% 85-95rpm
 
       Cooldown
       - Cool down 3m 55% 85rpm
@@ -95,11 +45,11 @@ workouts:
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 5m 65% 85-95rpm
+      - Endurance 10m 65% 85-95rpm
 
-      Tempo 3x
-      - Tempo 8m 80% 85-95rpm
-      - Easy 3m 55% 90rpm
+      Tempo 2x
+      - Tempo 8m 78% 85-95rpm
+      - Easy 4m 55% 90rpm
 
       - Endurance 5m 65% 85-95rpm
 
@@ -117,23 +67,7 @@ workouts:
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 45m 67% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-01-18
-    name: "Mon 18 Jan - Bike W8 Recovery ride"
-    type: VirtualRide
-    description: |
-      Recovery week: easy riding only, let the last three weeks sink in.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 20m 58% 85-95rpm
+      - Endurance 35m 65% 85-95rpm
 
       Cooldown
       - Cool down 3m 55% 85rpm

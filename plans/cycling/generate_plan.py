@@ -14,7 +14,7 @@ mapping to %FTP below is a conservative approximation (UNVERIFIED):
   SteadyState 88%, Friel force (seated climbing) 75-82% at 65 rpm.
 
   Block 1 (wk 1-4)  Preparation: EnduranceMiles + FastPedal only, 35-50 min.
-  Block 2 (wk 5-8)  Base 1/2: + Tempo (Wed), + seated force climbing (Mon, from wk 6).
+  Block 2 (wk 5-8)  Base 1/2: + Tempo (Wed, from wk 7); Monday is home strength from wk 6.
   Block 3 (wk 9-12) Base 3: + SteadyState (Wed), force progresses, tempo finish (Fri).
 Fri stays easy (EnduranceMiles) because Saturday is the long run.
 Ramp FTP tests: wk 1 Mon (done 23 Nov 2026, FTP 181), wk 8 Fri, wk 12 Fri.
@@ -104,17 +104,20 @@ wk(3, 1, session(N_END, endurance(15, 63), fastpedal(4, 2, 3)),
 wk(4, 1, session(N_REC, endurance(15, 58)),
    session(N_REC, endurance(15, 58), fastpedal(3, 1, 2)),
    session(N_REC, endurance(20, 60)))
-# Block 2 - Base 1/2: tempo (Wed), seated force climbing (Mon from wk 6)
+# Block 2 - Base 1/2: tempo (Wed), home strength instead of a Monday ride from wk 6
 wk(5, 2, session(N_END, endurance(15, 65), fastpedal(4, 2, 3), endurance(5)),
    session(N_TEMPO, endurance(10), intervals("Tempo", 2, 8, 78, 4), endurance(5)),
    session(N_END, endurance(40, 65)))
-wk(6, 2, session(N_FORCE, endurance(10), force(4, 3, 75, 65, 3), endurance(6)),
-   session(N_TEMPO, endurance(8), intervals("Tempo", 2, 10, 80, 4), endurance(5)),
-   session(N_END, endurance(45, 66)))
-wk(7, 2, session(N_FORCE, endurance(8), force(4, 4, 78, 65, 3), endurance(5)),
-   session(N_TEMPO, endurance(5), intervals("Tempo", 3, 8, 80, 3), endurance(5)),
-   session(N_END, endurance(45, 67)))
-wk(8, 2, session(N_REC, endurance(20, 58)),
+# W6-W8 changed 30 Dec 2026: no low-cadence force (weak evidence); Monday (None) is a home strength
+# session instead. W6 is easy because the W5 rides were missed; tempo starts in W7.
+# Block 3 still has force on Monday: rework before pushing.
+wk(6, 2, None,
+   session(N_END, endurance(30, 62)),
+   session(N_END, endurance(30, 65)))
+wk(7, 2, None,
+   session(N_TEMPO, endurance(10), intervals("Tempo", 2, 8, 78, 4), endurance(5)),
+   session(N_END, endurance(35, 65)))
+wk(8, 2, None,
    session(N_REC, endurance(15, 58), fastpedal(3, 1, 2)),
    RAMP_TEST)
 # Block 3 - Base 3: SteadyState (Wed), longer force reps (Mon), tempo finish (Fri)
@@ -190,6 +193,8 @@ if __name__ == "__main__":
             monday = week_monday(n)
             week_min = 0
             for offset, day, desc in zip((0, 2, 4), ("Mon", "Wed", "Fri"), days):
+                if desc is None:  # no ride planned that day
+                    continue
                 if monday + timedelta(days=offset) in SKIPPED:
                     print(f"W{n:>2} {day}  skipped: {SKIPPED[monday + timedelta(days=offset)]}")
                     continue

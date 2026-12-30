@@ -1,0 +1,58 @@
+# Home strength, two short sessions a week (Mon A, Wed B after the ride). Weights and reps: Ruben's PDF.
+# Timed steps: planned strength reaches Garmin as timed steps, without reps or weights (forum reports).
+# Only W6 for now, to check how it shows on the watch; add W7-W9 after that.
+# Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\strength.yaml
+plan: strength
+workouts:
+  - date: 2027-01-04
+    name: "Mon 4 Jan - Strength A (1 set)"
+    type: WeightTraining
+    description: |
+      One easy set of each exercise. Move slowly and stop with 2-3 reps left; it should feel too easy. Stop an exercise if it hurts.
+
+      Warmup
+      - March 60s
+      - Cat-camel 40s
+      - Hip hinge 30s
+      - Chair squat 30s
+
+      Main
+      - Squat 40s
+      - Rest 40s
+      - Split squat R 30s
+      - Split squat L 30s
+      - Rest 40s
+      - Glute bridge 45s
+      - Rest 40s
+      - Row R 30s
+      - Row L 30s
+      - Rest 40s
+      - Calf raise 60s
+      - Rest 40s
+      - Bird dog 75s
+
+  - date: 2027-01-06
+    name: "Wed 6 Jan - Strength B (1 set)"
+    type: WeightTraining
+    description: |
+      After the ride. One easy set of each exercise. Move slowly and stop with 2-3 reps left. Stop an exercise if it hurts.
+
+      Warmup
+      - March 60s
+      - Cat-camel 40s
+      - Hip hinge 30s
+      - Chair squat 30s
+
+      Main
+      - Step-up R 30s
+      - Step-up L 30s
+      - Rest 40s
+      - Hip hinge 40s
+      - Rest 40s
+      - Incline push-up 30s
+      - Rest 40s
+      - Calf raise 60s
+      - Rest 40s
+      - Side plank R 20s
+      - Rest 15s
+      - Side plank L 20s

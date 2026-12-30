@@ -3,7 +3,7 @@
 plan: 10k-base2
 workouts:
   - date: 2027-01-05
-    name: "Tue 5 Jan - 10K W6 Run/walk + strides"
+    name: "Tue 5 Jan - 10K W6 Run/walk"
     description: |
       Run/walk: walk breaks are part of the plan, not a failure. Short, light steps; hike the climbs, walk technical descents. Run segments at 7:15-8:00/km even when HR feels low: at your weight, impact on tendons and joints, not HR, sets the limit.
 
@@ -13,10 +13,6 @@ workouts:
       Run/walk 4x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
-
-      Strides 4x
-      - Relaxed pickup 15s
-      - Walk 45s
 
       Cooldown
       - Easy walk 5m
@@ -28,7 +24,7 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 4x
+      Run/walk 3x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
@@ -42,7 +38,7 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 7x
+      Run/walk 5x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
@@ -57,7 +53,7 @@ workouts:
       - Brisk walk 5m
 
       Run/walk 4x
-      - Run slow 5m Z1-Z2 HR
+      - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
       Strides 4x
@@ -74,8 +70,8 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 4x
-      - Run slow 5m Z1-Z2 HR
+      Run/walk 3x
+      - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
       Cooldown
@@ -89,7 +85,7 @@ workouts:
       - Brisk walk 5m
 
       Run/walk 6x
-      - Run slow 5m Z1-Z2 HR
+      - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
       Cooldown
@@ -102,7 +98,7 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 4x
+      Run/walk 3x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
@@ -116,7 +112,7 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 4x
+      Run/walk 3x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
@@ -130,7 +126,7 @@ workouts:
       Warmup
       - Brisk walk 5m
 
-      Run/walk 5x
+      Run/walk 4x
       - Run slow 4m Z1-Z2 HR
       - Walk 90s
 
