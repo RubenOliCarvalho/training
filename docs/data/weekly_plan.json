@@ -16,7 +16,8 @@
     "tennis_sessions":4,
     "strength_sessions":1,
     "other_unplanned_sessions":2,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":null
   },
   {
     "week_start":"2026-11-23T00:00:00.000",
@@ -31,11 +32,12 @@
     "done_runs":2,
     "planned_due_minutes":228.0,
     "done_minutes":237.0,
-    "mins_over_hr_cap":56.7,
+    "mins_over_hr_cap":23.6,
     "tennis_sessions":1,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":26.3
   },
   {
     "week_start":"2026-11-30T00:00:00.000",
@@ -54,7 +56,8 @@
     "tennis_sessions":2,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":0.7
   },
   {
     "week_start":"2026-12-07T00:00:00.000",
@@ -73,7 +76,8 @@
     "tennis_sessions":0,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":21.7
   },
   {
     "week_start":"2026-12-14T00:00:00.000",
@@ -92,7 +96,8 @@
     "tennis_sessions":0,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":0.6
   },
   {
     "week_start":"2026-12-21T00:00:00.000",
@@ -111,7 +116,8 @@
     "tennis_sessions":0,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":false
+    "is_current_week":false,
+    "mins_over_power_cap":null
   },
   {
     "week_start":"2026-12-28T00:00:00.000",
@@ -126,10 +132,11 @@
     "done_runs":1,
     "planned_due_minutes":75.0,
     "done_minutes":78.0,
-    "mins_over_hr_cap":29.7,
+    "mins_over_hr_cap":2.5,
     "tennis_sessions":0,
     "strength_sessions":0,
     "other_unplanned_sessions":0,
-    "is_current_week":true
+    "is_current_week":true,
+    "mins_over_power_cap":22.0
   }
 ]

@@ -27,6 +27,7 @@ activities as (
         avg_heartrate,
         max_heartrate,
         avg_watts,
+        ftp_at_activity,
         paired_event_id
     from {{ ref('stg_intervals_activities') }}
 
@@ -41,6 +42,21 @@ hr_over_cap as (
         sum(secs) filter (where zone in ('Z3', 'Z4', 'Z5', 'Z6', 'Z7')) / 60.0 as mins_over_hr_cap
     from {{ ref('int_activity_zone_times') }}
     where zone_type = 'hr'
+    group by 1
+
+),
+
+-- Minutes above the easy power limit = power Z3 and up (above 75% of the FTP set at the
+-- time). SS overlaps Z3/Z4 and is left out. Null, not 0, when no power was recorded.
+power_over_cap as (
+
+    select
+        activity_id,
+        case when sum(secs) filter (where zone <> 'SS') > 0 then
+            coalesce(sum(secs) filter (where zone in ('Z3', 'Z4', 'Z5', 'Z6', 'Z7')), 0) / 60.0
+        end as mins_over_power_cap
+    from {{ ref('int_activity_zone_times') }}
+    where zone_type = 'power'
     group by 1
 
 ),
@@ -115,10 +131,12 @@ session_totals as (
         max(a.max_heartrate) as max_heartrate,
         sum(a.avg_watts * a.moving_time_min) filter (where a.avg_watts is not null)
             / nullif(sum(a.moving_time_min) filter (where a.avg_watts is not null), 0) as avg_watts,
-        sum(h.mins_over_hr_cap) as mins_over_hr_cap
+        sum(h.mins_over_hr_cap) as mins_over_hr_cap,
+        sum(w.mins_over_power_cap) as mins_over_power_cap
     from pieces p
     join activities a on a.activity_id = p.activity_id
     left join hr_over_cap h on h.activity_id = p.activity_id
+    left join power_over_cap w on w.activity_id = p.activity_id
     group by 1
 
 )
@@ -146,14 +164,20 @@ select
     t.max_heartrate,
     round(t.avg_watts) as avg_watts,
     round(t.mins_over_hr_cap, 1) as mins_over_hr_cap,
-    -- The easy HR cap (top of Z2: 148 bpm since 25 Nov 2026, 140 before) is for easy
-    -- sessions; tests and harder sets are exempt.
-    not (e.event_name ilike any (array[
-        '%ramp test%', '%tempo%', '%steadystate%', '%force%', '%hill%', '%interval%'
-    ])) as hr_cap_applies,
-    t.activity_ids
+    -- Easy sessions only; tests and harder sets are exempt. Runs and walks are judged on HR (top of
+    -- Z2: 148 bpm since 25 Nov 2026, 140 before), rides on power (since 30 Dec 2026).
+    x.is_easy and e.sport_family not in ('Ride', 'WeightTraining') as hr_cap_applies,
+    t.activity_ids,
+    round(t.mins_over_power_cap, 1) as mins_over_power_cap,
+    x.is_easy and e.sport_family = 'Ride' as power_cap_applies,
+    case when e.sport_family = 'Ride' then round(0.75 * a.ftp_at_activity) end as power_cap_w
 from events e
 left join matched m on m.event_id = e.event_id
 left join activities a on a.activity_id = m.activity_id
 left join session_totals t on t.event_id = e.event_id
+cross join lateral (
+    select not (e.event_name ilike any (array[
+        '%ramp test%', '%tempo%', '%steadystate%', '%force%', '%hill%', '%interval%'
+    ])) as is_easy
+) x
 order by e.event_date, e.event_id

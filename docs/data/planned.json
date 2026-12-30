@@ -20,7 +20,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i212850471"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157714672,
@@ -44,7 +47,10 @@
     "activity_ids":[
       "i213620387",
       "i213623216"
-    ]
+    ],
+    "mins_over_power_cap":8.1,
+    "power_cap_applies":false,
+    "power_cap_w":136.0
   },
   {
     "event_id":160144054,
@@ -64,10 +70,13 @@
     "max_heartrate":152.0,
     "avg_watts":105.0,
     "mins_over_hr_cap":26.2,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i214144940"
-    ]
+    ],
+    "mins_over_power_cap":0.3,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157714673,
@@ -87,10 +96,13 @@
     "max_heartrate":145.0,
     "avg_watts":101.0,
     "mins_over_hr_cap":6.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i214580385"
-    ]
+    ],
+    "mins_over_power_cap":1.3,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425410,
@@ -113,7 +125,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i214915096"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157425412,
@@ -136,7 +151,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i215586787"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":161308855,
@@ -156,10 +174,13 @@
     "max_heartrate":151.0,
     "avg_watts":142.0,
     "mins_over_hr_cap":0.9,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i215927420"
-    ]
+    ],
+    "mins_over_power_cap":24.7,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":161888655,
@@ -179,10 +200,13 @@
     "max_heartrate":125.0,
     "avg_watts":98.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i216375934"
-    ]
+    ],
+    "mins_over_power_cap":0.4,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425415,
@@ -205,7 +229,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i216810511"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157714678,
@@ -225,11 +252,14 @@
     "max_heartrate":136.0,
     "avg_watts":107.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i217448414",
       "i217454872"
-    ]
+    ],
+    "mins_over_power_cap":0.3,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425417,
@@ -252,7 +282,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i217646432"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":164549605,
@@ -275,7 +308,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i219134085"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157425421,
@@ -298,7 +334,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i219981397"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157425424,
@@ -321,7 +360,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i220943434"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157714688,
@@ -341,10 +383,13 @@
     "max_heartrate":137.0,
     "avg_watts":108.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i221350776"
-    ]
+    ],
+    "mins_over_power_cap":0.6,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425425,
@@ -367,7 +412,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i221786237"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":167333311,
@@ -387,10 +435,13 @@
     "max_heartrate":148.0,
     "avg_watts":114.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i221987810"
-    ]
+    ],
+    "mins_over_power_cap":21.1,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425429,
@@ -413,7 +464,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i223125092"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157714696,
@@ -433,10 +487,13 @@
     "max_heartrate":135.0,
     "avg_watts":92.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i223552385"
-    ]
+    ],
+    "mins_over_power_cap":0.3,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425435,
@@ -459,7 +516,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i224063100"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":157714699,
@@ -479,10 +539,13 @@
     "max_heartrate":134.0,
     "avg_watts":105.0,
     "mins_over_hr_cap":0.0,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i224502701"
-    ]
+    ],
+    "mins_over_power_cap":0.3,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":157425441,
@@ -505,7 +568,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i224959046"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":170954150,
@@ -528,7 +594,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i225930120"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":170954152,
@@ -551,7 +620,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i226880579"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":172438085,
@@ -574,7 +646,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i227148999"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":174239800,
@@ -595,7 +670,10 @@
     "avg_watts":null,
     "mins_over_hr_cap":null,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":174420561,
@@ -618,7 +696,10 @@
     "hr_cap_applies":true,
     "activity_ids":[
       "i229469998"
-    ]
+    ],
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":174420570,
@@ -638,10 +719,13 @@
     "max_heartrate":164.0,
     "avg_watts":125.0,
     "mins_over_hr_cap":27.2,
-    "hr_cap_applies":true,
+    "hr_cap_applies":false,
     "activity_ids":[
       "i229977557"
-    ]
+    ],
+    "mins_over_power_cap":22.0,
+    "power_cap_applies":true,
+    "power_cap_w":136.0
   },
   {
     "event_id":174420577,
@@ -662,7 +746,10 @@
     "avg_watts":null,
     "mins_over_hr_cap":null,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":174420584,
@@ -683,7 +770,10 @@
     "avg_watts":null,
     "mins_over_hr_cap":null,
     "hr_cap_applies":true,
-    "activity_ids":null
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":174420591,
@@ -703,8 +793,11 @@
     "max_heartrate":null,
     "avg_watts":null,
     "mins_over_hr_cap":null,
-    "hr_cap_applies":true,
-    "activity_ids":null
+    "hr_cap_applies":false,
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":true,
+    "power_cap_w":null
   },
   {
     "event_id":175916065,
@@ -724,8 +817,11 @@
     "max_heartrate":null,
     "avg_watts":null,
     "mins_over_hr_cap":null,
-    "hr_cap_applies":true,
-    "activity_ids":null
+    "hr_cap_applies":false,
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   },
   {
     "event_id":175916071,
@@ -745,7 +841,10 @@
     "max_heartrate":null,
     "avg_watts":null,
     "mins_over_hr_cap":null,
-    "hr_cap_applies":true,
-    "activity_ids":null
+    "hr_cap_applies":false,
+    "activity_ids":null,
+    "mins_over_power_cap":null,
+    "power_cap_applies":false,
+    "power_cap_w":null
   }
 ]

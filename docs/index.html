@@ -545,11 +545,11 @@ function ratioOfTotals(items, numKey, denKey) {
 
 function computeActivityAverages(acts) {
   const cyclingActs = acts.filter(a =>
-    (a.activity_type === "Ride" || a.activity_type === "VirtualRide") && a.weighted_avg_watts);
+    (a.activity_type === "Ride" || a.activity_type === "VirtualRide") && a.avg_watts);
   const runActs = acts.filter(a =>
     ["Run", "VirtualRun", "TrailRun"].includes(a.activity_type) && a.distance_km && a.moving_time_min);
   return {
-    avgPower: weightedAvg(cyclingActs, "weighted_avg_watts", "moving_time_min"),
+    avgPower: weightedAvg(cyclingActs, "avg_watts", "moving_time_min"),
     avgPace: ratioOfTotals(runActs, "moving_time_min", "distance_km"),
   };
 }
@@ -889,10 +889,24 @@ function planWeekCard(weeklyPlan) {
   };
 }
 
+// Easy sessions: runs are judged on heart rate, rides on power. Null when neither applies.
+function easyLimit(s) {
+  if (s.power_cap_applies && s.mins_over_power_cap != null) return { mins: s.mins_over_power_cap, limit: s.power_cap_w ? `${fmt(s.power_cap_w)} W` : "75% FTP" };
+  if (s.hr_cap_applies && s.mins_over_hr_cap != null) return { mins: s.mins_over_hr_cap, limit: "easy HR" };
+  return null;
+}
+
+// Weekly totals, runs and rides kept apart because the limits differ.
+function weekOverText(w) {
+  return (w.mins_over_hr_cap ? ` · runs ${fmt(w.mins_over_hr_cap)} min over easy HR` : "") +
+    (w.mins_over_power_cap ? ` · rides ${fmt(w.mins_over_power_cap)} min over easy power` : "");
+}
+
 function capText(s) {
-  if (s.status !== "done" || !s.hr_cap_applies || s.mins_over_hr_cap == null) return "—";
-  const m = Math.round(s.mins_over_hr_cap);
-  return m === 0 ? `<span class="status-within">0 min</span>` : `<span class="${m > 10 ? "status-bad" : "status-below"}">${m} min</span>`;
+  const over = easyLimit(s);
+  if (s.status !== "done" || !over) return "—";
+  const m = Math.round(over.mins);
+  return `<span class="${m === 0 ? "status-within" : m > 10 ? "status-bad" : "status-below"}">${m} min</span> &gt; ${over.limit}`;
 }
 
 function renderPlan(planned, weeklyPlan) {
@@ -915,9 +929,11 @@ function renderPlan(planned, weeklyPlan) {
   document.getElementById("plan-week").innerHTML = thisWeek.length ? thisWeek.map(s => {
     const st = PLAN_STATUS[s.status] || PLAN_STATUS.upcoming;
     const day = new Date(s.event_date.slice(0, 10) + "T00:00:00Z").toLocaleDateString("default", { weekday: "short", day: "numeric", timeZone: "UTC" });
-    const capBit = s.hr_cap_applies && s.mins_over_hr_cap != null ? ` · ${fmt(s.mins_over_hr_cap)} min over easy cap` : "";
+    const over = easyLimit(s);
+    const capBit = over ? ` · ${fmt(over.mins)} min over ${over.limit}` : "";
+    const effort = s.sport_family === "Ride" && s.avg_watts ? ` · avg ${fmt(s.avg_watts)} W` : s.avg_heartrate ? ` · avg HR ${fmt(s.avg_heartrate)}` : "";
     const detail = s.status === "done"
-      ? `${fmt(s.actual_min)} of ${fmt(s.planned_min)} min${s.avg_heartrate ? ` · avg HR ${fmt(s.avg_heartrate)}` : ""}${capBit}`
+      ? `${fmt(s.actual_min)} of ${fmt(s.planned_min)} min${effort}${capBit}`
       : `${fmt(s.planned_min)} min planned`;
     return `<div class="plan-row"><span class="plan-icon">${st.icon}</span><span class="plan-day">${escapeHTML(day)}</span>` +
       `<span class="plan-name">${escapeHTML(s.event_name)}<span class="plan-detail">${detail}</span></span>` +
@@ -951,7 +967,8 @@ function renderPlan(planned, weeklyPlan) {
     { key: "done_rides", label: "Rides", format: (v, r) => `${v} / ${r.planned_rides}` },
     { key: "done_runs", label: "Runs", format: (v, r) => `${v} / ${r.planned_runs}` },
     { key: "done_minutes", label: "Minutes done / planned (due)", format: (v, r) => `${fmt(v)} / ${fmt(r.planned_due_minutes)}` },
-    { key: "mins_over_hr_cap", label: "Min over easy cap", format: v => v == null ? "—" : fmt(v) },
+    { key: "mins_over_hr_cap", label: "Runs: min over easy HR", format: v => v == null ? "—" : fmt(v) },
+    { key: "mins_over_power_cap", label: "Rides: min over easy power", format: v => v == null ? "—" : fmt(v) },
     { key: "tennis_sessions", label: "Tennis" },
     { key: "strength_sessions", label: "Strength" },
   ]);
@@ -967,7 +984,8 @@ function renderPlan(planned, weeklyPlan) {
     { key: "actual_min", label: "Actual min", format: v => fmt(v) },
     { key: "duration_pct", label: "% of plan", format: v => v == null ? "—" : `${fmt(v)}%` },
     { key: "avg_heartrate", label: "Avg HR", format: v => fmt(v) },
-    { key: "mins_over_hr_cap", label: "Min over easy cap", format: (v, r) => capText(r) },
+    { key: "avg_watts", label: "Avg W", format: (v, r) => r.sport_family === "Ride" ? fmt(v) : "—" },
+    { key: "mins_over_hr_cap", label: "Min over easy limit", format: (v, r) => capText(r) },
   ]);
 }
 
@@ -1227,7 +1245,7 @@ function formStatus(latest) {
 function weekStatus(weeklyPlan) {
   const w = weeklyPlan.find(x => x.is_current_week);
   if (!w || !w.planned_sessions) return { level: "na", word: "No plan", detail: "No sessions planned this week" };
-  const cap = w.mins_over_hr_cap ? ` · ${fmt(w.mins_over_hr_cap)} min over easy cap` : "";
+  const cap = weekOverText(w);
   const detail = `${w.done_sessions} of ${w.planned_sessions} done, ${w.remaining_sessions} to go${cap} · tennis ${w.tennis_sessions}`;
   if (w.missed_sessions >= 2 || w.tennis_sessions > 2) return { level: "bad", word: w.missed_sessions >= 2 ? `${w.missed_sessions} missed` : "Too much tennis", detail };
   if (w.missed_sessions === 1) return { level: "warn", word: "1 missed", detail };
@@ -1548,12 +1566,17 @@ function drawSession(act, s) {
   const cadence = s.cadence ? s.cadence.map(c => (c == null ? null : foot ? c * 2 : c)) : null;
   const pace = s.speed ? rollingMean(s.speed, 7).map(speedToPace) : null;  // ~30 s average
 
+  // Rides with power are judged on watts (75% of the FTP set at the time), the rest on HR.
+  const powerCap = !foot && /Ride/.test(act.activity_type) && hasPower && act.ftp_at_activity ? Math.round(0.75 * act.ftp_at_activity) : null;
+  const wattSamples = powerCap ? s.watts.filter(v => v != null) : [];
+  const overPowerSecs = wattSamples.filter(v => v > powerCap).length * s.sample_secs;
   const hrSamples = (s.hr || []).filter(v => v != null).length;
   const overCapSecs = (s.hr || []).filter(v => v != null && v > EASY_HR_CAP).length * s.sample_secs;
   const stats = [
     ["Duration", fmtClock((act.moving_time_min || 0) * 60)],
     ["Distance", act.distance_km ? `${fmt(act.distance_km, 2)} km` : "—"],
     ["Avg / max HR", act.avg_heartrate ? `${fmt(act.avg_heartrate)} / ${fmt(act.max_heartrate)}` : "—"],
+    powerCap ? [`Above ${powerCap} W`, `${fmtClock(overPowerSecs)} (${fmt((100 * overPowerSecs) / (wattSamples.length * s.sample_secs))}%)`] :
     [`Above ${EASY_HR_CAP} bpm`, hrSamples ? `${fmtClock(overCapSecs)} (${fmt((100 * overCapSecs) / (hrSamples * s.sample_secs))}%)` : "—"],
     // Moving time / distance, the same as the Avg pace card above.
     ...(foot ? [
@@ -1576,12 +1599,14 @@ function drawSession(act, s) {
   if (s.hr) {
     datasets.push(line("Heart rate (bpm)", pts(s.hr), "#ef5350", "yHr", false));
     // Same length as the other series so the index-mode tooltip lines up.
-    datasets.push(line(`Easy cap ${EASY_HR_CAP}`, pts(s.t.map(() => EASY_HR_CAP)), "#3ecf8e", "yHr", false,
+    if (!powerCap) datasets.push(line(`Easy cap ${EASY_HR_CAP}`, pts(s.t.map(() => EASY_HR_CAP)), "#3ecf8e", "yHr", false,
       { borderDash: [6, 4], borderWidth: 1, isRef: true }));
   }
   if (pace && foot) datasets.push(line("Pace (min/km)", pts(pace), "#4f8cff", "yPace", false));
   if (s.speed && !foot) datasets.push(line("Speed (km/h)", pts(s.speed.map(v => (v == null ? null : v * 3.6))), "#4f8cff", "ySpeed", true));
   if (hasPower) datasets.push(line(foot ? "Power (W, watch estimate)" : "Power (W)", pts(s.watts), "#f5a623", "yPower", foot));
+  if (powerCap) datasets.push(line(`Easy limit ${powerCap} W`, pts(s.t.map(() => powerCap)), "#3ecf8e", "yPower", false,
+    { borderDash: [6, 4], borderWidth: 1, isRef: true }));
   if (cadence) datasets.push(line(foot ? "Cadence (spm)" : "Cadence (rpm)", pts(cadence), "#b388ff", "yCad", true));
   if (s.elev) datasets.push(line("Elevation (m vs start)", pts(s.elev), "#9aa1ab", "yElev", !foot,
     { fill: "start", borderColor: "rgba(154,161,171,0.5)", backgroundColor: "rgba(154,161,171,0.08)", borderWidth: 1 }));
@@ -1617,15 +1642,15 @@ function drawSession(act, s) {
       <thead><tr><th>#</th><th>Start</th><th>Time</th><th>Avg HR</th><th>Max HR</th><th>${foot ? "Pace /km" : "Power"}</th><th>Cadence</th>${foot ? "<th>Climb</th>" : ""}</tr></thead>
       <tbody>${laps.map((l, i) => `<tr>
         <td>${i + 1}</td><td>${fmtClock(l.start)}</td><td>${fmtClock(l.end - l.start)}</td>
-        <td class="${l.avg_hr > EASY_HR_CAP ? "status-below" : ""}">${fmt(l.avg_hr)}</td><td>${fmt(l.max_hr)}</td>
-        <td>${foot ? (l.avg_speed ? formatPace(1000 / l.avg_speed / 60).replace(" /km", "") : "—") : (l.avg_watts ? `${fmt(l.avg_watts)} W` : "—")}</td>
+        <td class="${!powerCap && l.avg_hr > EASY_HR_CAP ? "status-below" : ""}">${fmt(l.avg_hr)}</td><td>${fmt(l.max_hr)}</td>
+        <td class="${powerCap && l.avg_watts > powerCap ? "status-below" : ""}">${foot ? (l.avg_speed ? formatPace(1000 / l.avg_speed / 60).replace(" /km", "") : "—") : (l.avg_watts ? `${fmt(l.avg_watts)} W` : "—")}</td>
         <td>${l.avg_cadence ? fmt(foot ? l.avg_cadence * 2 : l.avg_cadence) : "—"}</td>
         ${foot ? `<td>${l.gain_m ? `${fmt(l.gain_m)} m` : "—"}</td>` : ""}</tr>`).join("")}</tbody>
     </table></div>`;
 
   const notes = ["Click a legend item to show or hide it."];
   if (act.parts && act.parts.length > 1) notes.push(`Recorded in ${act.parts.length} parts (device stopped mid-session), shown as one session; the break is left blank. HR drift isn't shown across a break; NP is estimated from 5-second data.`);
-  if (laps.length > 1) notes.push("Shaded bands are laps / workout steps; amber average HR in the table = above the easy cap.");
+  if (laps.length > 1) notes.push("Shaded bands are laps / workout steps; amber average " + (powerCap ? "power" : "HR") + " in the table = above the easy limit.");
   if (foot && pace) notes.push("Pace is a 30-second average from GPS, so short changes (walk to run) show with a small delay.");
   if (act.activity_date.slice(0, 10) < ZONES_CHANGED) notes.push("Recorded before 25 Nov 2026: intervals.icu capped heart rate at the old max of 173.");
 

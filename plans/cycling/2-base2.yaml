@@ -6,7 +6,7 @@ workouts:
     name: "Wed 6 Jan - Bike W6 Endurance"
     type: VirtualRide
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
       - Warm up 4m 50% 90rpm
@@ -22,7 +22,7 @@ workouts:
     name: "Fri 8 Jan - Bike W6 Endurance"
     type: VirtualRide
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
       - Warm up 4m 50% 90rpm
@@ -60,7 +60,7 @@ workouts:
     name: "Fri 15 Jan - Bike W7 Endurance"
     type: VirtualRide
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to heart rate: if HR goes above 148, let the watts drop until it settles. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
 
       Warmup
       - Warm up 4m 50% 90rpm

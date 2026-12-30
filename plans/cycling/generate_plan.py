@@ -76,7 +76,7 @@ RAMP_TEST = "\n".join([
 ])
 
 N_END = ("Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. "
-         "Ride to heart rate: if HR goes above 148, let the watts drop until it settles. "
+         "Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. "
          "FastPedal: high cadence, smooth and quiet upper body, no bouncing.")
 N_FORCE = ("Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; "
            "stop a rep if knees complain.")

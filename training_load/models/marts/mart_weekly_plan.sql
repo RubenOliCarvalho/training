@@ -34,7 +34,8 @@ plan_agg as (
         round(sum(actual_min) filter (where status = 'done')) as done_minutes,
         -- Planned minutes of sessions already due, so done vs planned compares like with like.
         round(sum(planned_min) filter (where status in ('done', 'missed'))) as planned_due_minutes,
-        round(sum(mins_over_hr_cap) filter (where status = 'done' and hr_cap_applies), 1) as mins_over_hr_cap
+        round(sum(mins_over_hr_cap) filter (where status = 'done' and hr_cap_applies), 1) as mins_over_hr_cap,
+        round(sum(mins_over_power_cap) filter (where status = 'done' and power_cap_applies), 1) as mins_over_power_cap
     from planned
     group by 1
 
@@ -70,7 +71,8 @@ select
     coalesce(u.tennis_sessions, 0) as tennis_sessions,
     coalesce(u.strength_sessions, 0) as strength_sessions,
     coalesce(u.other_unplanned_sessions, 0) as other_unplanned_sessions,
-    (w.week_start = date_trunc('week', current_date)::date) as is_current_week
+    (w.week_start = date_trunc('week', current_date)::date) as is_current_week,
+    p.mins_over_power_cap
 from weeks w
 left join plan_agg p using (week_start)
 left join unplanned u using (week_start)
