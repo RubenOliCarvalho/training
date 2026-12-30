@@ -628,7 +628,7 @@
     "event_type":"Ride",
     "event_name":"Wed 30 Dec - Easy road ride",
     "planned_min":40.0,
-    "status":"upcoming",
+    "status":"today",
     "activity_id":null,
     "matched_by":null,
     "activity_name":null,
