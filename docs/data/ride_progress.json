@@ -1340,5 +1340,27 @@
     "best_20m_w":99.0,
     "device_avg_temp_c":27.9,
     "trainer":true
+  },
+  {
+    "activity_id":"i229977557",
+    "activity_date":"2026-12-30T00:00:00.000",
+    "activity_name":"Wed 30 Dec - Easy road ride",
+    "moving_time_min":40.4,
+    "avg_watts":125.0,
+    "weighted_avg_watts":145.0,
+    "avg_heartrate":150.0,
+    "power_hr_z2":0.658,
+    "power_hr_z2_mins":5.0,
+    "z2_marker_valid":false,
+    "decoupling":-5.4,
+    "variability_index":1.16,
+    "decoupling_valid":false,
+    "eftp_w":175.0,
+    "ftp_w":181.0,
+    "best_1m_w":187,
+    "best_5m_w":165,
+    "best_20m_w":146.0,
+    "device_avg_temp_c":33.1,
+    "trainer":null
   }
 ]
