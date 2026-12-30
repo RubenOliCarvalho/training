@@ -1,5 +1,5 @@
--- Time in each heart-rate / power zone per year, matching intervals.icu's zone bars
--- (strength and yoga excluded, as intervals.icu does).
+-- Time in each heart-rate / power zone per year, from intervals.icu zone times:
+-- power from rides only, heart rate from runs only.
 -- pct_of_total is the share of all zone time of that type in the year. SS (sweet
 -- spot) overlaps power Z3/Z4, so it's excluded from the denominator and its pct
 -- is relative to the same Z1-Z7 total (as intervals.icu shows it).
@@ -12,7 +12,10 @@ with zone_times as (
         zone,
         sum(secs) as secs
     from {{ ref('int_activity_zone_times') }}
+    -- Heart rate: runs only (road, trail, virtual). Power: rides only. Since 30 Dec 2026;
+    -- so the HR totals differ from intervals.icu, which counts every sport.
     where counts_toward_zone_totals
+      and {{ sport_family('activity_type') }} = case zone_type when 'hr' then 'Run' else 'Ride' end
     group by 1, 2, 3
 
 )

@@ -781,7 +781,8 @@ function zonePanelHTML(title, rows) {
 
 function renderZones(el, rows) {
   el.innerHTML = zonePanelHTML("Power Zones", rows.filter(r => r.zone_type === "power")) +
-    zonePanelHTML("Heart Rate Zones", rows.filter(r => r.zone_type === "hr"));
+    zonePanelHTML("Heart Rate Zones", rows.filter(r => r.zone_type === "hr")) +
+    `<p class="section-note" style="grid-column:1/-1;margin:0">Power zones count rides only and heart rate zones count runs only, because rides are paced by power and runs by heart rate. Walks, tennis and other sports are left out, so heart rate totals are lower than on intervals.icu.</p>`;
 }
 
 let yearlyHoursChart = null;
