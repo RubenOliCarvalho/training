@@ -414,5 +414,18 @@
     "gap_pace_min_per_km":10.2,
     "meters_per_beat":0.73,
     "is_benchmark":false
+  },
+  {
+    "activity_id":"i230400044",
+    "activity_date":"2026-12-31T00:00:00.000",
+    "activity_name":"Thu 31 Dec - 10K W5 repeat Run\/w",
+    "activity_type":"TrailRun",
+    "moving_time_min":32.1,
+    "distance_km":3.27,
+    "avg_heartrate":126.0,
+    "max_heartrate":150.0,
+    "gap_pace_min_per_km":9.68,
+    "meters_per_beat":0.82,
+    "is_benchmark":false
   }
 ]
