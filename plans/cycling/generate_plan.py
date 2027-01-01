@@ -1,4 +1,4 @@
-"""Generate the 12-week indoor cycling plan as one YAML file per block.
+"""Generate the 16-week cycling plan as one YAML file per block.
 
 Method: Joe Friel's periodization (Preparation -> Base, 3 load weeks + 1 recovery
 week, abilities added in order: aerobic endurance -> force -> muscular endurance)
@@ -6,17 +6,19 @@ with Chris Carmichael's (CTS) workout set: EnduranceMiles, FastPedal, Tempo,
 SteadyState. Carmichael's Time-Crunched program is intensity-heavy and assumes
 a base, so it is NOT used here; this is a slow start for an unfit rider.
 
-Mon/Wed/Fri, sessions <= 60 min, Wahoo KICKR Core in ERG controlled by the Edge 830.
+Goal (1 Jan 2027): finish a 42 km road event on Sun 14 Mar 2027 (wk 15).
+Indoor rides <= 60 min, Wahoo KICKR Core in ERG controlled by the Edge 830.
 Targets are % of FTP so they rescale when FTP is updated in intervals.icu.
 CTS defines its ranges against the CTS field test (8-min efforts), not FTP; the
 mapping to %FTP below is a conservative approximation (UNVERIFIED):
-  EnduranceMiles 58-67%, FastPedal ~58% at 100-110 rpm, Tempo 76-80%,
-  SteadyState 88%, Friel force (seated climbing) 75-82% at 65 rpm.
+  EnduranceMiles 58-67%, FastPedal ~58% at 100-110 rpm, Tempo 76-80%.
+No SteadyState (88%) or low-cadence force work in this plan since 1 Jan 2027.
 
   Block 1 (wk 1-4)  Preparation: EnduranceMiles + FastPedal only, 35-50 min.
   Block 2 (wk 5-8)  Base 1/2: + Tempo (Wed, from wk 7); Monday is home strength from wk 6.
-  Block 3 (wk 9-12) Base 3: + SteadyState (Wed), force progresses, tempo finish (Fri).
-Fri stays easy (EnduranceMiles) because Saturday is the long run.
+  Block 3 (wk 9-12) Base 3: tempo minutes grow (Wed); no Friday ride before the 5K race (wk 10).
+  Block 4 (wk 13-16) Build: longest outdoor rides, then the 42 km event.
+From wk 7 the second ride is an outdoor long ride on Sunday (60 -> 120 min); Friday is a rest day.
 Ramp FTP tests: wk 1 Mon (done 23 Nov 2026, FTP 181), wk 8 Fri, wk 12 Fri.
 
 Run: venv\\Scripts\\python.exe plans\\cycling\\generate_plan.py   (overwrites the block YAMLs)
@@ -86,8 +88,19 @@ N_SS = ("SteadyState: hard but controlled, even power for the whole interval; "
 N_REC = "Recovery week: easy riding only, let the last three weeks sink in."
 
 PLAN = []  # (week, block, mon, wed, fri)
-def wk(n, b, mon, wed, fri):
-    PLAN.append((n, b, mon, wed, fri))
+def wk(n, b, mon, wed, fri, sun=None):
+    PLAN.append((n, b, mon, wed, fri, sun))
+
+
+def outdoor(minutes):
+    """Easy outdoor ride, steered by power on the road (no ERG, no fixed cadence)."""
+    return (f"Long easy ride outdoors: average up to ~120 W, climbs under ~150 W, full sentences comfortable. "
+            f"Gear down early on climbs, pedal lightly downhill. Drink regularly and eat during rides over 75 min.\n\n"
+            f"- Ride {minutes}m 60-66%\n")
+
+
+EVENT_42K = ("Road 42K event: finishing is the goal. Start easier than feels necessary, climbs under ~150 W where the "
+             "gradient allows, eat and drink early. The step is an estimate: stop at the finish.\n\n- Ride 150m 60-70%\n")
 
 TEMPO_FINISH = "- Tempo finish {}m 78% 85-95rpm\n"
 
@@ -110,31 +123,39 @@ wk(5, 2, session(N_END, endurance(15, 65), fastpedal(4, 2, 3), endurance(5)),
    session(N_END, endurance(40, 65)))
 # W6-W8 changed 30 Dec 2026: no low-cadence force (weak evidence); Monday (None) is a home strength
 # session instead. W6 is easy because the W5 rides were missed; tempo starts in W7.
-# Block 3 still has force on Monday: rework before pushing.
 wk(6, 2, None,
    session(N_END, endurance(30, 62)),
    session(N_END, endurance(30, 65)))
 wk(7, 2, None,
    session(N_TEMPO, endurance(10), intervals("Tempo", 2, 8, 78, 4), endurance(5)),
-   session(N_END, endurance(35, 65)))
+   None, outdoor(60))
 wk(8, 2, None,
    session(N_REC, endurance(15, 58), fastpedal(3, 1, 2)),
    RAMP_TEST)
-# Block 3 - Base 3: SteadyState (Wed), longer force reps (Mon), tempo finish (Fri)
-wk(9, 3, session(N_FORCE, endurance(8), force(4, 5, 80, 65, 3)),
-   session(N_SS, endurance(10), intervals("SteadyState", 3, 6, 88, 4)),
-   session(N_END, endurance(30, 66), TEMPO_FINISH.format(10), endurance(3)))
-wk(10, 3, session(N_FORCE, force(5, 5, 80, 65, 3), endurance(3)),
-   session(N_SS, endurance(8), intervals("SteadyState", 3, 8, 88, 4)),
-   session(N_END, endurance(25, 66), TEMPO_FINISH.format(15), endurance(3)))
-wk(11, 3, session(N_FORCE, endurance(8), force(4, 6, 82, 65, 3)),
-   session(N_SS, endurance(10), intervals("SteadyState", 2, 12, 88, 5)),
-   session(N_END, endurance(20, 66), TEMPO_FINISH.format(20), endurance(3)))
-wk(12, 3, session(N_REC, endurance(20, 58)),
+# Block 3 - Base 3, rebuilt 1 Jan 2027: one tempo ride per week, easy bike in the 5K race week (wk 10)
+wk(9, 3, None,
+   session(N_TEMPO, endurance(8), intervals("Tempo", 2, 10, 78, 4), endurance(5)),
+   None, outdoor(75))
+wk(10, 3, None,
+   session(N_END, endurance(25, 62)),
+   None)
+wk(11, 3, None,
+   session(N_TEMPO, endurance(5), intervals("Tempo", 3, 8, 78, 4)),
+   None, outdoor(90))
+wk(12, 3, None,
    session(N_REC, endurance(15, 58), fastpedal(3, 1, 2)),
-   RAMP_TEST)
+   RAMP_TEST, outdoor(60))
+# Block 4 - Build: longest outdoor rides, 42 km event on Sun 14 Mar, then an easy week
+wk(13, 4, None,
+   session(N_TEMPO, endurance(5), intervals("Tempo", 3, 8, 78, 4)),
+   None, outdoor(105))
+wk(14, 4, None,
+   session(N_TEMPO, endurance(5), intervals("Tempo", 2, 12, 78, 5)),
+   None, outdoor(120))
+wk(15, 4, None, session(N_REC, endurance(20, 58)), None, EVENT_42K)
+wk(16, 4, None, session(N_REC, endurance(20, 58)), None)
 
-BLOCKS = {1: "base1", 2: "base2", 3: "base3"}
+BLOCKS = {1: "base1", 2: "base2", 3: "base3", 4: "build"}
 
 # Planned rides that were moved or dropped. They are left out of the block files
 # so re-pushing a block doesn't recreate them; replacements live in plans/adhoc.yaml.
@@ -153,7 +174,7 @@ SKIPPED = {
 
 def kind(desc):
     first = desc.split("\n")[0]
-    for key, label in (("FTP ramp test", "FTP ramp test"), ("Recovery", "Recovery ride"), ("SteadyState:", "SteadyState"),
+    for key, label in (("FTP ramp test", "FTP ramp test"), ("Long easy", "Long easy ride"), ("Road 42K", "Road 42K event"), ("Recovery", "Recovery ride"), ("SteadyState:", "SteadyState"),
                        ("Tempo:", "Tempo"), ("Force", "Force / climbing"), ("Aerobic", "Endurance")):
         if first.startswith(key):
             if key == "Aerobic":
@@ -192,7 +213,7 @@ if __name__ == "__main__":
                 continue
             monday = week_monday(n)
             week_min = 0
-            for offset, day, desc in zip((0, 2, 4), ("Mon", "Wed", "Fri"), days):
+            for offset, day, desc in zip((0, 2, 4, 6), ("Mon", "Wed", "Fri", "Sun"), days):
                 if desc is None:  # no ride planned that day
                     continue
                 if monday + timedelta(days=offset) in SKIPPED:
@@ -200,11 +221,11 @@ if __name__ == "__main__":
                     continue
                 m = minutes(desc)
                 week_min += m
-                assert m <= 61 or "ramp test" in desc.lower(), (n, day, m)
+                assert m <= 61 or day == "Sun" or "ramp test" in desc.lower(), (n, day, m)
                 lines += [f"  - date: {(monday + timedelta(days=offset)).isoformat()}",
                           # Weekday and date first, so the right workout is easy to pick on the device.
                           f"    name: \"{day} {(monday + timedelta(days=offset)).day} {(monday + timedelta(days=offset)):%b} - Bike W{n} {kind(desc)}\"",
-                          "    type: VirtualRide",
+                          f"    type: {'Ride' if day == 'Sun' else 'VirtualRide'}",
                           "    description: |"]
                 lines += ["      " + l if l else "" for l in desc.rstrip("\n").split("\n")]
                 print(f"W{n:>2} {day} {m:4.0f} min  {kind(desc)}")

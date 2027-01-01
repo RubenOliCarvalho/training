@@ -2,108 +2,37 @@
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\cycling\3-base3.yaml
 plan: bike-base3
 workouts:
-  - date: 2027-01-25
-    name: "Mon 25 Jan - Bike W9 Force / climbing"
-    type: VirtualRide
-    description: |
-      Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 8m 65% 85-95rpm
-
-      Force 4x
-      - Climb 5m 80% 65rpm
-      - Easy 3m 55% 90rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
   - date: 2027-01-27
-    name: "Wed 27 Jan - Bike W9 SteadyState"
+    name: "Wed 27 Jan - Bike W9 Tempo"
     type: VirtualRide
     description: |
-      SteadyState: hard but controlled, even power for the whole interval; this builds the power you can hold on long climbs.
+      Tempo: comfortably hard, steady breathing, you can speak in short sentences.
 
       Warmup
       - Warm up 4m 50% 90rpm
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 10m 65% 85-95rpm
+      - Endurance 8m 65% 85-95rpm
 
-      SteadyState 3x
-      - SteadyState 6m 88% 85-95rpm
+      Tempo 2x
+      - Tempo 10m 78% 85-95rpm
       - Easy 4m 55% 90rpm
 
+      - Endurance 5m 65% 85-95rpm
+
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-29
-    name: "Fri 29 Jan - Bike W9 Endurance + tempo finish"
-    type: VirtualRide
+  - date: 2027-01-31
+    name: "Sun 31 Jan - Bike W9 Long easy ride"
+    type: Ride
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Long easy ride outdoors: average up to ~120 W, climbs under ~150 W, full sentences comfortable. Gear down early on climbs, pedal lightly downhill. Drink regularly and eat during rides over 75 min.
 
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 30m 66% 85-95rpm
-
-      - Tempo finish 10m 78% 85-95rpm
-
-      - Endurance 3m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-02-01
-    name: "Mon 1 Feb - Bike W10 Force / climbing"
-    type: VirtualRide
-    description: |
-      Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      Force 5x
-      - Climb 5m 80% 65rpm
-      - Easy 3m 55% 90rpm
-
-      - Endurance 3m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
+      - Ride 75m 60-66%
   - date: 2027-02-03
-    name: "Wed 3 Feb - Bike W10 SteadyState"
-    type: VirtualRide
-    description: |
-      SteadyState: hard but controlled, even power for the whole interval; this builds the power you can hold on long climbs.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 8m 65% 85-95rpm
-
-      SteadyState 3x
-      - SteadyState 8m 88% 85-95rpm
-      - Easy 4m 55% 90rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-02-05
-    name: "Fri 5 Feb - Bike W10 Endurance + tempo finish"
+    name: "Wed 3 Feb - Bike W10 Endurance"
     type: VirtualRide
     description: |
       Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
@@ -113,91 +42,38 @@ workouts:
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 25m 66% 85-95rpm
-
-      - Tempo finish 15m 78% 85-95rpm
-
-      - Endurance 3m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-02-08
-    name: "Mon 8 Feb - Bike W11 Force / climbing"
-    type: VirtualRide
-    description: |
-      Force (seated climbing): low cadence, high torque. Stay seated, steady pedal stroke; stop a rep if knees complain.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 8m 65% 85-95rpm
-
-      Force 4x
-      - Climb 6m 82% 65rpm
-      - Easy 3m 55% 90rpm
+      - Endurance 25m 62% 85-95rpm
 
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
   - date: 2027-02-10
-    name: "Wed 10 Feb - Bike W11 SteadyState"
+    name: "Wed 10 Feb - Bike W11 Tempo"
     type: VirtualRide
     description: |
-      SteadyState: hard but controlled, even power for the whole interval; this builds the power you can hold on long climbs.
+      Tempo: comfortably hard, steady breathing, you can speak in short sentences.
 
       Warmup
       - Warm up 4m 50% 90rpm
       - Warm up 3m 55% 90rpm
       - Warm up 3m 62% 90rpm
 
-      - Endurance 10m 65% 85-95rpm
+      - Endurance 5m 65% 85-95rpm
 
-      SteadyState 2x
-      - SteadyState 12m 88% 85-95rpm
-      - Easy 5m 55% 90rpm
+      Tempo 3x
+      - Tempo 8m 78% 85-95rpm
+      - Easy 4m 55% 90rpm
 
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-02-12
-    name: "Fri 12 Feb - Bike W11 Endurance + tempo finish"
-    type: VirtualRide
+  - date: 2027-02-14
+    name: "Sun 14 Feb - Bike W11 Long easy ride"
+    type: Ride
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Long easy ride outdoors: average up to ~120 W, climbs under ~150 W, full sentences comfortable. Gear down early on climbs, pedal lightly downhill. Drink regularly and eat during rides over 75 min.
 
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 20m 66% 85-95rpm
-
-      - Tempo finish 20m 78% 85-95rpm
-
-      - Endurance 3m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
-  - date: 2027-02-15
-    name: "Mon 15 Feb - Bike W12 Recovery ride"
-    type: VirtualRide
-    description: |
-      Recovery week: easy riding only, let the last three weeks sink in.
-
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 20m 58% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
+      - Ride 90m 60-66%
   - date: 2027-02-17
     name: "Wed 17 Feb - Bike W12 Recovery ride"
     type: VirtualRide
@@ -252,3 +128,10 @@ workouts:
 
       Cooldown
       - Cool down 10m 45% 85rpm
+  - date: 2027-02-21
+    name: "Sun 21 Feb - Bike W12 Long easy ride"
+    type: Ride
+    description: |
+      Long easy ride outdoors: average up to ~120 W, climbs under ~150 W, full sentences comfortable. Gear down early on climbs, pedal lightly downhill. Drink regularly and eat during rides over 75 min.
+
+      - Ride 60m 60-66%

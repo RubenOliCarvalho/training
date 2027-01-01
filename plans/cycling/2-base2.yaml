@@ -56,22 +56,13 @@ workouts:
       Cooldown
       - Cool down 3m 55% 85rpm
       - Cool down 2m 45% 85rpm
-  - date: 2027-01-15
-    name: "Fri 15 Jan - Bike W7 Endurance"
-    type: VirtualRide
+  - date: 2027-01-17
+    name: "Sun 17 Jan - Bike W7 Long easy ride"
+    type: Ride
     description: |
-      Aerobic endurance (EnduranceMiles): conversational, steady; you could ride like this for hours. Ride to power: hold the target watts and keep it smooth. Full sentences should stay comfortable; if not, lower the target 10 W. FastPedal: high cadence, smooth and quiet upper body, no bouncing.
+      Long easy ride outdoors: average up to ~120 W, climbs under ~150 W, full sentences comfortable. Gear down early on climbs, pedal lightly downhill. Drink regularly and eat during rides over 75 min.
 
-      Warmup
-      - Warm up 4m 50% 90rpm
-      - Warm up 3m 55% 90rpm
-      - Warm up 3m 62% 90rpm
-
-      - Endurance 35m 65% 85-95rpm
-
-      Cooldown
-      - Cool down 3m 55% 85rpm
-      - Cool down 2m 45% 85rpm
+      - Ride 60m 60-66%
   - date: 2027-01-20
     name: "Wed 20 Jan - Bike W8 Recovery ride"
     type: VirtualRide

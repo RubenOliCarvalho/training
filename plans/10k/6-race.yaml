@@ -1,17 +1,18 @@
-# 10K plan - Block 6 - 10K week (wk 20): trail 10K finish, nominally Sat 17 Apr 2027 (date flexible).
+# 10K plan - Block 6 - Taper and trail 10K (wk 20-22): Tue 27 Apr 2027.
 # Push: venv\Scripts\python.exe pipeline\push_workouts.py plans\10k\6-race.yaml
 plan: 10k-race
 workouts:
   - date: 2027-04-13
-    name: "Tue 13 Apr - 10K W20 Easy run + strides"
+    name: "Tue 13 Apr - 10K W20 Run/walk + strides"
     description: |
-      Easy run, legs fresh for Saturday.
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
 
       Warmup
       - Brisk walk 5m
 
-      Main
-      - Run easy 25m Z1-Z2 HR
+      Run/walk 3x
+      - Run slow 6m Z1-Z2 HR
+      - Walk 1m
 
       Strides 4x
       - Relaxed pickup 15s
@@ -20,28 +21,87 @@ workouts:
       Cooldown
       - Easy walk 5m
   - date: 2027-04-15
-    name: "Thu 15 Apr - 10K W20 Easy run"
+    name: "Thu 15 Apr - 10K W20 Run/walk"
     description: |
-      Shake-out: very easy, legs only.
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
 
       Warmup
       - Brisk walk 5m
 
-      Main
-      - Run easy 20m Z1-Z2 HR
+      Run/walk 3x
+      - Run slow 5m Z1-Z2 HR
+      - Walk 1m
 
       Cooldown
       - Easy walk 5m
   - date: 2027-04-17
-    name: "Sat 17 Apr - 10K W20 Trail 10K finish"
+    name: "Sat 17 Apr - 10K W20 Run/walk"
     description: |
-      Trail 10K finish. Start slower than feels necessary, hike every climb, walk technical descents, walk 1 min whenever HR goes above 148 on the flats. Finishing is the goal; pace doesn't matter.
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
 
       Warmup
       - Brisk walk 5m
 
-      Trail 10K
-      - Easy 10km Z1-Z2 HR
+      Run/walk 5x
+      - Run slow 6m Z1-Z2 HR
+      - Walk 1m
 
       Cooldown
       - Easy walk 5m
+  - date: 2027-04-20
+    name: "Tue 20 Apr - 10K W21 Run/walk + strides"
+    description: |
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 3x
+      - Run slow 6m Z1-Z2 HR
+      - Walk 1m
+
+      Strides 4x
+      - Relaxed pickup 15s
+      - Walk 45s
+
+      Cooldown
+      - Easy walk 5m
+  - date: 2027-04-22
+    name: "Thu 22 Apr - 10K W21 Run/walk"
+    description: |
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 2x
+      - Run slow 6m Z1-Z2 HR
+      - Walk 1m
+
+      Cooldown
+      - Easy walk 5m
+  - date: 2027-04-24
+    name: "Sat 24 Apr - 10K W21 Run/walk"
+    description: |
+      Taper: less running so the legs are fresh. Keep it slow, 7:15-8:00/km, even when HR feels low.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 2x
+      - Run slow 5m Z1-Z2 HR
+      - Walk 1m
+
+      Cooldown
+      - Easy walk 5m
+  - date: 2027-04-27
+    name: "Tue 27 Apr - 10K W22 Trail 10K finish"
+    description: |
+      Trail 10K finish. Start slower than feels necessary, run 5 min / walk 1 min from the first minute, hike every climb, walk technical descents, walk whenever HR goes above 148 on the flats. Finishing is the goal; pace doesn't matter. Spare repeats are included: stop at the finish.
+
+      Warmup
+      - Brisk walk 5m
+
+      Run/walk 16x
+      - Run slow 5m Z1-Z2 HR
+      - Walk 1m
